@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Crystal Hotels - Guest Information Hub</title>
     
-    <!-- Tarayıcı Sekmesi ve Ana Ekran (App) İkon Ayarları -->
+    <!-- Tarayıcı Sekmesi ve Ana Ekran (PWA App) İkon Ayarları -->
     <link rel="icon" type="image/png" href="crystallogo.png">
     <link rel="apple-touch-icon" href="crystallogo.png">
     <meta name="apple-mobile-web-app-title" content="Crystal Hotels">
@@ -29,16 +29,23 @@
         
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
-            z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+            z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
         }
         .spinner { width: 40px; height: 40px; border: 3px solid rgba(73, 186, 213, 0.3); border-radius: 50%; border-top-color: #49bad5; animation: spin 1s ease-in-out infinite; margin-top: 20px; }
         .dep-spinner { width: 28px; height: 28px; border: 3px solid rgba(73, 186, 213, 0.25); border-radius: 50%; border-top-color: #49bad5; animation: spin 0.9s linear infinite; margin: 0 auto 10px auto; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        .app-container { max-width: 480px; margin: 0 auto; background-color: #ffffff; height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; position: relative; opacity: 0; animation: fadeInApp 0.5s forwards 0.25s; box-shadow: 0 0 30px rgba(0,0,0,0.04); }
+        .app-container {
+            max-width: 480px; margin: 0 auto; background-color: #ffffff; height: 100dvh;
+            display: flex; flex-direction: column; position: relative;
+            opacity: 0; animation: fadeInApp 0.45s forwards 0.2s; box-shadow: 0 0 30px rgba(0,0,0,0.04);
+        }
         @keyframes fadeInApp { to { opacity: 1; } }
 
-        .scrollable-content { max-width: 480px; margin: 0 auto; background-color: #ffffff; height: 100dvh; overflow-y: auto; justify-content: flex-start !important; box-shadow: 0 0 30px rgba(0,0,0,0.04); }
+        .scrollable-content {
+            max-width: 480px; margin: 0 auto; background-color: #ffffff; height: 100dvh;
+            overflow-y: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 0 30px rgba(0,0,0,0.04);
+        }
         .dashed-border-y { border-top: 1px dashed #e5e7eb; border-bottom: 1px dashed #e5e7eb; }
         .dashed-border-b { border-bottom: 1px dashed #e5e7eb; }
         .dashed-border-t { border-top: 1px dashed #e5e7eb; }
@@ -61,14 +68,14 @@
         .lang-btn.active { background-color: #e0f2fe; border-color: #49bad5; color: #0369a1; }
 
         .dropdown-wrapper { margin: 0 30px; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; box-shadow: 0 10px 25px rgba(0,0,0,0.05); background: white; width: calc(100% - 60px); max-width: 420px; }
-        .dropdown-header { background: linear-gradient(to right, #49bad5, #0288d1); color: white; padding: 18px 20px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .dropdown-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fafafa; }
-        .dropdown-content.open { max-height: 50vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .dropdown-header { background: linear-gradient(to right, #49bad5, #0288d1); color: white; padding: 17px 20px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .dropdown-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out; background: #fafafa; }
+        .dropdown-content.open { max-height: 44dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .dropdown-content::-webkit-scrollbar { width: 5px; }
         .dropdown-content::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
         .dropdown-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         
-        .hotel-select-item { padding: 16px 20px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; color: #374151; cursor: pointer; transition: background 0.2s; }
+        .hotel-select-item { padding: 15px 18px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; color: #374151; cursor: pointer; transition: background 0.2s; }
         .hotel-select-item:active { background: #e0f2fe; }
         .hotel-select-item:last-child { border-bottom: none; }
         
@@ -77,18 +84,18 @@
         .crystal-panel { background-color: #49bad5; border-radius: 12px; padding: 1.5rem; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
         .crystal-panel a { text-decoration: underline; font-weight: bold; }
 
-        .now-box { background: linear-gradient(145deg, #ffffff, #fdfdfd); border: 1px solid #eaeaea; border-radius: 12px; padding: 12px 15px; text-align: left; box-shadow: 0 5px 20px rgba(0,0,0,0.04); height: 100%; }
-        .now-title { font-size: 11px; color: #8c8c8c; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 600; border-bottom: 1px solid #f0f0f0; padding-bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .weather-note { font-size: 9px; color: #a0a0a0; text-align: center; margin-top: 8px; font-style: italic; font-weight: 500; }
+        /* Ana Menü Canlı Widget - Sabit 5 Satır ve Sıfır Sayfa Taşması */
+        .now-box { background: linear-gradient(145deg, #ffffff, #fdfdfd); border: 1px solid #eaeaea; border-radius: 12px; padding: 11px 15px; text-align: left; box-shadow: 0 5px 20px rgba(0,0,0,0.04); max-height: 100%; display: flex; flex-direction: column; }
+        .now-title { font-size: 11px; color: #8c8c8c; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 600; border-bottom: 1px solid #f0f0f0; padding-bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-shrink: 0; }
+        .weather-note { font-size: 9px; color: #a0a0a0; text-align: center; margin-top: 8px; font-style: italic; font-weight: 500; flex-shrink: 0; }
+        .events-scroll { max-height: 145px; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
         
-        .events-scroll { max-height: 145px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
-        
-        .event-item-main { font-size: 12px; font-weight: 600; color: #2c3e50; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f8f8f8; padding-bottom: 6px; }
+        .event-item-main { font-size: 12px; font-weight: 600; color: #2c3e50; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f8f8f8; padding-bottom: 6px; }
         .event-item-main:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .event-time-main { font-size: 10px; font-weight: 700; color: #49bad5; background-color: transparent; border: 1px solid #49bad5; padding: 2px 8px; border-radius: 20px; white-space: nowrap; margin-left: 10px; }
         
         .activity-box { background: linear-gradient(145deg, #ffffff, #fdfdfd); border: 1px solid #eaeaea; border-radius: 12px; padding: 18px 15px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.06); position: relative; }
-        #activity-wrapper { transition: opacity 0.5s ease-in-out; opacity: 1; }
+        #activity-wrapper { transition: opacity 0.4s ease-in-out; opacity: 1; }
         .activity-title { font-size: 12px; color: #8c8c8c; text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 15px; font-weight: 600; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; text-align: center; display: flex; justify-content: center; align-items: center; gap: 8px; }
         .activity-item { font-size: 13px; font-weight: 600; color: #2c3e50; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; padding: 10px 8px; border-radius: 8px; border-left: 3px solid transparent; transition: all 0.3s ease; }
         .activity-item.active-now { background: linear-gradient(90deg, #f4fbff 0%, #ffffff 100%); border-left: 3px solid #00a2df; box-shadow: 0 4px 15px rgba(0, 162, 223, 0.05); }
@@ -105,12 +112,13 @@
         .hide-scroll::-webkit-scrollbar { display: none; }
         .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
         
-        #content-wrapper { transition: opacity 0.3s ease-in-out; opacity: 1; }
+        #content-wrapper { transition: opacity 0.3s ease-in-out; opacity: 1; max-height: 100%; display: flex; flex-direction: column; }
         .fade-out { opacity: 0 !important; }
         
-        .serif-title { font-family: 'Cinzel', serif; letter-spacing: 1px; }
+        .zoomable-img { cursor: zoom-in; transition: transform 0.15s ease; }
+        .zoomable-img:active { transform: scale(0.99); }
 
-        /* DEPARTURE LIST ÖZEL STİLLERİ (QR Info Tasarım Uyumu) */
+        /* DEPARTURE LIST ÖZEL STİLLERİ */
         .info-card { background: linear-gradient(145deg, #f4fbfe 0%, #ffffff 100%); border: 1px solid #d4eef7; border-top: 3px solid #49bad5; border-radius: 14px; box-shadow: 0 6px 20px rgba(73, 186, 213, 0.10); overflow: hidden; }
         .voucher-highlight { background-color: #e0f5fb; color: #0369a1; padding: 1px 6px; border-radius: 5px; font-weight: 700; border: 1px solid rgba(73, 186, 213, 0.35); }
         .search-box { display: flex; align-items: center; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 9px 12px; transition: all 0.2s ease; }
@@ -148,11 +156,10 @@
 </div>
 
 <!-- 0. OTEL SEÇİM (GİRİŞ) EKRANI -->
-<div id="hotel-selection-screen" class="app-container bg-gradient-to-b from-sky-50 to-white hidden justify-center items-center">
-    
-    <div class="w-full flex flex-col items-center justify-center -mt-10">
-        <div class="text-center mb-10 w-full px-6">
-            <img src="crystallogo.png" alt="Crystal Hotels" onerror="this.outerHTML='<h1 class=\\'font-[\\'Montserrat\\'] font-extrabold text-3xl text-gray-800\\'>CRYSTAL HOTELS</h1>'" class="h-[200px] w-full mx-auto object-contain drop-shadow-sm">
+<div id="hotel-selection-screen" class="app-container bg-gradient-to-b from-sky-50 to-white hidden justify-center items-center overflow-y-auto py-6">
+    <div class="w-full flex flex-col items-center justify-center my-auto">
+        <div class="text-center mb-7 w-full px-6">
+            <img src="crystallogo.png" alt="Crystal Hotels" onerror="this.outerHTML='<h1 class=\\'font-[\\'Montserrat\\'] font-extrabold text-3xl text-gray-800\\'>CRYSTAL HOTELS</h1>'" class="h-[185px] w-full mx-auto object-contain drop-shadow-sm">
             <p class="text-[12px] text-gray-500 mt-2 font-bold tracking-[0.25em]">GUEST INFORMATION HUB</p>
         </div>
         
@@ -161,28 +168,14 @@
                 <span class="tracking-wide text-[13px]" id="dropdown-title-text"><i class="fa-solid fa-building mr-2"></i> Lütfen Otelinizi Seçin</span>
                 <i id="dropdown-icon" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
             </div>
-            <div id="hotel-dropdown" class="dropdown-content w-full">
-                <div onclick="selectHotel('Prestige', 'CRYSTAL PRESTIGE')" class="hotel-select-item">CRYSTAL PRESTIGE PEARL COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Flora', 'CRYSTAL FLORA')" class="hotel-select-item">CRYSTAL FLORA PEARL COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Centro', 'CRYSTAL CENTRO')" class="hotel-select-item">CRYSTAL CENTRO PEARL COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('TatBeach', 'CRYSTAL TAT BEACH')" class="hotel-select-item">CRYSTAL TAT BEACH PEARL COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Sunset', 'CRYSTAL SUNSET')" class="hotel-select-item">CRYSTAL SUNSET PEARL COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Aura', 'CRYSTAL AURA')" class="hotel-select-item">CRYSTAL AURA AQUA COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Waterworld', 'CRYSTAL WATERWORLD')" class="hotel-select-item">CRYSTAL WATERWORLD AQUA COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Paraiso', 'CRYSTAL PARAISO')" class="hotel-select-item">CRYSTAL PARAISO AQUA COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Admiral', 'CRYSTAL ADMIRAL')" class="hotel-select-item">CRYSTAL ADMIRAL AQUA COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('DeLuxe', 'CRYSTAL DE LUXE')" class="hotel-select-item">CRYSTAL DE LUXE COMFORT COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Family', 'CRYSTAL FAMILY')" class="hotel-select-item">CRYSTAL FAMILY COMFORT COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('Boutique', 'CRYSTAL BOUTIQUE')" class="hotel-select-item">CRYSTAL BOUTIQUE COMFORT COLLECTION <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('WorldOfColours', 'CRYSTAL COLOURS')" class="hotel-select-item">CRYSTAL WORLD OF COLOURS COMFORT <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-                <div onclick="selectHotel('ClubWorld', 'CLUB COLOURS')" class="hotel-select-item">CLUB WORLD OF COLOURS <i class="fa-solid fa-angle-right text-gray-400"></i></div>
-            </div>
+            <!-- 13 Resmi Otel (JS ile otomatik oluşturulur) -->
+            <div id="hotel-dropdown" class="dropdown-content w-full"></div>
         </div>
     </div>
 </div>
 
-<!-- 1. ANA MENÜ EKRANI -->
-<div id="main-menu-screen" class="app-container hidden bg-white">
+<!-- 1. ANA MENÜ EKRANI (Kesinlikle Scroll Olmaz) -->
+<div id="main-menu-screen" class="app-container hidden bg-white justify-between overflow-hidden">
     
     <div class="flex justify-between items-center px-5 pt-3 shrink-0 relative z-20">
         <button type="button" onclick="goToHotelSelection()" class="text-gray-500 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm">
@@ -198,16 +191,17 @@
     </div>
 
     <!-- DİNAMİK OTEL BAŞLIĞI -->
-    <div class="text-center px-6 mt-4 shrink-0">
-        <h2 id="hotel-header-title" class="mb-2">
-            <span class="block font-['Cinzel'] font-bold text-2xl tracking-[4px] text-[#1e293b]">CRYSTAL SUNSET</span>
+    <div class="text-center px-4 mt-2 shrink-0">
+        <h2 id="hotel-header-title" class="mb-1">
+            <span class="block font-['Cinzel'] font-bold text-[20px] sm:text-2xl tracking-[3px] text-[#1e293b] leading-snug">CRYSTAL SUNSET</span>
         </h2>
-        <p id="welcome-text" class="text-[12px] text-gray-500 leading-tight max-w-sm mx-auto italic font-medium px-2 mt-2">
+        <p id="welcome-text" class="text-[12px] text-gray-500 leading-tight max-w-sm mx-auto italic font-medium px-2 mt-1">
             Konaklamanız boyunca tüm otel bilgilerine zahmetsizce erişin.
         </p>
     </div>
 
-    <div class="dashed-border-y py-3 mt-3 mb-2 grid grid-cols-2 gap-2 px-5 shrink-0">
+    <!-- 6'LI GÖRSELLİ MENÜ -->
+    <div class="dashed-border-y py-2.5 my-1.5 grid grid-cols-2 gap-2 px-5 shrink-0">
         <button type="button" onclick="openPage('room')" class="crystal-menu-btn flex flex-col items-center justify-center py-2.5" style="background-image: linear-gradient(rgba(73, 186, 213, 0.75), rgba(73, 186, 213, 0.75)), url('bg-room.jpg');">
             <div class="relative z-10 flex flex-col items-center text-white crystal-menu-text">
                 <i class="fa-solid fa-bed text-xl mb-1"></i><span id="btn-room" class="font-bold text-[12px]">Oda Rehberi</span>
@@ -240,16 +234,17 @@
         </button>
     </div>
 
-    <div class="px-5 shrink-0 mb-2">
+    <div class="px-5 shrink-0 my-1">
         <a id="ai-link" href="http://crystalsunset.otai.app/tr" target="_blank" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold py-2.5 rounded-xl shadow-md flex items-center justify-center space-x-2 transition transform active:scale-95">
             <i class="fa-solid fa-robot text-lg"></i><span id="btn-ai" class="text-[13px]">AI Asistan'a Sorun!</span>
         </a>
     </div>
 
-    <div class="px-5 flex-grow flex flex-col justify-start overflow-hidden pb-2">
+    <!-- CANLI WIDGET (Maksimum 5 Satır, Fazlası Kendi İçinde Kayar) -->
+    <div class="px-5 flex-1 min-h-0 flex flex-col justify-center overflow-hidden py-1.5">
         <div class="now-box w-full">
             <div id="content-wrapper">
-                <div style="text-align:center; color:#888; font-size: 12px; margin-top: 10px;">Loading...</div>
+                <div style="text-align:center; color:#888; font-size: 12px; margin-top: 6px;">Loading...</div>
             </div>
         </div>
     </div>
@@ -277,15 +272,14 @@
         </button>
     </div>
 
-    <!-- Standart Alt Sayfa İçeriği (Room, Food, Map, Activities, Menus) -->
+    <!-- Standart Alt Sayfa İçeriği -->
     <div id="page-content" class="p-6 flex-grow"></div>
 
-    <!-- ENTEGRE DEPARTURE LIST (TRANSFER BİLGİLERİ) EKRANI -->
+    <!-- ENTEGRE DEPARTURE LIST (ÇOKLU OTEL DESTEKLİ) -->
     <div id="transfer-page-content" class="hidden px-5 pt-3.5 pb-4 flex-grow flex-col">
-        <!-- Kurumsal Başlık & Dil Seçici Bar (Doğrudan QR Okutan Misafirler İçin) -->
-        <div class="flex items-center justify-between mb-3">
-            <div>
-                <div id="dep-hotel-label" class="font-['Cinzel'] font-bold text-sm tracking-[2.5px] text-[#1e293b]">CRYSTAL SUNSET</div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="min-w-0">
+                <div id="dep-hotel-label" class="font-['Cinzel'] font-bold text-xs sm:text-sm tracking-[2px] text-[#1e293b] truncate">CRYSTAL SUNSET</div>
                 <div class="text-[9px] text-[#49bad5] font-bold tracking-[0.22em]">DEPARTURE LIST</div>
             </div>
             <div class="flex space-x-1 shrink-0">
@@ -296,7 +290,7 @@
             </div>
         </div>
 
-        <!-- 4 Dilli Vurgulu Bilgilendirme Kartı -->
+        <!-- 4 Dilli Bilgilendirme Kartı -->
         <div class="info-card">
             <div class="p-3.5 space-y-2.5">
                 <div class="flex items-start gap-2.5">
@@ -349,7 +343,7 @@
     </div>
 </div>
 
-<!-- SAĞA-SOLA KAYDIRMALI TAM EKRAN PDF / GÖRSEL ÖNİZLEME MODALI -->
+<!-- TAM EKRAN PDF & GÖRSEL YAKINLAŞTIRMA MODALI -->
 <div id="preview-modal">
     <div class="bg-white border-b border-gray-200 px-3 py-2.5 flex items-center justify-between shrink-0">
         <button type="button" onclick="closePreview()" class="flex items-center text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">
@@ -357,7 +351,7 @@
             <span id="modal-close-text">Kapat</span>
         </button>
 
-        <div class="flex items-center space-x-2">
+        <div id="modal-nav-controls" class="flex items-center space-x-2">
             <button type="button" id="btn-prev-file" onclick="navigatePreview(-1)" class="w-8 h-8 rounded-lg bg-gray-100 text-slate-700 flex items-center justify-center active:scale-95 disabled:opacity-30">
                 <i class="fa-solid fa-chevron-left text-xs"></i>
             </button>
@@ -367,7 +361,9 @@
             </button>
         </div>
 
-        <button type="button" onclick="downloadCurrentFile()" class="crystal-btn px-3 py-1.5 text-xs flex items-center shrink-0">
+        <span id="modal-static-title" class="hidden text-xs font-bold text-slate-700 truncate px-2"></span>
+
+        <button type="button" id="modal-download-btn" onclick="downloadCurrentFile()" class="crystal-btn px-3 py-1.5 text-xs flex items-center shrink-0">
             <i class="fa-solid fa-download mr-1.5 text-[11px]"></i>
             <span id="modal-download-text">İndir</span>
         </button>
@@ -400,16 +396,162 @@
 
 <script>
     // =========================================================================
-    // 1. TEMEL UYGULAMA & DİL AYARLARI
+    // 1. MERKEZİ OTEL KONFİGÜRASYONU (13 RESMİ CRYSTAL OTELİ)
     // =========================================================================
-    var SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uwm8shu1tB3aMOYadBwLeRMAgkyAv9bFHjL-DH9r2BnU2KCL9_l/exec";
-    var currentLang = 'tr';
-    var selectedHotelTitle = 'CRYSTAL SUNSET';
+    // Diğer otellerin Departure sistemini aktif etmek için ilgili otelin karşısındaki
+    // "apiUrl" alanına o otele ait Apps Script URL'sini (veya ortak script kullanılıyorsa
+    // "folderId" alanına Google Drive Klasör ID'sini) yazmanız yeterlidir.
+    const MASTER_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uwm8shu1tB3aMOYadBwLeRMAgkyAv9bFHjL-DH9r2BnU2KCL9_l/exec";
 
-    // URL Parametre Kontrolü (?page=departure veya #departure ile direkt açılış)
+    const HOTELS = {
+        prestige: {
+            title: "CRYSTAL PRESTIGE",
+            label: "CRYSTAL PRESTIGE PEARL COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-prestige"
+        },
+        flora: {
+            title: "CRYSTAL FLORA",
+            label: "CRYSTAL FLORA PEARL COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-flora"
+        },
+        centro: {
+            title: "CRYSTAL CENTRO",
+            label: "CRYSTAL CENTRO PEARL COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-centro"
+        },
+        tatbeach: {
+            title: "CRYSTAL TAT BEACH",
+            label: "CRYSTAL TAT BEACH PEARL COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-tat-beach"
+        },
+        sunset: {
+            title: "CRYSTAL SUNSET",
+            label: "CRYSTAL SUNSET PEARL COLLECTION",
+            apiUrl: MASTER_SCRIPT_API_URL,
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-sunset"
+        },
+        aura: {
+            title: "CRYSTAL AURA",
+            label: "CRYSTAL AURA AQUA COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-aura"
+        },
+        waterworld: {
+            title: "CRYSTAL WATERWORLD",
+            label: "CRYSTAL WATERWORLD AQUA COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-waterworld"
+        },
+        paraiso: {
+            title: "CRYSTAL PARAISO",
+            label: "CRYSTAL PARAISO AQUA COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-paraiso"
+        },
+        admiral: {
+            title: "CRYSTAL ADMIRAL",
+            label: "CRYSTAL ADMIRAL AQUA COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-admiral"
+        },
+        deluxe: {
+            title: "CRYSTAL DE LUXE",
+            label: "CRYSTAL DE LUXE COMFORT COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-de-luxe"
+        },
+        family: {
+            title: "CRYSTAL FAMILY",
+            label: "CRYSTAL FAMILY COMFORT COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-family"
+        },
+        boutique: {
+            title: "CRYSTAL BOUTIQUE",
+            label: "CRYSTAL BOUTIQUE COMFORT COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-boutique"
+        },
+        worldofcolours: {
+            title: "CRYSTAL WORLD OF COLOURS",
+            label: "CRYSTAL WORLD OF COLOURS COMFORT COLLECTION",
+            apiUrl: "",
+            folderId: "",
+            aiBase: "http://crystalsunset.otai.app/",
+            webUrl: "https://crystalhotels.com.tr/oteller/crystal-world-of-colours"
+        }
+    };
+
+    var currentLang = 'tr';
+    var currentHotelKey = 'sunset';
+
+    function normalizeHotelKey(raw) {
+        return String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function getActiveHotelConfig() {
+        return HOTELS[currentHotelKey] || HOTELS.sunset;
+    }
+
+    function buildHotelApiUrl(action, extraQuery) {
+        var cfg = getActiveHotelConfig();
+        var baseUrl = cfg.apiUrl || (cfg.folderId ? MASTER_SCRIPT_API_URL : '');
+        if (!baseUrl) return null;
+        var sep = baseUrl.indexOf('?') !== -1 ? '&' : '?';
+        var url = baseUrl + sep + 'action=' + encodeURIComponent(action) + '&hotel=' + encodeURIComponent(currentHotelKey);
+        if (cfg.folderId) url += '&folderId=' + encodeURIComponent(cfg.folderId);
+        if (extraQuery) url += extraQuery;
+        return url;
+    }
+
+    // Açılır Otel Listesini Dinamik Oluştur (13 Otel)
+    (function populateHotelDropdown() {
+        var dropdown = document.getElementById('hotel-dropdown');
+        if (!dropdown) return;
+        dropdown.innerHTML = Object.keys(HOTELS).map(function(key) {
+            return '<div onclick="selectHotel(\'' + key + '\')" class="hotel-select-item">' +
+                '<span>' + HOTELS[key].label + '</span>' +
+                '<i class="fa-solid fa-angle-right text-gray-400 ml-2 shrink-0"></i>' +
+            '</div>';
+        }).join('');
+    })();
+
+    // URL Parametrelerini Çözümle (?departure=tatbeach, ?page=departure&hotel=sunset, ?hotel=flora vb.)
     var urlParams = new URLSearchParams(window.location.search);
+    var depParamRaw = urlParams.get('departure');
+    var hotelParamRaw = urlParams.get('hotel');
     var pageParam = (urlParams.get('page') || '').toLowerCase();
-    var isDirectDeparture = (pageParam === 'departure' || pageParam === 'transfer' || window.location.hash.toLowerCase() === '#departure');
+    var isDirectDeparture = (depParamRaw !== null || pageParam === 'departure' || pageParam === 'transfer' || window.location.hash.toLowerCase() === '#departure');
+    var requestedHotelKey = normalizeHotelKey(depParamRaw || hotelParamRaw || '');
+    var hasDirectHotel = Boolean(requestedHotelKey && HOTELS[requestedHotelKey]);
 
     const dropdownTexts = [
         "<i class='fa-solid fa-building mr-2'></i> Lütfen Otelinizi Seçin",
@@ -443,7 +585,7 @@
     }
 
     // =========================================================================
-    // 2. ALT SAYFA İÇERİKLERİ & ÇEVİRİLER
+    // 2. ALT SAYFA İÇERİKLERİ & 4 DİL ÇEVİRİLERİ
     // =========================================================================
     const pageData = {
         menus: {
@@ -587,6 +729,8 @@
                     <div><h3 class="font-bold text-gray-800"><i class="fa-solid fa-bed text-sky-500 mr-2"></i> KISSENAUSWAHL</h3><p class="mt-1">Wenn Sie ein anderes Kissen wünschen, kontaktieren Sie bitte unsere Gästebetreuung unter der Nummer <b>6666</b>.</p></div>
                     <hr>
                     <div><h3 class="font-bold text-gray-800"><i class="fa-solid fa-lock text-sky-500 mr-2"></i> ZIMMERSAFE</h3><p class="mt-1">Wir empfehlen Ihnen, Ihre Wertsachen im Zimmersafe aufzubewahren. Das Hotel haftet nicht für Gegenstände, die nicht im Safe eingeschlossen sind. Die Bedienungsanleitung finden Sie direkt am Safe.</p></div>
+                    <hr>
+                    <div><h3 class="font-bold text-gray-800"><i class="fa-solid fa-phone text-sky-500 mr-2"></i> GÄSTEBETREUUNG</h3><p class="mt-1">Für Anliegen oder Schadensmeldungen wenden Sie sich bitte unter der Nummer <b>6666</b> an die Gästebetreuung.</p></div>
                  </div>`, 
             ru: `<div class="space-y-5 text-gray-700 text-sm">
                     <div><h3 class="font-bold text-gray-800"><i class="fa-regular fa-clock text-sky-500 mr-2"></i> ВРЕМЯ ВЫЕЗДА</h3><p class="mt-1">Время выезда — <b>12:00</b>. Даже если номер освобожден вовремя, использование услуг отеля после 12:00 осуществляется за дополнительную плату.</p></div>
@@ -600,6 +744,8 @@
                     <div><h3 class="font-bold text-gray-800"><i class="fa-solid fa-bed text-sky-500 mr-2"></i> ВЫБОР ПОДУШЕК</h3><p class="mt-1">Если вы хотите поменять подушку, пожалуйста, свяжитесь с отделом по работе с гостями, набрав <b>6666</b>.</p></div>
                     <hr>
                     <div><h3 class="font-bold text-gray-800"><i class="fa-solid fa-lock text-sky-500 mr-2"></i> СЕЙФ</h3><p class="mt-1">Мы рекомендуем хранить ценные вещи в сейфе в номере. Отель не несет ответственности за вещи, не оставленные в сейфе. Инструкция по использованию находится на самом сейфе.</p></div>
+                    <hr>
+                    <div><h3 class="font-bold text-gray-800"><i class="fa-solid fa-phone text-sky-500 mr-2"></i> ОТДЕЛ ПО РАБОТЕ С ГОСТЯМИ</h3><p class="mt-1">По любым вопросам или для сообщения о неисправностях, пожалуйста, свяжитесь с отделом по работе с гостями, набрав <b>6666</b>.</p></div>
                  </div>`
         },
         activities: {
@@ -622,7 +768,7 @@
                  <div class="flex justify-center items-center space-x-8 text-sky-500 text-4xl mb-4">
                     <a href="https://www.facebook.com/crystalhotelscomtr/?locale=tr_TR" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-facebook"></i></a>
                     <a href="https://www.instagram.com/crystalhotels/" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://crystalhotels.com.tr/oteller/crystal-sunset" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
+                    <a href="https://crystalhotels.com.tr" target="_blank" data-hotel-web class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
                  </div>`,
             en: `<div class="crystal-panel mb-8 text-sm leading-relaxed">
                     The <b>Crystal Hotels App</b> provides centralized access to daily activities, show schedules, and essential stay information.
@@ -643,7 +789,7 @@
                  <div class="flex justify-center items-center space-x-8 text-sky-500 text-4xl mb-4">
                     <a href="https://www.facebook.com/crystalhotelscomtr/?locale=tr_TR" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-facebook"></i></a>
                     <a href="https://www.instagram.com/crystalhotels/" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://crystalhotels.com.tr/oteller/crystal-sunset" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
+                    <a href="https://crystalhotels.com.tr" target="_blank" data-hotel-web class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
                  </div>`,
             de: `<div class="crystal-panel mb-8 text-sm leading-relaxed">Die <b>Crystal Hotels App</b> bietet einen zentralen Zugang zu <b>täglichen Aktivitäten, Show-Programmen</b> und wichtigen Informationen zum Aufenthalt.</div>
                  <div class="flex space-x-3 mb-8">
@@ -673,22 +819,24 @@
                  </div>`
         },
         map: {
-            tr: `<p class="text-xs text-gray-500 text-center mb-4">Görseli büyütmek için üzerine tıklayabilirsiniz.</p>
-                 <img src="map.png" alt="Hotel Map" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Lütfen GitHub\\'a <b>map.png</b> dosyasını yükleyin.</div>';}" class="w-full rounded-xl shadow-md">`,
-            en: `<p class="text-xs text-gray-500 text-center mb-4">You can click on the image to enlarge it.</p>
-                 <img src="map.png" alt="Hotel Map" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>map.png</b> to GitHub.</div>';}" class="w-full rounded-xl shadow-md">`,
-            de: `<img src="map.png" alt="Hotel Map" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}" class="w-full rounded-xl shadow-md">`,
-            ru: `<img src="map.png" alt="Hotel Map" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}" class="w-full rounded-xl shadow-md">`
+            tr: `<p class="text-xs text-gray-500 text-center mb-4">Görseli büyütmek için üzerine dokunabilirsiniz.</p>
+                 <img src="map.png" alt="Hotel Map" onclick="openStaticImageModal(this.src, 'TESİS HARİTASI')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Lütfen GitHub\\'a <b>map.png</b> dosyasını yükleyin.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`,
+            en: `<p class="text-xs text-gray-500 text-center mb-4">Tap on the image to zoom in.</p>
+                 <img src="map.png" alt="Hotel Map" onclick="openStaticImageModal(this.src, 'HOTEL MAP')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>map.png</b> to GitHub.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`,
+            de: `<p class="text-xs text-gray-500 text-center mb-4">Tippen Sie zum Vergrößern auf das Bild.</p>
+                 <img src="map.png" alt="Hotel Map" onclick="openStaticImageModal(this.src, 'KARTE & SHOPS')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>map.png fehlt.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`,
+            ru: `<p class="text-xs text-gray-500 text-center mb-4">Нажмите на изображение, чтобы увеличить его.</p>
+                 <img src="map.png" alt="Hotel Map" onclick="openStaticImageModal(this.src, 'КАРТА И МАГАЗИНЫ')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='map.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>map.png не найден.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`
         },
         food: {
             tr: `<h3 class="font-bold text-gray-700 text-center mb-4 text-sm uppercase">Hizmet Saatleri</h3>
-                 <img src="fb-hourstr.png" alt="Food Beverage Hours" onerror="this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Lütfen GitHub\\'a <b>fb-hourstr.png</b> dosyasını yükleyin.</div>'" class="w-full rounded-xl shadow-md">`,
+                 <img src="fb-hourstr.png" alt="Food Beverage Hours" onclick="openStaticImageModal(this.src, 'HİZMET SAATLERİ')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='fb-hourstr.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Lütfen GitHub\\'a <b>fb-hourstr.png</b> dosyasını yükleyin.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`,
             en: `<h3 class="font-bold text-gray-700 text-center mb-4 text-sm uppercase">Operation Hours</h3>
-                 <img src="fb-hours.png" alt="Food Beverage Hours" onerror="this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>fb-hours.png</b> to GitHub.</div>'" class="w-full rounded-xl shadow-md">`,
+                 <img src="fb-hours.png" alt="Food Beverage Hours" onclick="openStaticImageModal(this.src, 'OPERATION HOURS')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='fb-hours.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>fb-hours.png</b> to GitHub.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`,
             de: `<h3 class="font-bold text-gray-700 text-center mb-4 text-sm uppercase">Betriebszeiten</h3>
-                 <img src="fb-hoursde.png" alt="Food Beverage Hours" onerror="this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>fb-hoursde.png</b> to GitHub.</div>'" class="w-full rounded-xl shadow-md">`,
+                 <img src="fb-hoursde.png" alt="Food Beverage Hours" onclick="openStaticImageModal(this.src, 'BETRIEBSZEITEN')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='fb-hoursde.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>fb-hoursde.png</b> to GitHub.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`,
             ru: `<h3 class="font-bold text-gray-700 text-center mb-4 text-sm uppercase">Часы работы</h3>
-                 <img src="fb-hoursru.png" alt="Food Beverage Hours" onerror="this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>fb-hoursru.png</b> to GitHub.</div>'" class="w-full rounded-xl shadow-md">`
+                 <img src="fb-hoursru.png" alt="Food Beverage Hours" onclick="openStaticImageModal(this.src, 'ЧАСЫ РАБОТЫ')" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='fb-hoursru.PNG';}else{this.outerHTML='<div class=\\'bg-gray-100 p-10 text-center rounded-xl text-gray-400\\'>Please upload <b>fb-hoursru.png</b> to GitHub.</div>';}" class="w-full rounded-xl shadow-md zoomable-img">`
         }
     };
 
@@ -771,27 +919,41 @@
     };
 
     // =========================================================================
-    // 3. EKRAN GEÇİŞLERİ VE ORTAK DİL YÖNETİMİ
+    // 3. EKRAN GEÇİŞLERİ, MOBİL GERİ TUŞU & OTEL İZOLASYONU
     // =========================================================================
-    function setHotelTitleDisplay(hotelDisplayName) {
-        selectedHotelTitle = hotelDisplayName || 'CRYSTAL SUNSET';
+    function applyHotelSelectionState(hotelKey) {
+        var normKey = HOTELS[hotelKey] ? hotelKey : 'sunset';
+        var changed = (currentHotelKey !== normKey);
+        currentHotelKey = normKey;
+        var cfg = getActiveHotelConfig();
+
         document.getElementById('hotel-header-title').innerHTML =
-            `<span class="block font-['Cinzel'] font-bold text-2xl tracking-[4px] text-[#1e293b]">${selectedHotelTitle}</span>`;
+            '<span class="block font-[\'Cinzel\'] font-bold text-[20px] sm:text-2xl tracking-[3px] text-[#1e293b] leading-snug">' + cfg.title + '</span>';
+
         var depLabel = document.getElementById('dep-hotel-label');
-        if (depLabel) depLabel.innerText = selectedHotelTitle;
+        if (depLabel) depLabel.innerText = cfg.title;
+
+        // Otel değiştiyse Departure önbelleğini sıfırla ki başka otelin listesi görünmesin
+        if (changed) {
+            resetDepartureState();
+        }
     }
 
-    function selectHotel(hotelKey, hotelDisplayName) {
-        setHotelTitleDisplay(hotelDisplayName);
+    function selectHotel(hotelKey, skipHistory) {
+        applyHotelSelectionState(hotelKey);
         document.getElementById('hotel-selection-screen').classList.add('hidden');
         document.getElementById('hotel-selection-screen').classList.remove('flex');
         document.getElementById('main-menu-screen').classList.remove('hidden');
         
         changeLang(currentLang);
-        renderMainContent();
+        renderMainContent(true);
+        if (!skipHistory) {
+            try { window.history.pushState({ screen: 'menu' }, ''); } catch (e) {}
+        }
     }
     
     function goToHotelSelection() {
+        closePreview();
         document.getElementById('main-menu-screen').classList.add('hidden');
         document.getElementById('content-screen').classList.add('hidden');
         document.getElementById('content-screen').classList.remove('flex');
@@ -799,7 +961,6 @@
         document.getElementById('hotel-selection-screen').classList.add('flex');
         document.getElementById('hotel-dropdown').classList.remove('open');
         document.getElementById('dropdown-icon').style.transform = 'rotate(0deg)';
-        try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
     }
 
     function changeLang(lang) {
@@ -808,13 +969,12 @@
         document.documentElement.lang = lang; 
         const t = translations[lang];
         const dt = departureI18n[lang];
+        const cfg = getActiveHotelConfig();
 
-        // Tüm ekranlardaki dil butonlarını senkronize et
         document.querySelectorAll('[data-lang]').forEach(function(btn) {
             btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
         });
         
-        // Ana menü metinleri
         document.getElementById('welcome-text').innerHTML = t.welcome;
         document.getElementById('btn-room').innerText = t.room;
         document.getElementById('btn-food').innerText = t.food;
@@ -824,9 +984,8 @@
         document.getElementById('btn-transfer').innerText = t.transfer;
         document.getElementById('btn-ai').innerText = t.ai;
         document.getElementById('btn-back-home').innerText = t.backHome;
-        document.getElementById('ai-link').href = `http://crystalsunset.otai.app/${lang}`;
+        document.getElementById('ai-link').href = cfg.aiBase + lang;
 
-        // Departure (Transfer) modülü metinleri
         document.getElementById('info-main').innerHTML = dt.infoMain;
         document.getElementById('info-notice').innerHTML = dt.infoNotice;
         document.getElementById('info-farewell').innerText = dt.infoFarewell;
@@ -846,21 +1005,29 @@
             renderDepartureFiles();
         }
 
-        // Açık bir alt sayfa varsa başlığını ve içeriğini güncelle
         const contentScreen = document.getElementById('content-screen');
         if (!contentScreen.classList.contains('hidden')) {
             const activePage = contentScreen.getAttribute('data-active-page');
             if (activePage) {
                 document.getElementById('page-title').innerText = t.titles[activePage];
                 if (activePage !== 'transfer') {
-                    let htmlData = pageData[activePage][currentLang] || pageData[activePage]['en'];
-                    document.getElementById('page-content').innerHTML = htmlData;
+                    renderStandardSubpage(activePage);
                 }
             }
         }
     }
 
-    function openPage(pageKey, keepUrlQuery) {
+    function renderStandardSubpage(pageKey) {
+        const pageContent = document.getElementById('page-content');
+        let htmlData = pageData[pageKey][currentLang] || pageData[pageKey]['en'];
+        pageContent.innerHTML = htmlData;
+        var cfg = getActiveHotelConfig();
+        pageContent.querySelectorAll('[data-hotel-web]').forEach(function(a) {
+            a.href = cfg.webUrl || 'https://crystalhotels.com.tr';
+        });
+    }
+
+    function openPage(pageKey, skipHistory) {
         document.getElementById('hotel-selection-screen').classList.add('hidden');
         document.getElementById('hotel-selection-screen').classList.remove('flex');
         document.getElementById('main-menu-screen').classList.add('hidden');
@@ -892,11 +1059,13 @@
             refreshBtn.classList.remove('flex');
             pageContent.classList.remove('hidden');
 
-            let htmlData = pageData[pageKey][currentLang] || pageData[pageKey]['en'];
-            pageContent.innerHTML = htmlData;
+            renderStandardSubpage(pageKey);
         }
         
         contentScreen.scrollTop = 0;
+        if (!skipHistory) {
+            try { window.history.pushState({ screen: 'subpage', page: pageKey }, ''); } catch (e) {}
+        }
     }
 
     function goBackToMenu() {
@@ -904,12 +1073,29 @@
         document.getElementById('content-screen').classList.add('hidden');
         document.getElementById('content-screen').classList.remove('flex');
         document.getElementById('main-menu-screen').classList.remove('hidden');
-        renderMainContent();
-        try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        renderMainContent(true);
     }
 
+    // Android / Mobil Fiziksel Geri Tuşu Desteği
+    window.addEventListener('popstate', function() {
+        var modal = document.getElementById('preview-modal');
+        if (modal && modal.classList.contains('open')) {
+            closePreview();
+            return;
+        }
+        var contentScreen = document.getElementById('content-screen');
+        if (contentScreen && !contentScreen.classList.contains('hidden')) {
+            goBackToMenu();
+            return;
+        }
+        var mainMenu = document.getElementById('main-menu-screen');
+        if (mainMenu && !mainMenu.classList.contains('hidden') && !isDirectDeparture && !hasDirectHotel) {
+            goToHotelSelection();
+        }
+    });
+
     // =========================================================================
-    // 4. DEPARTURE LIST (ÇIKIŞ LİSTESİ & PDF ARAMA / VURGULAMA SİSTEMİ)
+    // 4. DEPARTURE LIST & STATİK GÖRSEL ZOOM SİSTEMİ
     // =========================================================================
     var allFiles = [];
     var filteredFiles = [];
@@ -918,11 +1104,31 @@
     var isDepLoading = false;
     var hasDepError = false;
     var depInitialized = false;
+    var activeFetchController = null;
     var currentFileIndex = -1;
     var currentZoom = 1.0;
     var activeFileData = null;
     var pdfPageData = [];
     var fileMemoryCache = {};
+
+    function resetDepartureState() {
+        if (activeFetchController) {
+            try { activeFetchController.abort(); } catch (e) {}
+            activeFetchController = null;
+        }
+        allFiles = [];
+        filteredFiles = [];
+        rawSearchQuery = '';
+        searchQuery = '';
+        isDepLoading = false;
+        hasDepError = false;
+        depInitialized = false;
+        fileMemoryCache = {};
+        var input = document.getElementById('main-search-input');
+        if (input) input.value = '';
+        var clearBtn = document.getElementById('main-search-clear');
+        if (clearBtn) clearBtn.classList.add('hidden');
+    }
 
     function normalizeText(str) {
         return String(str || '')
@@ -977,11 +1183,11 @@
         var container = document.getElementById('files-container');
         var refreshIcon = document.getElementById('refresh-icon');
         var dt = departureI18n[currentLang];
+        var requestHotelKey = currentHotelKey;
 
-        isDepLoading = true;
-        hasDepError = false;
-        depInitialized = true;
-        if (refreshIcon) refreshIcon.classList.add('fa-spin');
+        if (activeFetchController) {
+            try { activeFetchController.abort(); } catch (e) {}
+        }
 
         if (forceRefresh) {
             allFiles = [];
@@ -989,18 +1195,38 @@
             fileMemoryCache = {};
         }
 
+        var listUrl = buildHotelApiUrl('list', (forceRefresh ? '&nocache=1' : '') + '&t=' + Date.now());
+
+        // İlgili otelin Drive / Apps Script bağlantısı henüz tanımlanmadıysa başka otelin verisini gösterme
+        if (!listUrl) {
+            isDepLoading = false;
+            hasDepError = false;
+            depInitialized = true;
+            allFiles = [];
+            filteredFiles = [];
+            if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+            renderDepartureFiles();
+            return;
+        }
+
+        isDepLoading = true;
+        hasDepError = false;
+        depInitialized = true;
+        if (refreshIcon) refreshIcon.classList.add('fa-spin');
+
         if (allFiles.length === 0) {
             container.innerHTML = '<div class="text-center py-10 text-gray-400 text-xs font-medium"><div class="dep-spinner"></div><span id="loading-list-text">' + dt.loadingList + '</span></div>';
         }
 
         var controller = new AbortController();
+        activeFetchController = controller;
         var timeoutId = setTimeout(function() { controller.abort(); }, 15000);
-        var url = SCRIPT_API_URL + '?action=list' + (forceRefresh ? '&nocache=1' : '') + '&t=' + Date.now();
 
-        fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal })
+        fetch(listUrl, { method: 'GET', redirect: 'follow', signal: controller.signal })
             .then(function(res) { return res.text(); })
             .then(function(raw) {
                 clearTimeout(timeoutId);
+                if (requestHotelKey !== currentHotelKey) return;
                 isDepLoading = false;
                 if (refreshIcon) refreshIcon.classList.remove('fa-spin');
                 var data = JSON.parse(raw);
@@ -1012,8 +1238,10 @@
                     container.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs font-semibold text-center">' + departureI18n[currentLang].connectionError + '</div>';
                 }
             })
-            .catch(function() {
+            .catch(function(err) {
                 clearTimeout(timeoutId);
+                if (requestHotelKey !== currentHotelKey) return;
+                if (err && err.name === 'AbortError' && !isDepLoading) return;
                 isDepLoading = false;
                 hasDepError = true;
                 if (refreshIcon) refreshIcon.classList.remove('fa-spin');
@@ -1046,7 +1274,9 @@
         if (index < 0 || index >= filteredFiles.length) return;
         var f = filteredFiles[index];
         if (!f || fileMemoryCache[f.id]) return;
-        fetch(SCRIPT_API_URL + '?action=file&id=' + encodeURIComponent(f.id), { method: 'GET', redirect: 'follow' })
+        var fileUrl = buildHotelApiUrl('file', '&id=' + encodeURIComponent(f.id));
+        if (!fileUrl) return;
+        fetch(fileUrl, { method: 'GET', redirect: 'follow' })
             .then(function(res) { return res.json(); })
             .then(function(data) {
                 if (data && data.status === 'ok') fileMemoryCache[f.id] = data;
@@ -1054,17 +1284,65 @@
             .catch(function() {});
     }
 
+    // Harita ve Hizmet Saatleri İçin Tam Ekran Yakınlaştırma Modalı
+    function openStaticImageModal(imgSrc, titleText) {
+        if (!imgSrc) return;
+        var modal = document.getElementById('preview-modal');
+        var wasOpen = modal.classList.contains('open');
+
+        currentFileIndex = -1;
+        activeFileData = null;
+        pdfPageData = [];
+        currentZoom = 1.0;
+
+        document.getElementById('modal-nav-controls').classList.add('hidden');
+        document.getElementById('modal-download-btn').classList.add('hidden');
+        document.getElementById('pdf-search-box').classList.add('hidden');
+
+        var staticTitle = document.getElementById('modal-static-title');
+        staticTitle.innerText = titleText || '';
+        staticTitle.classList.remove('hidden');
+
+        document.getElementById('zoom-level-label').innerText = '100%';
+        document.getElementById('preview-loader').style.display = 'none';
+
+        var wrapper = document.getElementById('preview-pages-wrapper');
+        wrapper.innerHTML = '';
+        wrapper.style.alignItems = 'center';
+
+        var pageContainer = document.createElement('div');
+        pageContainer.className = 'pdf-page-container';
+        pageContainer.style.width = '100%';
+        var img = document.createElement('img');
+        img.src = imgSrc;
+        img.className = 'pdf-page-canvas';
+        pageContainer.appendChild(img);
+        wrapper.appendChild(pageContainer);
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (!wasOpen) {
+            try { window.history.pushState({ screen: 'modal' }, ''); } catch (e) {}
+        }
+    }
+
     function openPreviewByIndex(index) {
         if (index < 0 || index >= filteredFiles.length) return;
+        var modal = document.getElementById('preview-modal');
+        var wasOpen = modal.classList.contains('open');
+
         currentFileIndex = index;
         var meta = filteredFiles[index];
         var dt = departureI18n[currentLang];
 
-        var modal = document.getElementById('preview-modal');
         var loader = document.getElementById('preview-loader');
         var wrapper = document.getElementById('preview-pages-wrapper');
         var searchBox = document.getElementById('pdf-search-box');
         var pdfClearBtn = document.getElementById('pdf-search-clear');
+
+        document.getElementById('modal-nav-controls').classList.remove('hidden');
+        document.getElementById('modal-download-btn').classList.remove('hidden');
+        document.getElementById('modal-static-title').classList.add('hidden');
 
         document.getElementById('modal-counter').innerText = (index + 1) + ' / ' + filteredFiles.length;
         document.getElementById('btn-prev-file').disabled = (index === 0);
@@ -1075,12 +1353,17 @@
         else pdfClearBtn.classList.add('hidden');
 
         wrapper.innerHTML = '';
+        wrapper.style.alignItems = 'center';
         loader.style.display = 'block';
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
         currentZoom = 1.0;
         document.getElementById('zoom-level-label').innerText = '100%';
         pdfPageData = [];
+
+        if (!wasOpen) {
+            try { window.history.pushState({ screen: 'modal' }, ''); } catch (e) {}
+        }
 
         var handlePayload = function(filePayload) {
             if (currentFileIndex !== index) return;
@@ -1110,7 +1393,13 @@
             return;
         }
 
-        fetch(SCRIPT_API_URL + '?action=file&id=' + encodeURIComponent(meta.id), { method: 'GET', redirect: 'follow' })
+        var fileUrl = buildHotelApiUrl('file', '&id=' + encodeURIComponent(meta.id));
+        if (!fileUrl) {
+            loader.style.display = 'none';
+            return;
+        }
+
+        fetch(fileUrl, { method: 'GET', redirect: 'follow' })
             .then(function(res) { return res.json(); })
             .then(function(data) {
                 if (data.status !== 'ok') throw new Error(data.message || 'Error');
@@ -1125,6 +1414,7 @@
     }
 
     function navigatePreview(step) {
+        if (currentFileIndex === -1) return;
         var nextIndex = currentFileIndex + step;
         if (nextIndex >= 0 && nextIndex < filteredFiles.length) {
             openPreviewByIndex(nextIndex);
@@ -1143,7 +1433,7 @@
         }, { passive: true });
 
         viewport.addEventListener('touchend', function(e) {
-            if (currentZoom > 1.05 || e.changedTouches.length !== 1) return;
+            if (currentFileIndex === -1 || currentZoom > 1.05 || e.changedTouches.length !== 1) return;
             var diffX = e.changedTouches[0].clientX - startX;
             var diffY = e.changedTouches[0].clientY - startY;
 
@@ -1154,10 +1444,11 @@
         }, { passive: true });
 
         document.addEventListener('keydown', function(e) {
-            if (currentFileIndex === -1) return;
+            var modal = document.getElementById('preview-modal');
+            if (!modal || !modal.classList.contains('open')) return;
             if (document.activeElement && document.activeElement.id === 'voucher-input') return;
-            if (e.key === 'ArrowRight') navigatePreview(1);
-            else if (e.key === 'ArrowLeft') navigatePreview(-1);
+            if (e.key === 'ArrowRight' && currentFileIndex !== -1) navigatePreview(1);
+            else if (e.key === 'ArrowLeft' && currentFileIndex !== -1) navigatePreview(-1);
             else if (e.key === 'Escape') closePreview();
         });
     })();
@@ -1475,7 +1766,7 @@
         { name: { en: "🍷 Dinner", tr: "🍷 Akşam Yemeği", ru: "🍷 Ужин", de: "🍷 Abendessen" }, start: "18:30", end: "21:30" }
     ];
 
-    function renderMainContent() {
+    function renderMainContent(instant) {
         let d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
         let currentMinutes = d.getHours() * 60 + d.getMinutes();
 
@@ -1507,9 +1798,13 @@
                          <div class="weather-note">${uiTextsMain[lang].weather}</div>`;
 
         let wrapper = document.getElementById('content-wrapper');
-        if (wrapper) {
+        if (!wrapper) return;
+        if (instant) {
+            wrapper.innerHTML = finalHTML;
+            wrapper.classList.remove('fade-out');
+        } else {
             wrapper.classList.add('fade-out');
-            setTimeout(() => { wrapper.innerHTML = finalHTML; wrapper.classList.remove('fade-out'); }, 400); 
+            setTimeout(() => { wrapper.innerHTML = finalHTML; wrapper.classList.remove('fade-out'); }, 350); 
         }
     }
 
@@ -1578,7 +1873,7 @@
                          <div class="weather-note">${uiTextsAct[lang].weather}</div>`;
 
         wrapper.classList.add('fade-out');
-        setTimeout(() => { wrapper.innerHTML = finalHTML; wrapper.classList.remove('fade-out'); }, 400); 
+        setTimeout(() => { wrapper.innerHTML = finalHTML; wrapper.classList.remove('fade-out'); }, 350); 
     }
 
     let currentLangIndex = 0;
@@ -1586,7 +1881,7 @@
         currentLangIndex = (currentLangIndex + 1) % 4; 
         
         if (!document.getElementById('main-menu-screen').classList.contains('hidden')) {
-            renderMainContent(); 
+            renderMainContent(false); 
         }
         if (!document.getElementById('content-screen').classList.contains('hidden') && 
             document.getElementById('content-screen').getAttribute('data-active-page') === 'activities') {
@@ -1595,42 +1890,46 @@
     }, 4000);
 
     // =========================================================================
-    // 6. BAŞLANGIÇ YÖNLENDİRMESİ (NORMAL QR vs DOĞRUDAN DEPARTURE QR)
+    // 6. AKILLI BAŞLANGIÇ YÖNLENDİRMESİ (GENEL QR vs OTEL BAZLI DEPARTURE QR)
     // =========================================================================
     (function bootApp() {
-        var paramLang = urlParams.get('lang');
+        var paramLang = (urlParams.get('lang') || '').toLowerCase();
         var browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-        var initialLang = (paramLang && translations[paramLang]) ? paramLang : ( isDirectDeparture && translations[browserLang] ? browserLang : 'tr' );
+        var startLang = translations[paramLang] ? paramLang : ((isDirectDeparture || hasDirectHotel) && translations[browserLang] ? browserLang : 'tr');
 
         if (isDirectDeparture) {
-            // Doğrudan Departure QR okutulduysa arka planda listeyi beklemeden çekmeye başla
-            setHotelTitleDisplay('CRYSTAL SUNSET');
-            changeLang(initialLang);
+            // ?departure=tatbeach veya ?page=departure&hotel=sunset -> Otel seçimi sormadan direkt o otelin Departure ekranı!
+            var targetKey = hasDirectHotel ? requestedHotelKey : 'sunset';
+            applyHotelSelectionState(targetKey);
+            changeLang(startLang);
             openPage('transfer', true);
-        } else if (paramLang && translations[paramLang]) {
+        } else if (hasDirectHotel) {
+            // ?hotel=tatbeach -> Otel seçimi sormadan direkt o otelin Ana Menüsü!
+            selectHotel(requestedHotelKey, true);
+            changeLang(startLang);
+        } else if (translations[paramLang]) {
             changeLang(paramLang);
         }
     })();
 
     window.addEventListener('load', () => {
-        // Arka plan buton görsellerini sessizce önbelleğe al
         const imagesToPreload = ['bg-room.jpg', 'bg-food.jpg', 'bg-map.jpg', 'bg-act.jpg', 'bg-menus.jpg', 'bg-transfer.jpg'];
         imagesToPreload.forEach(src => {
             const img = new Image();
             img.src = src;
         });
 
-        const splashDelay = isDirectDeparture ? 250 : 500;
+        const splashDelay = (isDirectDeparture || hasDirectHotel) ? 200 : 450;
         setTimeout(() => {
             const splash = document.getElementById('splash-screen');
             splash.style.opacity = '0';
             setTimeout(() => {
                 splash.style.display = 'none';
-                if (!isDirectDeparture) {
+                if (!isDirectDeparture && !hasDirectHotel) {
                     document.getElementById('hotel-selection-screen').classList.remove('hidden');
                     document.getElementById('hotel-selection-screen').classList.add('flex');
                 }
-            }, 500);
+            }, 450);
         }, splashDelay); 
     });
 </script>
