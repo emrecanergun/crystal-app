@@ -84,11 +84,11 @@
         .crystal-panel { background-color: #49bad5; border-radius: 12px; padding: 1.5rem; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
         .crystal-panel a { text-decoration: underline; font-weight: bold; }
 
-        /* Ana Menü Canlı Widget */
-        .now-box { background: linear-gradient(145deg, #ffffff, #fdfdfd); border: 1px solid #eaeaea; border-radius: 12px; padding: 11px 15px; text-align: left; box-shadow: 0 5px 20px rgba(0,0,0,0.04); max-height: 100%; display: flex; flex-direction: column; }
+        /* Ana Menü Canlı Widget (Esnek & Maksimum 5 Satır) */
+        .now-box { background: linear-gradient(145deg, #ffffff, #fdfdfd); border: 1px solid #eaeaea; border-radius: 12px; padding: 11px 15px; text-align: left; box-shadow: 0 5px 20px rgba(0,0,0,0.04); max-height: 100%; min-height: 0; display: flex; flex-direction: column; }
         .now-title { font-size: 11px; color: #8c8c8c; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 600; border-bottom: 1px solid #f0f0f0; padding-bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-shrink: 0; }
         .weather-note { font-size: 9px; color: #a0a0a0; text-align: center; margin-top: 8px; font-style: italic; font-weight: 500; flex-shrink: 0; }
-        .events-scroll { max-height: 145px; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
+        .events-scroll { max-height: 145px; min-height: 0; flex: 0 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
         
         .event-item-main { font-size: 12px; font-weight: 600; color: #2c3e50; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f8f8f8; padding-bottom: 6px; }
         .event-item-main:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -112,7 +112,7 @@
         .hide-scroll::-webkit-scrollbar { display: none; }
         .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
         
-        #content-wrapper { transition: opacity 0.3s ease-in-out; opacity: 1; max-height: 100%; display: flex; flex-direction: column; }
+        #content-wrapper { transition: opacity 0.3s ease-in-out; opacity: 1; max-height: 100%; min-height: 0; display: flex; flex-direction: column; }
         .fade-out { opacity: 0 !important; }
 
         /* SAYFA İÇİ HARİTA & SAATLER YAKINLAŞTIRMA (PINCH-TO-ZOOM) KUTUSU */
@@ -145,7 +145,7 @@
         .thumb-card:active { transform: scale(0.97); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
         .thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #f8fafc; }
 
-        /* TAM EKRAN PDF & GÖRSEL ÖNİZLEME MODALI (360° KAYDIRMA VE PINCH-ZOOM UYUMLU) */
+        /* TAM EKRAN PDF & GÖRSEL ÖNİZLEME MODALI */
         #preview-modal { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.94); z-index: 5000; display: none; flex-direction: column; }
         #preview-modal.open { display: flex; }
         #preview-viewport {
@@ -168,7 +168,7 @@
 <body>
 
 <div id="splash-screen">
-    <img src="crystallogo.png" alt="Crystal Hotels" onerror="this.style.display='none'" class="h-[150px] object-contain">
+    <img src="crystallogo.png" alt="Crystal Hotels" onerror="handleLogoFallback(this, true)" class="h-[150px] object-contain">
     <div class="spinner"></div>
 </div>
 
@@ -176,7 +176,7 @@
 <div id="hotel-selection-screen" class="app-container bg-gradient-to-b from-sky-50 to-white hidden justify-center items-center overflow-y-auto py-6">
     <div class="w-full flex flex-col items-center justify-center my-auto">
         <div class="text-center mb-7 w-full px-6">
-            <img src="crystallogo.png" alt="Crystal Hotels" onerror="this.outerHTML='<h1 class=\\'font-[\\'Montserrat\\'] font-extrabold text-3xl text-gray-800\\'>CRYSTAL HOTELS</h1>'" class="h-[185px] w-full mx-auto object-contain drop-shadow-sm">
+            <img src="crystallogo.png" alt="Crystal Hotels" onerror="handleLogoFallback(this, false)" class="h-[185px] w-full mx-auto object-contain drop-shadow-sm">
             <p class="text-[12px] text-gray-500 mt-2 font-bold tracking-[0.25em]">GUEST INFORMATION HUB</p>
         </div>
         
@@ -194,7 +194,7 @@
 <div id="main-menu-screen" class="app-container hidden bg-white justify-between overflow-hidden">
     
     <div class="flex justify-between items-center px-5 pt-3 shrink-0 relative z-20">
-        <button type="button" onclick="goToHotelSelection()" class="text-gray-500 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm">
+        <button type="button" onclick="uiGoToHotelSelection()" class="text-gray-500 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm">
             <i class="fa-solid fa-arrow-left text-[10px] mr-1.5"></i><span id="btn-back-home" class="text-[9px] font-bold tracking-wide uppercase">Geri</span>
         </button>
 
@@ -266,7 +266,7 @@
     </div>
 
     <div class="dashed-border-b py-2 flex justify-center items-center bg-white border-t border-gray-100 shrink-0">
-        <img src="mainlogo.png" alt="Main Logo" onerror="this.style.display='none'" class="h-6 object-contain">
+        <img src="mainlogo.png" alt="Main Logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='mainlogo.PNG';}else{this.style.display='none';}" class="h-6 object-contain">
     </div>
 </div>
 
@@ -275,7 +275,7 @@
     <!-- Sabit Üst Bar -->
     <div class="sticky top-0 bg-white/95 backdrop-blur-md z-20 px-5 py-3.5 flex items-center justify-between border-b border-gray-100 shadow-sm shrink-0">
         <div class="flex items-center min-w-0">
-            <button type="button" onclick="goBackToMenu()" class="text-gray-800 hover:text-[#49bad5] text-lg mr-3.5 p-1 -ml-1 transition active:scale-95">
+            <button type="button" onclick="uiGoBackToMenu()" class="text-gray-800 hover:text-[#49bad5] text-lg mr-3.5 p-1 -ml-1 transition active:scale-95">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
             <h2 id="page-title" class="font-bold text-gray-800 text-sm sm:text-base tracking-wide truncate"></h2>
@@ -351,14 +351,14 @@
 
     <!-- Alt Logo -->
     <div class="dashed-border-t pt-4 pb-2 mt-auto flex justify-center shrink-0">
-        <img src="mainlogo.png" alt="Logo" onerror="this.style.display='none'" class="h-6 opacity-75">
+        <img src="mainlogo.png" alt="Logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='mainlogo.PNG';}else{this.style.display='none';}" class="h-6 opacity-75">
     </div>
 </div>
 
 <!-- TAM EKRAN PDF & GÖRSEL YAKINLAŞTIRMA MODALI -->
 <div id="preview-modal">
     <div class="bg-white border-b border-gray-200 px-3 py-2.5 flex items-center justify-between shrink-0">
-        <button type="button" onclick="closePreview()" class="flex items-center text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+        <button type="button" onclick="uiClosePreview()" class="flex items-center text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg text-xs font-bold transition shrink-0">
             <i class="fa-solid fa-arrow-left mr-1.5 text-[#49bad5]"></i>
             <span id="modal-close-text">Kapat</span>
         </button>
@@ -382,17 +382,17 @@
     </div>
 
     <div class="bg-slate-800 text-white px-3 py-2 flex items-center justify-between gap-2 text-xs border-b border-slate-700 shrink-0">
-        <div id="pdf-search-box" class="flex items-center bg-slate-700/80 rounded-lg px-2.5 py-1 flex-1 max-w-[240px] border border-slate-600">
-            <i class="fa-solid fa-magnifying-glass text-amber-300 text-[11px] mr-2"></i>
-            <input id="voucher-input" type="text" oninput="searchInPdf(this.value)" placeholder="Voucher No / İsim ara..." class="bg-transparent text-white placeholder-slate-400 text-[11px] w-full focus:outline-none">
-            <span id="search-match-info" class="text-[9px] text-amber-300 font-bold ml-1 whitespace-nowrap"></span>
-            <button type="button" id="pdf-search-clear" onclick="clearPdfSearch()" class="hidden ml-1.5 text-slate-300 hover:text-white">
+        <div id="pdf-search-box" class="flex items-center bg-slate-700/80 rounded-lg px-2.5 py-1 flex-1 min-w-0 max-w-[240px] border border-slate-600">
+            <i class="fa-solid fa-magnifying-glass text-amber-300 text-[11px] mr-2 shrink-0"></i>
+            <input id="voucher-input" type="text" oninput="onPdfSearchInput(this.value)" placeholder="Voucher No / İsim ara..." class="bg-transparent text-white placeholder-slate-400 text-[11px] w-full min-w-0 focus:outline-none">
+            <span id="search-match-info" class="text-[9px] text-amber-300 font-bold ml-1 whitespace-nowrap shrink-0"></span>
+            <button type="button" id="pdf-search-clear" onclick="clearPdfSearch()" class="hidden ml-1.5 text-slate-300 hover:text-white shrink-0">
                 <i class="fa-solid fa-circle-xmark text-xs"></i>
             </button>
         </div>
-        <span id="modal-zoom-hint" class="hidden text-[10.5px] text-slate-300 font-medium truncate">
+        <div id="modal-zoom-hint" class="hidden min-w-0 flex-1 text-[10.5px] text-slate-300 font-medium truncate">
             <i class="fa-solid fa-hand-pointer text-[#49bad5] mr-1"></i><span id="modal-zoom-hint-text">İki parmakla yakınlaştırabilirsiniz</span>
-        </span>
+        </div>
         <div class="flex items-center space-x-1.5 shrink-0 ml-auto">
             <button type="button" onclick="adjustZoom(-0.4)" class="w-7 h-7 rounded bg-slate-700 hover:bg-slate-600 flex items-center justify-center active:scale-95"><i class="fa-solid fa-minus text-[10px]"></i></button>
             <button type="button" onclick="resetZoom()" id="zoom-level-label" class="px-2 h-7 rounded bg-slate-700 text-[10px] font-bold min-w-[46px]">100%</button>
@@ -525,6 +525,28 @@
     var currentLang = 'tr';
     var currentHotelKey = 'sunset';
 
+    function handleLogoFallback(imgEl, hideOnFail) {
+        var fallbacks = ['crystallogo.PNG', 'logo.png', 'logo.PNG'];
+        var idx = parseInt(imgEl.dataset.fbIdx || '0', 10);
+        if (idx < fallbacks.length) {
+            imgEl.dataset.fbIdx = String(idx + 1);
+            imgEl.src = fallbacks[idx];
+        } else if (hideOnFail) {
+            imgEl.style.display = 'none';
+        } else {
+            imgEl.outerHTML = '<h1 class="font-[\'Montserrat\'] font-extrabold text-3xl text-gray-800">CRYSTAL HOTELS</h1>';
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function normalizeHotelKey(raw) {
         return String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     }
@@ -595,20 +617,31 @@
     }
 
     // =========================================================================
-    // 2. PINCH-TO-ZOOM, ÇİFT DOKUNMA VE 360° KAYDIRMA MOTORU
+    // 2. 60 FPS GPU DESTEKLİ PINCH-TO-ZOOM, ÇİFT DOKUNMA VE 360° KAYDIRMA MOTORU
     // =========================================================================
     function createPinchZoomController(viewportEl, innerEl, options) {
         options = options || {};
         var minZoom = options.minZoom || 1.0;
         var maxZoom = options.maxZoom || 4.0;
-        var baseMaxWidth = options.baseMaxWidth || '100%';
+        var maxBasePx = options.maxBasePx || 0;
+        var viewportPadding = options.viewportPadding || 0;
         var zoom = 1.0;
 
         var isPinching = false;
+        var pinchMoved = false;
         var startDist = 1;
         var startZoom = 1.0;
-        var anchorRatioX = 0.5;
-        var anchorRatioY = 0.5;
+        var liveZoom = 1.0;
+        var pinchBaseLeft = 0;
+        var pinchBaseTop = 0;
+        var pinchContentX = 0;
+        var pinchContentY = 0;
+        var pinchStartWidth = 1;
+        var pinchStartHeight = 1;
+        var startScrollLeft = 0;
+        var startScrollTop = 0;
+        var lastMidX = 0;
+        var lastMidY = 0;
 
         var lastTapTime = 0;
         var lastTapX = 0;
@@ -617,11 +650,26 @@
         var singleStartY = 0;
         var touchMoved = false;
 
+        function getBaseWidthPx() {
+            var avail = Math.max(100, (viewportEl.clientWidth || 360) - viewportPadding * 2);
+            return maxBasePx > 0 ? Math.min(avail, maxBasePx) : avail;
+        }
+
         function applySizeStyles(z) {
-            innerEl.style.width = (z * 100) + '%';
-            innerEl.style.maxWidth = z > 1.01 ? 'none' : baseMaxWidth;
-            innerEl.style.margin = z > 1.01 ? '0' : '0 auto';
-            viewportEl.style.overscrollBehavior = z > 1.01 ? 'contain' : 'auto';
+            var avail = Math.max(100, (viewportEl.clientWidth || 360) - viewportPadding * 2);
+            var baseW = getBaseWidthPx();
+            if (Math.abs(z - 1.0) < 0.01) {
+                innerEl.style.width = '100%';
+                innerEl.style.maxWidth = maxBasePx > 0 ? (maxBasePx + 'px') : '100%';
+                innerEl.style.margin = '0 auto';
+                viewportEl.style.overscrollBehavior = 'auto';
+            } else {
+                var targetPx = Math.round(baseW * z);
+                innerEl.style.width = targetPx + 'px';
+                innerEl.style.maxWidth = 'none';
+                innerEl.style.margin = targetPx < avail ? '0 auto' : '0';
+                viewportEl.style.overscrollBehavior = 'contain';
+            }
         }
 
         function setZoom(nextZoom, focalClientX, focalClientY) {
@@ -648,6 +696,9 @@
         }
 
         function reset() {
+            isPinching = false;
+            innerEl.style.transform = '';
+            innerEl.style.willChange = 'auto';
             zoom = 1.0;
             applySizeStyles(1.0);
             viewportEl.scrollLeft = 0;
@@ -657,20 +708,32 @@
 
         viewportEl.addEventListener('touchstart', function(e) {
             if (e.touches.length === 2) {
+                if (e.cancelable) e.preventDefault();
                 isPinching = true;
+                pinchMoved = false;
                 touchMoved = true;
+
                 var dx = e.touches[0].clientX - e.touches[1].clientX;
                 var dy = e.touches[0].clientY - e.touches[1].clientY;
                 startDist = Math.hypot(dx, dy) || 1;
                 startZoom = zoom;
+                liveZoom = zoom;
 
-                var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-                var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                lastMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                lastMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+
                 var rect = innerEl.getBoundingClientRect();
-                anchorRatioX = rect.width > 0 ? Math.min(1, Math.max(0, (midX - rect.left) / rect.width)) : 0.5;
-                anchorRatioY = rect.height > 0 ? Math.min(1, Math.max(0, (midY - rect.top) / rect.height)) : 0.5;
+                pinchBaseLeft = rect.left;
+                pinchBaseTop = rect.top;
+                pinchStartWidth = rect.width || 1;
+                pinchStartHeight = rect.height || 1;
+                pinchContentX = lastMidX - rect.left;
+                pinchContentY = lastMidY - rect.top;
+                startScrollLeft = viewportEl.scrollLeft;
+                startScrollTop = viewportEl.scrollTop;
 
-                e.preventDefault();
+                innerEl.style.transformOrigin = '0 0';
+                innerEl.style.willChange = 'transform';
             } else if (e.touches.length === 1 && !isPinching) {
                 singleStartX = e.touches[0].clientX;
                 singleStartY = e.touches[0].clientY;
@@ -680,45 +743,63 @@
 
         viewportEl.addEventListener('touchmove', function(e) {
             if (isPinching && e.touches.length === 2) {
-                e.preventDefault();
+                if (e.cancelable) e.preventDefault();
+                pinchMoved = true;
+
                 var dx = e.touches[0].clientX - e.touches[1].clientX;
                 var dy = e.touches[0].clientY - e.touches[1].clientY;
                 var dist = Math.hypot(dx, dy) || 1;
-                var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-                var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
 
-                var nextZ = Math.min(maxZoom, Math.max(1.0, +(startZoom * (dist / startDist)).toFixed(3)));
-                zoom = nextZ;
-                applySizeStyles(zoom);
+                lastMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                lastMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
 
-                var afterRect = innerEl.getBoundingClientRect();
-                var targetX = afterRect.left + anchorRatioX * afterRect.width;
-                var targetY = afterRect.top + anchorRatioY * afterRect.height;
-                viewportEl.scrollLeft += (targetX - midX);
-                viewportEl.scrollTop += (targetY - midY);
+                liveZoom = Math.min(maxZoom, Math.max(minZoom, +(startZoom * (dist / startDist)).toFixed(3)));
+                var scaleRatio = liveZoom / startZoom;
 
-                if (options.onZoomChange) options.onZoomChange(zoom);
-            } else if (e.touches.length === 1) {
+                var curBaseLeft = pinchBaseLeft - (viewportEl.scrollLeft - startScrollLeft);
+                var curBaseTop = pinchBaseTop - (viewportEl.scrollTop - startScrollTop);
+                var tx = lastMidX - curBaseLeft - pinchContentX * scaleRatio;
+                var ty = lastMidY - curBaseTop - pinchContentY * scaleRatio;
+
+                innerEl.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scaleRatio + ')';
+                if (options.onZoomChange) options.onZoomChange(liveZoom);
+            } else if (e.touches.length === 1 && !isPinching) {
                 if (Math.hypot(e.touches[0].clientX - singleStartX, e.touches[0].clientY - singleStartY) > 10) {
                     touchMoved = true;
                 }
             }
         }, { passive: false });
 
-        viewportEl.addEventListener('touchend', function(e) {
-            if (isPinching) {
-                if (e.touches.length < 2) {
-                    isPinching = false;
-                    lastTapTime = 0;
-                }
-                return;
+        function finishPinchIfNeeded(touchesRemaining) {
+            if (!isPinching || touchesRemaining >= 2) return false;
+            isPinching = false;
+            innerEl.style.transform = '';
+            innerEl.style.willChange = 'auto';
+
+            if (pinchMoved) {
+                var rx = pinchContentX / pinchStartWidth;
+                var ry = pinchContentY / pinchStartHeight;
+                zoom = liveZoom;
+                applySizeStyles(zoom);
+
+                var afterRect = innerEl.getBoundingClientRect();
+                viewportEl.scrollLeft += (afterRect.left + rx * afterRect.width) - lastMidX;
+                viewportEl.scrollTop += (afterRect.top + ry * afterRect.height) - lastMidY;
+                if (options.onZoomChange) options.onZoomChange(zoom);
             }
+            lastTapTime = 0;
+            return true;
+        }
+
+        viewportEl.addEventListener('touchend', function(e) {
+            if (finishPinchIfNeeded(e.touches.length)) return;
+
             if (e.touches.length === 0 && !touchMoved && e.changedTouches.length === 1) {
                 var now = Date.now();
                 var cx = e.changedTouches[0].clientX;
                 var cy = e.changedTouches[0].clientY;
                 if (now - lastTapTime < 300 && Math.hypot(cx - lastTapX, cy - lastTapY) < 32) {
-                    e.preventDefault();
+                    if (e.cancelable) e.preventDefault();
                     if (zoom > 1.08) setZoom(1.0, cx, cy);
                     else setZoom(2.3, cx, cy);
                     lastTapTime = 0;
@@ -730,15 +811,13 @@
             }
         });
 
-        viewportEl.addEventListener('touchcancel', function() {
-            isPinching = false;
+        viewportEl.addEventListener('touchcancel', function(e) {
+            finishPinchIfNeeded(e.touches ? e.touches.length : 0);
         });
 
-        // iOS Safari sayfa geneli zoom çakışmasını engelle
-        viewportEl.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
-        viewportEl.addEventListener('gesturechange', function(e) { e.preventDefault(); }, { passive: false });
+        viewportEl.addEventListener('gesturestart', function(e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+        viewportEl.addEventListener('gesturechange', function(e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
 
-        // Masaüstü Trackpad / Ctrl + Tekerlek Desteği
         viewportEl.addEventListener('wheel', function(e) {
             if (e.ctrlKey) {
                 e.preventDefault();
@@ -754,14 +833,15 @@
         };
     }
 
-    function buildZoomableImageHTML(primarySrc, fallbackSrc, modalTitle, hintText, fullBtnText, missingMsgHtml) {
+    function buildZoomableImageHTML(primarySrc, fallbackListStr, modalTitle, hintText, fullBtnText, missingMsgHtml) {
         var safeTitle = String(modalTitle || '').replace(/'/g, "\\'");
         var safeMissing = encodeURIComponent(missingMsgHtml || '');
         return '<div class="inline-zoom-shell" data-zoom-shell data-missing="' + safeMissing + '">' +
             '<div class="inline-zoom-toolbar">' +
-                '<span class="text-[10.5px] text-slate-500 font-semibold truncate flex items-center">' +
-                    '<i class="fa-solid fa-magnifying-glass-plus text-[#49bad5] mr-1.5"></i>' + hintText +
-                '</span>' +
+                '<div class="min-w-0 flex-1 flex items-center text-[10.5px] text-slate-500 font-semibold">' +
+                    '<i class="fa-solid fa-magnifying-glass-plus text-[#49bad5] mr-1.5 shrink-0"></i>' +
+                    '<span class="truncate">' + hintText + '</span>' +
+                '</div>' +
                 '<div class="flex items-center space-x-1 shrink-0">' +
                     '<button type="button" data-zoom-out class="w-7 h-7 rounded-md bg-white border border-slate-200 text-slate-600 flex items-center justify-center active:scale-95 shadow-sm"><i class="fa-solid fa-minus text-[10px]"></i></button>' +
                     '<button type="button" data-zoom-reset class="px-2 h-7 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-700 min-w-[44px] shadow-sm">100%</button>' +
@@ -773,16 +853,18 @@
             '</div>' +
             '<div class="inline-zoom-viewport" data-zoom-vp>' +
                 '<div class="inline-zoom-inner" data-zoom-inner>' +
-                    '<img src="' + primarySrc + '" data-fallback="' + fallbackSrc + '" alt="' + safeTitle + '" onerror="handleZoomImgError(this)" class="inline-zoom-img">' +
+                    '<img src="' + primarySrc + '" data-fallbacks="' + fallbackListStr + '" alt="' + escapeHtml(modalTitle) + '" onerror="handleZoomImgError(this)" class="inline-zoom-img">' +
                 '</div>' +
             '</div>' +
         '</div>';
     }
 
     function handleZoomImgError(imgEl) {
-        if (!imgEl.dataset.tried && imgEl.dataset.fallback) {
-            imgEl.dataset.tried = '1';
-            imgEl.src = imgEl.dataset.fallback;
+        var list = (imgEl.getAttribute('data-fallbacks') || '').split(',').filter(Boolean);
+        var idx = parseInt(imgEl.dataset.fbIdx || '0', 10);
+        if (idx < list.length) {
+            imgEl.dataset.fbIdx = String(idx + 1);
+            imgEl.src = list[idx];
             return;
         }
         var shell = imgEl.closest('[data-zoom-shell]');
@@ -813,7 +895,8 @@
             var ctrl = createPinchZoomController(vp, inner, {
                 minZoom: 1.0,
                 maxZoom: 4.0,
-                baseMaxWidth: '100%',
+                maxBasePx: 0,
+                viewportPadding: 0,
                 onZoomChange: function(z) {
                     if (btnReset) btnReset.innerText = Math.round(z * 100) + '%';
                 }
@@ -854,10 +937,10 @@
                  <div class="text-center text-[10px] text-gray-500 mb-6 font-semibold">
                     <i class="fa-solid fa-check text-green-500 mr-1"></i>Açık      <i class="fa-solid fa-xmark text-red-500 mr-1"></i>Kapalı
                  </div>
-                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Oda servisimiz <b>24 saat</b> hizmetinizdedir (Ekstra ücrete tabidir).<br><br>Sipariş vermek için menüden seçiminizi yapıp <b>6666</b>'yı tuşlayabilir veya alttaki butondan WhatsApp ile hızlıca sipariş verebilirsiniz.</div>
+                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Oda servisimiz <b>24 saat</b> hizmetinizdedir (Ekstra ücrete tabidir).<br><br>Sipariş vermek için oda telefonunuzdan <b>6666</b>'yı tuşlayabilir veya alttaki butondan WhatsApp ile hızlıca sipariş verebilirsiniz.</div>
                  <a href="http://wa.me/905497844996" target="_blank" class="crystal-btn flex justify-center items-center w-full py-4 text-center text-lg bg-green-500 border-green-600"><i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Oda Servisi Siparişi Ver</a>`,
             en: `<div class="crystal-panel mb-6 text-sm leading-relaxed">
-                    Our à la carte restaurants welcome you daily between <b>18:30 and 23:00</b>.<br><br>No reservation is required.
+                    Our à la carte restaurants welcome you daily between <b>18:30 and 23:00</b>.<br><br>No reservation is required; guests may enjoy this dining experience throughout their stay.
                  </div>
                  <h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">A'la Carte Schedule</h3>
                  <div class="overflow-x-auto hide-scroll rounded-xl border border-gray-200 mb-2 shadow-sm">
@@ -880,9 +963,9 @@
                  <div class="text-center text-[10px] text-gray-500 mb-6 font-semibold">
                     <i class="fa-solid fa-check text-green-500 mr-1"></i>Open      <i class="fa-solid fa-xmark text-red-500 mr-1"></i>Closed
                  </div>
-                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Our room service is available <b>24 hours</b> (subject to additional charge).</div>
+                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Our room service is available <b>24 hours</b> and is subject to an additional charge.<br><br>For your orders, please dial <b>6666</b> from your room phone or tap below to order quickly via WhatsApp.</div>
                  <a href="http://wa.me/905497844996" target="_blank" class="crystal-btn flex justify-center items-center w-full py-4 text-center text-lg bg-green-500 border-green-600"><i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Order Room Service</a>`,
-            de: `<div class="crystal-panel mb-6 text-sm leading-relaxed">Unsere À-la-carte-Restaurants begrüßen Sie täglich von <b>18:30 bis 23:00 Uhr</b>.<br><br><u>Eine Reservierung ist nicht erforderlich</u>.</div>
+            de: `<div class="crystal-panel mb-6 text-sm leading-relaxed">Unsere À-la-carte-Restaurants heißen Sie täglich zwischen <b>18:30 und 23:00 Uhr</b> willkommen.<br><br><u>Eine Reservierung ist nicht erforderlich</u>, und unsere Gäste können dieses Erlebnis während ihres gesamten Aufenthalts genießen.</div>
                  <h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">Programm</h3>
                  <div class="overflow-x-auto hide-scroll rounded-xl border border-gray-200 mb-2 shadow-sm">
                     <table class="w-full text-left text-sm text-gray-500 alacarte-table-new">
@@ -904,9 +987,9 @@
                  <div class="text-center text-[10px] text-gray-500 mb-6 font-semibold">
                     <i class="fa-solid fa-check text-green-500 mr-1"></i>Geöffnet      <i class="fa-solid fa-xmark text-red-500 mr-1"></i>Geschlossen
                  </div>
-                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Unser Zimmerservice steht Ihnen rund um die Uhr gegen Aufpreis zur Verfügung.</div>
+                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Unser Zimmerservice steht Ihnen rund um die Uhr gegen Aufpreis zur Verfügung.<br><br>Für Ihre Bestellungen wählen Sie bitte die <b>6666</b> oder tippen Sie unten, um über unseren WhatsApp-Service zu bestellen.</div>
                  <a href="http://wa.me/905497844996" target="_blank" class="crystal-btn flex justify-center items-center w-full py-4 text-center text-lg bg-green-500 border-green-600"><i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Zimmerservice Bestellen</a>`,
-            ru: `<div class="crystal-panel mb-6 text-sm leading-relaxed">Наши рестораны A'la Carte открыты ежедневно с <b>18:30 до 23:00</b>.</div>
+            ru: `<div class="crystal-panel mb-6 text-sm leading-relaxed">Наши рестораны а-ля карт работают ежедневно с <b>18:30 до 23:00</b>.<br><br>Предварительное бронирование не требуется; вы можете наслаждаться ими на протяжении всего пребывания.</div>
                  <h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">Расписание</h3>
                  <div class="overflow-x-auto hide-scroll rounded-xl border border-gray-200 mb-2 shadow-sm">
                     <table class="w-full text-left text-sm text-gray-500 alacarte-table-new">
@@ -928,7 +1011,7 @@
                  <div class="text-center text-[10px] text-gray-500 mb-6 font-semibold">
                     <i class="fa-solid fa-check text-green-500 mr-1"></i>Открыто      <i class="fa-solid fa-xmark text-red-500 mr-1"></i>Закрыто
                  </div>
-                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Обслуживание номеров доступно <b>24 часа</b> (за дополнительную плату).</div>
+                 <div class="crystal-panel mb-6 text-sm leading-relaxed">Наше обслуживание номеров работает <b>круглосуточно</b> и предоставляется за дополнительную плату.<br><br>Для оформления заказа, пожалуйста, наберите <b>6666</b> с телефона в вашем номере или нажмите кнопку ниже для быстрого заказа через WhatsApp.</div>
                  <a href="http://wa.me/905497844996" target="_blank" class="crystal-btn flex justify-center items-center w-full py-4 text-center text-lg bg-green-500 border-green-600"><i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Заказать Обслуживание</a>`
         },
         room: {
@@ -1032,10 +1115,10 @@
                     <a href="https://www.instagram.com/crystalhotels/" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
                     <a href="https://crystalhotels.com.tr" target="_blank" data-hotel-web class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
                  </div>`,
-            de: `<div class="crystal-panel mb-8 text-sm leading-relaxed">Die <b>Crystal Hotels App</b> bietet einen zentralen Zugang zu <b>täglichen Aktivitäten, Show-Programmen</b> und wichtigen Informationen zum Aufenthalt.</div>
+            de: `<div class="crystal-panel mb-8 text-sm leading-relaxed">Die <b>Crystal Hotels App</b> bietet einen zentralen Zugang zu <b>täglichen Aktivitäten, Show-Programmen</b> und wichtigen Informationen zum Aufenthalt und sorgt so für ein reibungsloses Gästeerlebnis.</div>
                  <div class="flex space-x-3 mb-8">
-                    <a href="https://apps.apple.com/tr/app/crystal-hotels/id6744818940" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-apple text-[28px] block mb-1"></i> Crystal Hotels App für iOS herunterladen</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.epigra.crystal_hotels&pli=1" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-google-play text-[28px] block mb-1"></i> Crystal Hotels App für Android herunterladen</a>
+                    <a href="https://apps.apple.com/tr/app/crystal-hotels/id6744818940" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-apple text-[28px] block mb-1"></i> Crystal Hotels App für iOS</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.epigra.crystal_hotels&pli=1" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-google-play text-[28px] block mb-1"></i> Crystal Hotels App für Android</a>
                  </div>
                  <button type="button" onclick="document.getElementById('live-schedule-container').classList.remove('hidden'); this.style.display='none'; renderActivities();" class="crystal-btn flex justify-center items-center w-full py-4 text-center text-lg mb-8"><i class="fa-solid fa-calendar-day mr-2"></i> Live-Programm ansehen!</button>
                  <div id="live-schedule-container" class="hidden mb-8">
@@ -1044,11 +1127,17 @@
                             <div style="text-align:center; color:#888; font-size: 12px;">Loading Activities...</div>
                         </div>
                     </div>
+                 </div>
+                 <h3 class="font-bold text-gray-700 text-center mb-4 text-sm uppercase">Folgen Sie uns</h3>
+                 <div class="flex justify-center items-center space-x-8 text-sky-500 text-4xl mb-4">
+                    <a href="https://www.facebook.com/crystalhotelscomtr/?locale=tr_TR" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/crystalhotels/" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://crystalhotels.com.tr" target="_blank" data-hotel-web class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
                  </div>`,
             ru: `<div class="crystal-panel mb-8 text-sm leading-relaxed">Приложение <b>Crystal Hotels App</b> обеспечивает мгновенный доступ к ежедневным мероприятиям, шоу-программам и <b>всей важной информации</b> о вашем пребывании.</div>
                  <div class="flex space-x-3 mb-8">
-                    <a href="https://apps.apple.com/tr/app/crystal-hotels/id6744818940" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-apple text-[28px] block mb-1"></i> Скачать Crystal Hotels App для iOS</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.epigra.crystal_hotels&pli=1" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-google-play text-[28px] block mb-1"></i> Скачать Crystal Hotels App для Android</a>
+                    <a href="https://apps.apple.com/tr/app/crystal-hotels/id6744818940" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-apple text-[28px] block mb-1"></i> Скачать для iOS</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.epigra.crystal_hotels&pli=1" target="_blank" class="crystal-btn flex-1 py-3 text-xs text-center block leading-tight"><i class="fa-brands fa-google-play text-[28px] block mb-1"></i> Скачать для Android</a>
                  </div>
                  <button type="button" onclick="document.getElementById('live-schedule-container').classList.remove('hidden'); this.style.display='none'; renderActivities();" class="crystal-btn flex justify-center items-center w-full py-4 text-center text-lg mb-8"><i class="fa-solid fa-calendar-day mr-2"></i> Посмотреть текущую программу!</button>
                  <div id="live-schedule-container" class="hidden mb-8">
@@ -1057,23 +1146,29 @@
                             <div style="text-align:center; color:#888; font-size: 12px;">Loading Activities...</div>
                         </div>
                     </div>
+                 </div>
+                 <h3 class="font-bold text-gray-700 text-center mb-4 text-sm uppercase">Подписывайтесь на нас</h3>
+                 <div class="flex justify-center items-center space-x-8 text-sky-500 text-4xl mb-4">
+                    <a href="https://www.facebook.com/crystalhotelscomtr/?locale=tr_TR" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/crystalhotels/" target="_blank" class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://crystalhotels.com.tr" target="_blank" data-hotel-web class="hover:text-sky-600 transition transform hover:scale-110"><i class="fa-solid fa-globe"></i></a>
                  </div>`
         },
         map: {
-            tr: buildZoomableImageHTML('map.png', 'map.PNG', 'TESİS HARİTASI', 'İki parmakla yakınlaştırın', 'Tam Ekran', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Lütfen GitHub\'a <b>map.png</b> dosyasını yükleyin.</div>'),
-            en: buildZoomableImageHTML('map.png', 'map.PNG', 'HOTEL MAP', 'Pinch to zoom', 'Fullscreen', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Please upload <b>map.png</b> to GitHub.</div>'),
-            de: buildZoomableImageHTML('map.png', 'map.PNG', 'KARTE & SHOPS', 'Mit 2 Fingern zoomen', 'Vollbild', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Bitte <b>map.png</b> hochladen.</div>'),
-            ru: buildZoomableImageHTML('map.png', 'map.PNG', 'КАРТА И МАГАЗИНЫ', 'Масштаб 2 пальцами', 'Полный экран', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Загрузите <b>map.png</b>.</div>')
+            tr: buildZoomableImageHTML('map.png', 'map.PNG,map.jpg,map.JPG', 'TESİS HARİTASI', 'İki parmakla yakınlaştırın', 'Tam Ekran', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Lütfen GitHub\'a <b>map.png</b> dosyasını yükleyin.</div>'),
+            en: buildZoomableImageHTML('map.png', 'map.PNG,map.jpg,map.JPG', 'HOTEL MAP', 'Pinch to zoom', 'Fullscreen', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Please upload <b>map.png</b> to GitHub.</div>'),
+            de: buildZoomableImageHTML('map.png', 'map.PNG,map.jpg,map.JPG', 'KARTE & SHOPS', 'Mit 2 Fingern zoomen', 'Vollbild', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Bitte <b>map.png</b> hochladen.</div>'),
+            ru: buildZoomableImageHTML('map.png', 'map.PNG,map.jpg,map.JPG', 'КАРТА И МАГАЗИНЫ', 'Масштаб 2 пальцами', 'Полный экран', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Загрузите <b>map.png</b>.</div>')
         },
         food: {
             tr: `<h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">Hizmet Saatleri</h3>` +
-                buildZoomableImageHTML('fb-hourstr.png', 'fb-hourstr.PNG', 'HİZMET SAATLERİ', 'İki parmakla yakınlaştırın', 'Tam Ekran', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Lütfen GitHub\'a <b>fb-hourstr.png</b> dosyasını yükleyin.</div>'),
+                buildZoomableImageHTML('fb-hourstr.png', 'fb-hourstr.PNG,fb-hourstr.jpg,fb-hourstr.JPG', 'HİZMET SAATLERİ', 'İki parmakla yakınlaştırın', 'Tam Ekran', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Lütfen GitHub\'a <b>fb-hourstr.png</b> dosyasını yükleyin.</div>'),
             en: `<h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">Operation Hours</h3>` +
-                buildZoomableImageHTML('fb-hours.png', 'fb-hours.PNG', 'OPERATION HOURS', 'Pinch to zoom', 'Fullscreen', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Please upload <b>fb-hours.png</b> to GitHub.</div>'),
+                buildZoomableImageHTML('fb-hours.png', 'fb-hours.PNG,fb-hoursen.png,fb-hours.jpg', 'OPERATION HOURS', 'Pinch to zoom', 'Fullscreen', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Please upload <b>fb-hours.png</b> to GitHub.</div>'),
             de: `<h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">Betriebszeiten</h3>` +
-                buildZoomableImageHTML('fb-hoursde.png', 'fb-hoursde.PNG', 'BETRIEBSZEITEN', 'Mit 2 Fingern zoomen', 'Vollbild', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Bitte <b>fb-hoursde.png</b> hochladen.</div>'),
+                buildZoomableImageHTML('fb-hoursde.png', 'fb-hoursde.PNG,fb-hoursde.jpg,fb-hoursde.JPG', 'BETRIEBSZEITEN', 'Mit 2 Fingern zoomen', 'Vollbild', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Bitte <b>fb-hoursde.png</b> hochladen.</div>'),
             ru: `<h3 class="font-bold text-gray-700 text-center mb-3 text-sm uppercase">Часы работы</h3>` +
-                buildZoomableImageHTML('fb-hoursru.png', 'fb-hoursru.PNG', 'ЧАСЫ РАБОТЫ', 'Масштаб 2 пальцами', 'Полный экран', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Загрузите <b>fb-hoursru.png</b>.</div>')
+                buildZoomableImageHTML('fb-hoursru.png', 'fb-hoursru.PNG,fb-hoursru.jpg,fb-hoursru.JPG', 'ЧАСЫ РАБОТЫ', 'Масштаб 2 пальцами', 'Полный экран', '<div class="bg-gray-100 p-10 text-center rounded-xl text-gray-400">Загрузите <b>fb-hoursru.png</b>.</div>')
         }
     };
 
@@ -1203,6 +1298,14 @@
         document.getElementById('dropdown-icon').style.transform = 'rotate(0deg)';
     }
 
+    function uiGoToHotelSelection() {
+        if (window.history.state && window.history.state.screen === 'menu') {
+            window.history.back();
+        } else {
+            goToHotelSelection();
+        }
+    }
+
     function changeLang(lang) {
         if (!translations[lang]) lang = 'tr';
         currentLang = lang;
@@ -1318,6 +1421,14 @@
         renderMainContent(true);
     }
 
+    function uiGoBackToMenu() {
+        if (window.history.state && window.history.state.screen === 'subpage') {
+            window.history.back();
+        } else {
+            goBackToMenu();
+        }
+    }
+
     window.addEventListener('popstate', function() {
         var modal = document.getElementById('preview-modal');
         if (modal && modal.classList.contains('open')) {
@@ -1351,15 +1462,16 @@
     var activeFileData = null;
     var pdfPageData = [];
     var fileMemoryCache = {};
+    var pdfSearchTimer = null;
 
-    // Tam Ekran Modal İçin Pinch-to-Zoom Motoru
     var modalZoomCtrl = createPinchZoomController(
         document.getElementById('preview-viewport'),
         document.getElementById('preview-pages-wrapper'),
         {
             minZoom: 0.85,
             maxZoom: 4.0,
-            baseMaxWidth: '760px',
+            maxBasePx: 760,
+            viewportPadding: 12,
             onZoomChange: function(z) {
                 currentZoom = z;
                 document.getElementById('zoom-level-label').innerText = Math.round(z * 100) + '%';
@@ -1425,7 +1537,15 @@
         onMainSearch('');
     }
 
+    function onPdfSearchInput(val) {
+        clearTimeout(pdfSearchTimer);
+        pdfSearchTimer = setTimeout(function() {
+            searchInPdf(val);
+        }, 120);
+    }
+
     function clearPdfSearch() {
+        clearTimeout(pdfSearchTimer);
         document.getElementById('voucher-input').value = '';
         searchInPdf('');
     }
@@ -1523,9 +1643,13 @@
 
         var cardsHtml = filteredFiles.map(function(file, idx) {
             var thumbUrl = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w400';
+            var fallbackTitle = escapeHtml((file.title || '').replace(/^\d+_[A-Z]+_/, '').replace(/\.[^.]+$/, ''));
             return '<div onclick="openPreviewByIndex(' + idx + ')" class="thumb-card">' +
-                '<img src="' + thumbUrl + '" alt="" loading="lazy" class="thumb-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
-                '<div style="display:none;" class="w-full h-full items-center justify-center bg-slate-50 text-sky-400"><i class="fa-regular fa-file-lines text-4xl"></i></div>' +
+                '<img src="' + thumbUrl + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="thumb-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
+                '<div style="display:none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-slate-50 text-sky-500">' +
+                    '<i class="fa-regular fa-file-lines text-3xl mb-2"></i>' +
+                    '<span class="text-[10px] font-bold text-slate-600 line-clamp-3 break-words">' + fallbackTitle + '</span>' +
+                '</div>' +
             '</div>';
         }).join('');
 
@@ -1546,7 +1670,6 @@
             .catch(function() {});
     }
 
-    // Harita ve Hizmet Saatleri İçin Tam Ekran Yakınlaştırma Modalı
     function openStaticImageModal(imgSrc, titleText) {
         if (!imgSrc) return;
         var modal = document.getElementById('preview-modal');
@@ -1718,7 +1841,7 @@
             if (document.activeElement && document.activeElement.id === 'voucher-input') return;
             if (e.key === 'ArrowRight' && currentFileIndex !== -1) navigatePreview(1);
             else if (e.key === 'ArrowLeft' && currentFileIndex !== -1) navigatePreview(-1);
-            else if (e.key === 'Escape') closePreview();
+            else if (e.key === 'Escape') uiClosePreview();
         });
     })();
 
@@ -1994,6 +2117,7 @@
     function closePreview() {
         var modal = document.getElementById('preview-modal');
         if (!modal || !modal.classList.contains('open')) return;
+        clearTimeout(pdfSearchTimer);
         modal.classList.remove('open');
         document.getElementById('preview-pages-wrapper').innerHTML = '';
         document.body.style.overflow = '';
@@ -2002,14 +2126,24 @@
         modalZoomCtrl.reset();
     }
 
+    function uiClosePreview() {
+        var modal = document.getElementById('preview-modal');
+        if (!modal || !modal.classList.contains('open')) return;
+        if (window.history.state && window.history.state.screen === 'modal') {
+            window.history.back();
+        } else {
+            closePreview();
+        }
+    }
+
     // =========================================================================
     // 6. CANLI WIDGET SİSTEMLERİ (YEME-İÇME VE AKTİVİTELER)
     // =========================================================================
     const uiTextsMain = {
-        en: { title: "OPEN RIGHT NOW", until: "until", weather: "(Subject to weather conditions)" },
-        tr: { title: "ŞU AN AÇIK", until: "kapanış", weather: "(Hava şartlarına bağlı değişebilir)" },
-        ru: { title: "ОТКРЫТО СЕЙЧАС", until: "до", weather: "(Зависит от погодных условий)" },
-        de: { title: "JETZT GEÖFFNET", until: "bis", weather: "(Wetterbedingt variabel)" }
+        en: { title: "OPEN RIGHT NOW", until: "until", weather: "(Subject to weather conditions)", empty: "No active service right now." },
+        tr: { title: "ŞU AN AÇIK", until: "kapanış", weather: "(Hava şartlarına bağlı değişebilir)", empty: "Şu an aktif servis bulunmamaktadır." },
+        ru: { title: "ОТКРЫТО СЕЙЧАС", until: "до", weather: "(Зависит от погодных условий)", empty: "Сейчас нет активных сервисов." },
+        de: { title: "JETZT GEÖFFNET", until: "bis", weather: "(Wetterbedingt variabel)", empty: "Derzeit kein aktiver Service." }
     };
     
     const mainSchedule = [
@@ -2049,7 +2183,7 @@
         });
 
         let finalHTML = `<div class="now-title">${flags[lang]} ${uiTextsMain[lang].title} ${flags[lang]}</div>
-                         <div id="active-events" class="events-scroll hide-scroll">${activeEventsHTML || '<div class="text-center text-gray-400 font-semibold py-2 text-xs">No active service.</div>'}</div>
+                         <div id="active-events" class="events-scroll hide-scroll">${activeEventsHTML || '<div class="text-center text-gray-400 font-semibold py-2 text-xs">' + uiTextsMain[lang].empty + '</div>'}</div>
                          <div class="weather-note">${uiTextsMain[lang].weather}</div>`;
 
         let wrapper = document.getElementById('content-wrapper');
@@ -2150,7 +2284,7 @@
     (function bootApp() {
         var paramLang = (urlParams.get('lang') || '').toLowerCase();
         var browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-        var startLang = translations[paramLang] ? paramLang : ((isDirectDeparture || hasDirectHotel) && translations[browserLang] ? browserLang : 'tr');
+        var startLang = translations[paramLang] ? paramLang : (translations[browserLang] ? browserLang : 'tr');
 
         if (isDirectDeparture) {
             var targetKey = hasDirectHotel ? requestedHotelKey : 'sunset';
@@ -2160,8 +2294,8 @@
         } else if (hasDirectHotel) {
             selectHotel(requestedHotelKey, true);
             changeLang(startLang);
-        } else if (translations[paramLang]) {
-            changeLang(paramLang);
+        } else {
+            changeLang(startLang);
         }
     })();
 
