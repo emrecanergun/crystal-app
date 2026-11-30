@@ -1,1 +1,930 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Crystal Hotels - Departure List</title>
+    <link rel="icon" type="image/png" href="crystallogo.png">
+    <link rel="apple-touch-icon" href="crystallogo.png">
+    <meta name="apple-mobile-web-app-title" content="Crystal Hotels">
+    <meta name="application-name" content="Crystal Hotels">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ffffff">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #f8fafc; margin: 0; padding: 0; overflow-x: hidden; }
+        .app-container { max-width: 480px; margin: 0 auto; background-color: #ffffff; min-height: 100dvh; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 30px rgba(0,0,0,0.04); }
+        .dashed-border-t { border-top: 1px dashed #e5e7eb; }
+        .info-card { background: linear-gradient(145deg, #f4fbfe 0%, #ffffff 100%); border: 1px solid #d4eef7; border-top: 3px solid #49bad5; border-radius: 14px; box-shadow: 0 6px 20px rgba(73, 186, 213, 0.10); overflow: hidden; }
+        .voucher-highlight { background-color: #e0f5fb; color: #0369a1; padding: 1px 6px; border-radius: 5px; font-weight: 700; border: 1px solid rgba(73, 186, 213, 0.35); }
+        .crystal-btn { background-color: #49bad5; border-radius: 8px; color: #ffffff; font-weight: 600; cursor: pointer; border: 1px solid #3ca5be; }
+        .crystal-btn:active { transform: scale(0.97); }
+        .lang-btn { padding: 4px 8px; background-color: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 9px; font-weight: 700; color: #374151; cursor: pointer; transition: all 0.15s ease; }
+        .lang-btn.active { background-color: #e0f2fe; border-color: #49bad5; color: #0369a1; }
 
+        .search-box {
+            display: flex; align-items: center; background: #f8fafc; border: 1.5px solid #cbd5e1;
+            border-radius: 12px; padding: 9px 12px; transition: all 0.2s ease;
+        }
+        .search-box:focus-within {
+            background: #ffffff; border-color: #49bad5; box-shadow: 0 0 0 3px rgba(73, 186, 213, 0.18);
+        }
+
+        .thumb-card {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+            aspect-ratio: 3 / 4; position: relative; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .thumb-card:active { transform: scale(0.97); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+        .thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #f8fafc; }
+
+        .spinner { width: 28px; height: 28px; border: 3px solid rgba(73, 186, 213, 0.25); border-radius: 50%; border-top-color: #49bad5; animation: spin 0.9s linear infinite; margin: 0 auto 10px auto; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #preview-modal { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.94); z-index: 5000; display: none; flex-direction: column; }
+        #preview-modal.open { display: flex; }
+        #preview-viewport { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: block; touch-action: pan-x pan-y; }
+
+        .pdf-page-container {
+            position: relative; isolation: isolate; background: #ffffff; border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35); margin-bottom: 14px; overflow: hidden; width: 100%;
+        }
+        .pdf-page-canvas { display: block; width: 100% !important; max-width: none !important; height: auto !important; }
+        .pdf-highlight-layer { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+        .pdf-highlight-mark {
+            position: absolute; background-color: #fde047; border-bottom: 2px solid #ea580c;
+            border-radius: 3px; box-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
+            transform-origin: center; animation: pulseHighlight 1.3s ease-in-out infinite;
+        }
+        @keyframes pulseHighlight {
+            0%, 100% { background-color: #fde047; transform: scale(1); }
+            50% { background-color: #facc15; transform: scale(1.06); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Üst Bar: Ana Menüye Geri Dön, Yenile & Dil Seçimi -->
+    <div class="flex justify-between items-center px-5 pt-3.5 shrink-0 gap-2">
+        <div class="flex items-center space-x-1.5">
+            <button type="button" onclick="goBackToHub()" class="text-gray-600 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm active:scale-95">
+                <i class="fa-solid fa-arrow-left text-[10px] mr-1.5 text-gray-700"></i>
+                <span id="btn-back-text" class="text-[9px] font-bold tracking-wide uppercase">Menü</span>
+            </button>
+
+            <button type="button" onclick="fetchFiles(true)" class="text-gray-500 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm active:scale-95">
+                <i id="refresh-icon" class="fa-solid fa-rotate-right text-[10px] mr-1.5 text-[#49bad5]"></i>
+                <span id="btn-refresh-text" class="text-[9px] font-bold tracking-wide uppercase">Yenile</span>
+            </button>
+        </div>
+
+        <div class="flex space-x-1 shrink-0">
+            <button type="button" onclick="changeLang('tr')" id="lang-tr" class="lang-btn active">🇹🇷 TR</button>
+            <button type="button" onclick="changeLang('en')" id="lang-en" class="lang-btn">🇬🇧 EN</button>
+            <button type="button" onclick="changeLang('de')" id="lang-de" class="lang-btn">🇩🇪 DE</button>
+            <button type="button" onclick="changeLang('ru')" id="lang-ru" class="lang-btn">🇷🇺 RU</button>
+        </div>
+    </div>
+
+    <!-- Dinamik Otel Başlığı -->
+    <div class="text-center px-5 mt-4 shrink-0">
+        <h1 id="hotel-title-heading" lang="en" class="font-['Cinzel'] font-bold text-2xl tracking-[3.5px] text-[#1e293b]">CRYSTAL SUNSET</h1>
+        <p lang="en" class="text-[11px] text-[#49bad5] mt-1 font-bold tracking-[0.28em]">DEPARTURE LIST</p>
+    </div>
+
+    <!-- 4 Dilli Bilgilendirme Kartı -->
+    <div class="px-5 mt-3.5 shrink-0">
+        <div class="info-card">
+            <div class="p-3.5 space-y-2.5">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-[#49bad5]/15 text-[#0284c7] flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-plane-departure text-xs"></i>
+                    </div>
+                    <p id="info-main" class="text-[11.5px] text-slate-700 leading-relaxed font-medium">
+                        Acenteler tarafından tarafımıza gönderilen çıkış bilgileri aşağıda listelenmiştir. Lütfen <span class="voucher-highlight">Transfer Voucher Numaranız</span> üzerinden kontrol sağlayınız.
+                    </p>
+                </div>
+                <div class="flex items-start gap-2 bg-amber-50/80 border border-amber-200/70 rounded-lg px-2.5 py-2">
+                    <i class="fa-solid fa-circle-info text-amber-500 text-[11px] mt-0.5 shrink-0"></i>
+                    <p id="info-notice" class="text-[10.5px] text-amber-900/85 leading-snug font-medium">
+                        Acente transferleri ve saatleri konusunda işletmemizin herhangi bir sorumluluğu bulunmamaktadır.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-[#49bad5] px-3.5 py-2 text-center">
+                <p id="info-farewell" class="text-[10.5px] text-white font-semibold tracking-wide">
+                    ✦ Keyifli yolculuklar dileriz, tekrardan görüşmek dileğiyle ✦
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arama Çubuğu -->
+    <div class="px-5 mt-3.5 shrink-0">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass text-[#49bad5] text-xs mr-2.5"></i>
+            <input id="main-search-input" type="text" oninput="onMainSearch(this.value)" placeholder="İsim, Voucher No veya Acente ara..." class="bg-transparent text-slate-700 placeholder-slate-400 text-xs font-medium w-full focus:outline-none">
+            <button type="button" id="main-search-clear" onclick="clearMainSearch()" class="hidden ml-2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center shrink-0 transition">
+                <i class="fa-solid fa-xmark text-[11px]"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2'li Önizleme Izgarası -->
+    <div class="px-5 py-3.5 flex-grow">
+        <div id="files-container">
+            <div class="text-center py-10 text-gray-400 text-xs font-medium">
+                <div class="spinner"></div>
+                <span id="loading-list-text">Güncel listeler kontrol ediliyor...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Logo -->
+    <div class="dashed-border-t py-3 mt-auto flex justify-center items-center bg-white shrink-0">
+        <img src="mainlogo.png" alt="Crystal Hotels" onerror="this.style.display='none'" class="h-6 object-contain opacity-85">
+    </div>
+</div>
+
+<!-- SAĞA-SOLA KAYDIRMALI ÖNİZLEME MODALI -->
+<div id="preview-modal">
+    <div class="bg-white border-b border-gray-200 px-3 py-2.5 flex items-center justify-between shrink-0">
+        <button type="button" onclick="closePreview()" class="flex items-center text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+            <i class="fa-solid fa-arrow-left mr-1.5 text-[#49bad5]"></i>
+            <span id="modal-close-text">Kapat</span>
+        </button>
+
+        <div class="flex items-center space-x-2">
+            <button type="button" id="btn-prev-file" onclick="navigatePreview(-1)" class="w-8 h-8 rounded-lg bg-gray-100 text-slate-700 flex items-center justify-center active:scale-95 disabled:opacity-30">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <span id="modal-counter" class="text-xs font-extrabold text-slate-700 min-w-[44px] text-center">1 / 1</span>
+            <button type="button" id="btn-next-file" onclick="navigatePreview(1)" class="w-8 h-8 rounded-lg bg-gray-100 text-slate-700 flex items-center justify-center active:scale-95 disabled:opacity-30">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <button type="button" onclick="downloadCurrentFile()" class="crystal-btn px-3 py-1.5 text-xs flex items-center shrink-0">
+            <i class="fa-solid fa-download mr-1.5 text-[11px]"></i>
+            <span id="modal-download-text">İndir</span>
+        </button>
+    </div>
+
+    <div class="bg-slate-800 text-white px-3 py-2 flex items-center justify-between gap-2 text-xs border-b border-slate-700 shrink-0">
+        <div id="pdf-search-box" class="flex items-center bg-slate-700/80 rounded-lg px-2.5 py-1 flex-1 max-w-[240px] border border-slate-600">
+            <i class="fa-solid fa-magnifying-glass text-amber-300 text-[11px] mr-2"></i>
+            <input id="voucher-input" type="text" oninput="searchInPdf(this.value)" placeholder="Voucher No / İsim ara..." class="bg-transparent text-white placeholder-slate-400 text-[11px] w-full focus:outline-none">
+            <span id="search-match-info" class="text-[9px] text-amber-300 font-bold ml-1 whitespace-nowrap"></span>
+            <button type="button" id="pdf-search-clear" onclick="clearPdfSearch()" class="hidden ml-1.5 text-slate-300 hover:text-white">
+                <i class="fa-solid fa-circle-xmark text-xs"></i>
+            </button>
+        </div>
+        <div class="flex items-center space-x-1.5 shrink-0 ml-auto">
+            <button type="button" onclick="adjustZoom(-0.35)" class="w-7 h-7 rounded bg-slate-700 hover:bg-slate-600 flex items-center justify-center active:scale-95"><i class="fa-solid fa-minus text-[10px]"></i></button>
+            <button type="button" onclick="resetZoom()" id="zoom-level-label" class="px-2 h-7 rounded bg-slate-700 text-[10px] font-bold min-w-[46px]">100%</button>
+            <button type="button" onclick="adjustZoom(0.35)" class="w-7 h-7 rounded bg-[#49bad5] text-white flex items-center justify-center active:scale-95"><i class="fa-solid fa-plus text-[10px]"></i></button>
+        </div>
+    </div>
+
+    <div id="preview-viewport">
+        <div id="preview-loader" class="pt-32 text-center text-white">
+            <div class="spinner" style="border-top-color:#ffffff;"></div>
+            <p id="modal-loading-text" class="text-xs text-slate-300 font-medium">Belge açılıyor...</p>
+        </div>
+        <div id="preview-pages-wrapper" style="width:100%; max-width:760px; margin:0 auto;"></div>
+    </div>
+</div>
+
+<script>
+// ============================================================================
+// 13 OTEL DEPARTURE API KONFİGÜRASYONU
+// Yeni bir otelin mail/Drive sistemini kurduğunuzda ilgili satırdaki apiUrl
+// tırnaklarının içine Apps Script linkini yapıştırmanız yeterlidir.
+// ============================================================================
+var HOTELS = {
+    prestige:       { title: "CRYSTAL PRESTIGE",         apiUrl: "" },
+    flora:          { title: "CRYSTAL FLORA",            apiUrl: "" },
+    centro:         { title: "CRYSTAL CENTRO",           apiUrl: "" },
+    tatbeach:       { title: "CRYSTAL TAT BEACH",        apiUrl: "" },
+    sunset:         { title: "CRYSTAL SUNSET",           apiUrl: "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uwm8shu1tB3aMOYadBwLeRMAgkyAv9bFHjL-DH9r2BnU2KCL9_l/exec" },
+    aura:           { title: "CRYSTAL AURA",             apiUrl: "" },
+    waterworld:     { title: "CRYSTAL WATERWORLD",       apiUrl: "" },
+    paraiso:        { title: "CRYSTAL PARAISO",          apiUrl: "" },
+    admiral:        { title: "CRYSTAL ADMIRAL",          apiUrl: "" },
+    deluxe:         { title: "CRYSTAL DE LUXE",          apiUrl: "" },
+    family:         { title: "CRYSTAL FAMILY",           apiUrl: "" },
+    boutique:       { title: "CRYSTAL BOUTIQUE",         apiUrl: "" },
+    worldofcolours: { title: "CRYSTAL WORLD OF COLOURS", apiUrl: "" }
+};
+
+var urlParams = new URLSearchParams(window.location.search);
+var rawHotelParam = (urlParams.get('hotel') || 'sunset').toLowerCase().replace(/[^a-z0-9]/g, '');
+var currentHotelKey = HOTELS[rawHotelParam] ? rawHotelParam : 'sunset';
+var SCRIPT_API_URL = HOTELS[currentHotelKey].apiUrl;
+
+var i18n = {
+    tr: {
+        backMenu: 'Menü',
+        infoMain: 'Acenteler tarafından tarafımıza gönderilen çıkış bilgileri aşağıda listelenmiştir. Lütfen <span class="voucher-highlight">Transfer Voucher Numaranız</span> üzerinden kontrol sağlayınız.',
+        infoNotice: 'Acente transferleri ve saatleri konusunda işletmemizin herhangi bir sorumluluğu bulunmamaktadır.',
+        infoFarewell: '✦ Keyifli yolculuklar dileriz, tekrardan görüşmek dileğiyle ✦',
+        refresh: 'Yenile',
+        mainSearchPlaceholder: 'İsim, Voucher No veya Acente ara...',
+        loadingList: 'Güncel listeler kontrol ediliyor...',
+        emptyList: 'Şu an için yüklenmiş aktif bir çıkış listesi bulunmamaktadır.',
+        noSearchResult: 'Aramanızla eşleşen bir çıkış listesi bulunamadı.',
+        close: 'Kapat', download: 'İndir', loadingDoc: 'Belge açılıyor...',
+        searchPlaceholder: 'Voucher No / İsim ara...', foundPage: 'Sayfa', notFound: 'Yok',
+        connectionError: 'Listeler alınamadı. Lütfen Yenile butonuna dokunun.'
+    },
+    en: {
+        backMenu: 'Menu',
+        infoMain: 'The departure information sent by travel agencies is listed below. Please verify using your <span class="voucher-highlight">Transfer Voucher Number</span>.',
+        infoNotice: 'Our establishment holds no responsibility regarding agency transfer operations or schedules.',
+        infoFarewell: '✦ We wish you a pleasant journey and hope to welcome you again ✦',
+        refresh: 'Refresh',
+        mainSearchPlaceholder: 'Search Name, Voucher No or Agency...',
+        loadingList: 'Checking latest departure lists...',
+        emptyList: 'There are currently no active departure lists available.',
+        noSearchResult: 'No departure list matched your search.',
+        close: 'Close', download: 'Download', loadingDoc: 'Opening document...',
+        searchPlaceholder: 'Search Voucher No...', foundPage: 'Page', notFound: '0',
+        connectionError: 'Could not load lists. Please tap Refresh.'
+    },
+    de: {
+        backMenu: 'Menü',
+        infoMain: 'Die von den Reiseagenturen übermittelten Abreiseinformationen sind unten aufgeführt. Bitte prüfen Sie diese anhand Ihrer <span class="voucher-highlight">Transfer-Vouchernummer</span>.',
+        infoNotice: 'Für Agenturtransfers und Abholzeiten übernimmt unser Haus keinerlei Haftung.',
+        infoFarewell: '✦ Wir wünschen Ihnen eine angenehme Reise und freuen uns auf ein Wiedersehen ✦',
+        refresh: 'Aktualisieren',
+        mainSearchPlaceholder: 'Name, Vouchernr. oder Agentur suchen...',
+        loadingList: 'Aktuelle Abreiselisten werden geladen...',
+        emptyList: 'Derzeit sind keine aktiven Abreiselisten vorhanden.',
+        noSearchResult: 'Keine passende Abreiseliste gefunden.',
+        close: 'Schließen', download: 'Laden', loadingDoc: 'Dokument wird geöffnet...',
+        searchPlaceholder: 'Vouchernr. suchen...', foundPage: 'Seite', notFound: '0',
+        connectionError: 'Verbindungsfehler. Bitte tippen Sie auf Aktualisieren.'
+    },
+    ru: {
+        backMenu: 'Меню',
+        infoMain: 'Ниже представлена информация о выезде от туристических агентств. Пожалуйста, проверьте данные по <span class="voucher-highlight">номеру трансферного ваучера</span>.',
+        infoNotice: 'Администрация отеля не несет ответственности за организацию и время трансферов агентств.',
+        infoFarewell: '✦ Желаем вам приятного путешествия и надеемся на новую встречу! ✦',
+        refresh: 'Обновить',
+        mainSearchPlaceholder: 'Поиск: Имя, Ваучер или Агентство...',
+        loadingList: 'Загрузка актуальных списков...',
+        emptyList: 'На данный момент активных списков на выезд нет.',
+        noSearchResult: 'По вашему запросу списков не найдено.',
+        close: 'Закрыть', download: 'Скачать', loadingDoc: 'Открытие документа...',
+        searchPlaceholder: 'Поиск по ваучеру...', foundPage: 'Стр.', notFound: 'Нет',
+        connectionError: 'Ошибка подключения. Пожалуйста, нажмите Обновить.'
+    }
+};
+
+var currentLang = 'tr';
+var allFiles = [];
+var filteredFiles = [];
+var rawSearchQuery = '';
+var searchQuery = '';
+var isLoading = false;
+var hasError = false;
+var currentFileIndex = -1;
+var currentZoom = 1.0;
+var activeFileData = null;
+var pdfPageData = [];
+var fileMemoryCache = {};
+
+// Aynı sekmede ilgili otelin Ana Menüsüne geri döner
+function goBackToHub() {
+    window.location.href = 'index.html?hotel=' + encodeURIComponent(currentHotelKey) + '&lang=' + encodeURIComponent(currentLang);
+}
+
+function normalizeText(str) {
+    return String(str || '')
+        .replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i')
+        .toLowerCase()
+        .replace(/\u0307/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function normSingleChar(ch) {
+    if (/\s/.test(ch)) return ' ';
+    if (ch === 'İ' || ch === 'I' || ch === 'ı') return 'i';
+    return ch.toLowerCase().charAt(0);
+}
+
+function changeLang(lang) {
+    if (!i18n[lang]) lang = 'tr';
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    var t = i18n[lang];
+
+    ['tr', 'en', 'de', 'ru'].forEach(function(l) {
+        var btn = document.getElementById('lang-' + l);
+        if (btn) btn.classList.toggle('active', l === lang);
+    });
+
+    document.getElementById('btn-back-text').innerText = t.backMenu;
+    document.getElementById('info-main').innerHTML = t.infoMain;
+    document.getElementById('info-notice').innerText = t.infoNotice;
+    document.getElementById('info-farewell').innerText = t.infoFarewell;
+    document.getElementById('btn-refresh-text').innerText = t.refresh;
+    document.getElementById('main-search-input').placeholder = t.mainSearchPlaceholder;
+    document.getElementById('modal-close-text').innerText = t.close;
+    document.getElementById('modal-download-text').innerText = t.download;
+    document.getElementById('modal-loading-text').innerText = t.loadingDoc;
+    document.getElementById('voucher-input').placeholder = t.searchPlaceholder;
+
+    if (isLoading && allFiles.length === 0) {
+        var el = document.getElementById('loading-list-text');
+        if (el) el.innerText = t.loadingList;
+        return;
+    }
+    if (hasError && allFiles.length === 0) {
+        document.getElementById('files-container').innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs font-semibold text-center">' + t.connectionError + '</div>';
+        return;
+    }
+    if (filteredFiles.length === 0) {
+        renderFiles();
+    }
+}
+
+function onMainSearch(val) {
+    rawSearchQuery = (val || '').trim();
+    searchQuery = normalizeText(rawSearchQuery);
+    var clearBtn = document.getElementById('main-search-clear');
+    if (rawSearchQuery.length > 0) clearBtn.classList.remove('hidden');
+    else clearBtn.classList.add('hidden');
+
+    if (!isLoading || allFiles.length > 0) {
+        applyFilterAndRender();
+    }
+}
+
+function clearMainSearch() {
+    document.getElementById('main-search-input').value = '';
+    onMainSearch('');
+}
+
+function clearPdfSearch() {
+    document.getElementById('voucher-input').value = '';
+    searchInPdf('');
+}
+
+function applyFilterAndRender() {
+    if (!searchQuery) {
+        filteredFiles = allFiles.slice();
+    } else {
+        filteredFiles = allFiles.filter(function(f) {
+            var haystack = normalizeText((f.searchText || '') + ' ' + (f.title || ''));
+            return haystack.indexOf(searchQuery) !== -1;
+        });
+    }
+    renderFiles();
+}
+
+function fetchFiles(forceRefresh) {
+    var container = document.getElementById('files-container');
+    var refreshIcon = document.getElementById('refresh-icon');
+    var t = i18n[currentLang];
+
+    // Henüz Drive bağlantısı kurulmamış bir otel açıldıysa temiz boş ekran göster
+    if (!SCRIPT_API_URL) {
+        isLoading = false;
+        hasError = false;
+        allFiles = [];
+        filteredFiles = [];
+        if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+        renderFiles();
+        return;
+    }
+
+    isLoading = true;
+    hasError = false;
+    if (refreshIcon) refreshIcon.classList.add('fa-spin');
+
+    if (forceRefresh) {
+        allFiles = [];
+        filteredFiles = [];
+        fileMemoryCache = {};
+    }
+
+    if (allFiles.length === 0) {
+        container.innerHTML = '<div class="text-center py-10 text-gray-400 text-xs font-medium"><div class="spinner"></div><span id="loading-list-text">' + t.loadingList + '</span></div>';
+    }
+
+    var controller = new AbortController();
+    var timeoutId = setTimeout(function() { controller.abort(); }, 15000);
+    var url = SCRIPT_API_URL + '?action=list' + (forceRefresh ? '&nocache=1' : '') + '&t=' + Date.now();
+
+    fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal })
+        .then(function(res) { return res.text(); })
+        .then(function(raw) {
+            clearTimeout(timeoutId);
+            isLoading = false;
+            if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+            var data = JSON.parse(raw);
+            if (data.status === 'ok') {
+                allFiles = data.files || [];
+                applyFilterAndRender();
+            } else {
+                hasError = true;
+                container.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs font-semibold text-center">' + i18n[currentLang].connectionError + '</div>';
+            }
+        })
+        .catch(function() {
+            clearTimeout(timeoutId);
+            isLoading = false;
+            hasError = true;
+            if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+            container.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs font-semibold text-center">' + i18n[currentLang].connectionError + '</div>';
+        });
+}
+
+function renderFiles() {
+    var container = document.getElementById('files-container');
+    var t = i18n[currentLang];
+
+    if (filteredFiles.length === 0) {
+        var msg = (allFiles.length > 0 && searchQuery) ? t.noSearchResult : t.emptyList;
+        container.innerHTML = '<div class="text-center py-10 px-4 bg-gray-50 rounded-xl border border-dashed border-gray-200"><i class="fa-regular fa-folder-open text-2xl text-gray-300 mb-2 block"></i><p class="text-xs text-gray-500 font-medium">' + msg + '</p></div>';
+        return;
+    }
+
+    var cardsHtml = filteredFiles.map(function(file, idx) {
+        var thumbUrl = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w400';
+        return '<div onclick="openPreviewByIndex(' + idx + ')" class="thumb-card">' +
+            '<img src="' + thumbUrl + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="thumb-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
+            '<div style="display:none;" class="w-full h-full items-center justify-center bg-slate-50 text-sky-400"><i class="fa-regular fa-file-lines text-4xl"></i></div>' +
+        '</div>';
+    }).join('');
+
+    container.innerHTML = '<div class="grid grid-cols-2 gap-3">' + cardsHtml + '</div>';
+}
+
+function preloadFile(index) {
+    if (!SCRIPT_API_URL || index < 0 || index >= filteredFiles.length) return;
+    var f = filteredFiles[index];
+    if (!f || fileMemoryCache[f.id]) return;
+    fetch(SCRIPT_API_URL + '?action=file&id=' + encodeURIComponent(f.id), { method: 'GET', redirect: 'follow' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data && data.status === 'ok') fileMemoryCache[f.id] = data;
+        })
+        .catch(function() {});
+}
+
+function openPreviewByIndex(index) {
+    if (index < 0 || index >= filteredFiles.length) return;
+    currentFileIndex = index;
+    var meta = filteredFiles[index];
+    var t = i18n[currentLang];
+
+    var modal = document.getElementById('preview-modal');
+    var loader = document.getElementById('preview-loader');
+    var wrapper = document.getElementById('preview-pages-wrapper');
+    var searchBox = document.getElementById('pdf-search-box');
+    var pdfClearBtn = document.getElementById('pdf-search-clear');
+
+    document.getElementById('modal-counter').innerText = (index + 1) + ' / ' + filteredFiles.length;
+    document.getElementById('btn-prev-file').disabled = (index === 0);
+    document.getElementById('btn-next-file').disabled = (index === filteredFiles.length - 1);
+    document.getElementById('voucher-input').value = rawSearchQuery || '';
+    document.getElementById('search-match-info').innerText = '';
+    if (rawSearchQuery) pdfClearBtn.classList.remove('hidden');
+    else pdfClearBtn.classList.add('hidden');
+
+    wrapper.innerHTML = '';
+    loader.style.display = 'block';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    resetZoom();
+    pdfPageData = [];
+
+    var handlePayload = function(filePayload) {
+        if (currentFileIndex !== index) return;
+        activeFileData = { mimeType: filePayload.mimeType, base64: filePayload.base64, cleanTitle: meta.title };
+        var isImg = (filePayload.mimeType && filePayload.mimeType.indexOf('image') !== -1);
+        loader.style.display = 'none';
+        if (isImg) {
+            searchBox.classList.add('hidden');
+            var pageContainer = document.createElement('div');
+            pageContainer.className = 'pdf-page-container';
+            var img = document.createElement('img');
+            img.src = 'data:' + (filePayload.mimeType || 'image/jpeg') + ';base64,' + filePayload.base64;
+            img.className = 'pdf-page-canvas';
+            pageContainer.appendChild(img);
+            wrapper.appendChild(pageContainer);
+        } else {
+            searchBox.classList.remove('hidden');
+            renderPdfFromBase64(filePayload.base64, wrapper, index);
+        }
+        preloadFile(index + 1);
+        preloadFile(index - 1);
+    };
+
+    if (fileMemoryCache[meta.id]) {
+        handlePayload(fileMemoryCache[meta.id]);
+        return;
+    }
+
+    fetch(SCRIPT_API_URL + '?action=file&id=' + encodeURIComponent(meta.id), { method: 'GET', redirect: 'follow' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data.status !== 'ok') throw new Error(data.message || 'Error');
+            fileMemoryCache[meta.id] = data;
+            handlePayload(data);
+        })
+        .catch(function() {
+            if (currentFileIndex !== index) return;
+            loader.style.display = 'none';
+            wrapper.innerHTML = '<div class="bg-red-500/20 border border-red-400/40 text-white rounded-xl p-5 text-xs text-center mt-10">' + t.connectionError + '</div>';
+        });
+}
+
+function navigatePreview(step) {
+    var nextIndex = currentFileIndex + step;
+    if (nextIndex >= 0 && nextIndex < filteredFiles.length) {
+        openPreviewByIndex(nextIndex);
+    }
+}
+
+// Sağa-Sola Kaydırma + İki Parmakla Yakınlaştırma (Pinch-to-Zoom)
+(function initModalGestures() {
+    var viewport = document.getElementById('preview-viewport');
+    var wrapper = document.getElementById('preview-pages-wrapper');
+    var startX = 0, startY = 0, pinching = false, startDist = 1, startZoom = 1;
+
+    viewport.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 2) {
+            if (e.cancelable) e.preventDefault();
+            pinching = true;
+            var dx = e.touches[0].clientX - e.touches[1].clientX;
+            var dy = e.touches[0].clientY - e.touches[1].clientY;
+            startDist = Math.sqrt(dx * dx + dy * dy) || 1;
+            startZoom = currentZoom;
+        } else if (e.touches.length === 1) {
+            pinching = false;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }
+    }, { passive: false });
+
+    viewport.addEventListener('touchmove', function(e) {
+        if (pinching && e.touches.length === 2) {
+            if (e.cancelable) e.preventDefault();
+            var dx = e.touches[0].clientX - e.touches[1].clientX;
+            var dy = e.touches[0].clientY - e.touches[1].clientY;
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            var before = wrapper.getBoundingClientRect();
+            var rx = before.width > 0 ? (midX - before.left) / before.width : 0.5;
+            var ry = before.height > 0 ? (midY - before.top) / before.height : 0.5;
+
+            currentZoom = Math.min(3.5, Math.max(0.85, +(startZoom * (dist / startDist)).toFixed(2)));
+            applyZoom();
+
+            var after = wrapper.getBoundingClientRect();
+            viewport.scrollLeft += (after.left + rx * after.width) - midX;
+            viewport.scrollTop += (after.top + ry * after.height) - midY;
+        }
+    }, { passive: false });
+
+    viewport.addEventListener('touchend', function(e) {
+        if (pinching) {
+            if (e.touches.length < 2) setTimeout(function() { pinching = false; }, 100);
+            return;
+        }
+        if (currentZoom > 1.05 || e.changedTouches.length !== 1) return;
+        var diffX = e.changedTouches[0].clientX - startX;
+        var diffY = e.changedTouches[0].clientY - startY;
+
+        if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+            if (diffX < 0) navigatePreview(1);
+            else navigatePreview(-1);
+        }
+    }, { passive: true });
+
+    document.addEventListener('keydown', function(e) {
+        if (currentFileIndex === -1) return;
+        if (document.activeElement && document.activeElement.id === 'voucher-input') return;
+        if (e.key === 'ArrowRight') navigatePreview(1);
+        else if (e.key === 'ArrowLeft') navigatePreview(-1);
+        else if (e.key === 'Escape') closePreview();
+    });
+})();
+
+function buildPageSearchIndex(items) {
+    var fullStr = '';
+    var charRefs = [];
+    var prevEndX = null;
+    var prevY = null;
+
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var raw = String(item.str || '').replace(/\u0307/g, '');
+        if (!raw) continue;
+
+        var tr = item.transform || [10, 0, 0, 10, 0, 0];
+        var tx = tr[4];
+        var ty = tr[5];
+        var fontH = item.height || Math.hypot(tr[2], tr[3]) || Math.abs(tr[0]) || 10;
+        var itemW = item.width || 0;
+
+        if (fullStr.length > 0 && fullStr.charAt(fullStr.length - 1) !== ' ') {
+            var sameLine = (prevY !== null) && (Math.abs(ty - prevY) < fontH * 0.5);
+            var gap = (prevEndX !== null) ? (tx - prevEndX) : 999;
+            if (!sameLine || gap > fontH * 0.22 || gap < -fontH * 0.5) {
+                fullStr += ' ';
+                charRefs.push(null);
+            }
+        }
+
+        for (var c = 0; c < raw.length; c++) {
+            var normCh = normSingleChar(raw.charAt(c));
+            if (normCh === ' ' && (fullStr.length === 0 || fullStr.charAt(fullStr.length - 1) === ' ')) {
+                continue;
+            }
+            fullStr += normCh;
+            charRefs.push({ itemIdx: i, cIdx: c, len: raw.length });
+        }
+
+        prevEndX = tx + itemW;
+        prevY = ty;
+        if (item.hasEOL && fullStr.length > 0 && fullStr.charAt(fullStr.length - 1) !== ' ') {
+            fullStr += ' ';
+            charRefs.push(null);
+            prevEndX = null;
+            prevY = null;
+        }
+    }
+
+    return { fullStr: fullStr, charRefs: charRefs };
+}
+
+async function renderPdfFromBase64(base64, wrapper, expectedIndex) {
+    if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    var bytes = base64ToUint8Array(base64);
+    var pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+
+    for (var pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        if (currentFileIndex !== expectedIndex) return;
+        var page = await pdf.getPage(pageNum);
+        var viewport = page.getViewport({ scale: 1.6 });
+
+        var pageContainer = document.createElement('div');
+        pageContainer.className = 'pdf-page-container';
+
+        var canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page-canvas';
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        var highlightLayer = document.createElement('div');
+        highlightLayer.className = 'pdf-highlight-layer';
+
+        pageContainer.appendChild(canvas);
+        pageContainer.appendChild(highlightLayer);
+        wrapper.appendChild(pageContainer);
+
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
+
+        try {
+            var tc = await page.getTextContent();
+            var idxData = buildPageSearchIndex(tc.items || []);
+            pdfPageData.push({
+                pageNum: pageNum,
+                viewport: viewport,
+                items: tc.items || [],
+                fullStr: idxData.fullStr,
+                charRefs: idxData.charRefs,
+                highlightLayer: highlightLayer
+            });
+        } catch (e) {}
+    }
+
+    if (rawSearchQuery && currentFileIndex === expectedIndex) {
+        searchInPdf(rawSearchQuery);
+    }
+}
+
+function searchInPdf(query) {
+    var infoEl = document.getElementById('search-match-info');
+    var clearBtn = document.getElementById('pdf-search-clear');
+    var t = i18n[currentLang];
+    var q = normalizeText(query);
+
+    if (query && query.length > 0) clearBtn.classList.remove('hidden');
+    else clearBtn.classList.add('hidden');
+
+    pdfPageData.forEach(function(p) {
+        p.highlightLayer.innerHTML = '';
+    });
+
+    if (q.length < 2 || pdfPageData.length === 0) {
+        infoEl.innerText = '';
+        return;
+    }
+
+    var matchedPages = [];
+    var firstMarkEl = null;
+
+    pdfPageData.forEach(function(p) {
+        var pos = p.fullStr.indexOf(q);
+        var pageHasMatch = false;
+        var safetyCount = 0;
+
+        while (pos !== -1 && safetyCount < 80) {
+            safetyCount++;
+            pageHasMatch = true;
+            var matchEnd = pos + q.length;
+
+            var segments = [];
+            for (var k = pos; k < matchEnd; k++) {
+                var ref = p.charRefs[k];
+                if (!ref) continue;
+                var lastSeg = segments.length > 0 ? segments[segments.length - 1] : null;
+                if (lastSeg && lastSeg.itemIdx === ref.itemIdx) {
+                    lastSeg.maxC = ref.cIdx;
+                } else {
+                    segments.push({ itemIdx: ref.itemIdx, minC: ref.cIdx, maxC: ref.cIdx, len: ref.len });
+                }
+            }
+
+            segments.forEach(function(seg) {
+                var item = p.items[seg.itemIdx];
+                if (!item) return;
+                var tr = item.transform || [10, 0, 0, 10, 0, 0];
+                var tx = tr[4];
+                var ty = tr[5];
+                var fontH = item.height || Math.hypot(tr[2], tr[3]) || Math.abs(tr[0]) || 10;
+                var itemW = item.width || (seg.len * fontH * 0.55);
+
+                var ratioStart = seg.minC / seg.len;
+                var ratioEnd = (seg.maxC + 1) / seg.len;
+                var pdfX1, pdfY1, pdfX2, pdfY2;
+
+                if (Math.abs(tr[0]) >= Math.abs(tr[1])) {
+                    pdfX1 = tx + itemW * ratioStart;
+                    pdfX2 = tx + itemW * ratioEnd;
+                    pdfY1 = ty - fontH * 0.25;
+                    pdfY2 = ty + fontH * 0.95;
+                } else {
+                    var dir = tr[1] >= 0 ? 1 : -1;
+                    pdfY1 = ty + dir * itemW * ratioStart;
+                    pdfY2 = ty + dir * itemW * ratioEnd;
+                    pdfX1 = tx - fontH * 0.95;
+                    pdfX2 = tx + fontH * 0.25;
+                }
+
+                var vRect = p.viewport.convertToViewportRectangle([pdfX1, pdfY1, pdfX2, pdfY2]);
+                var leftPx = Math.min(vRect[0], vRect[2]);
+                var topPx = Math.min(vRect[1], vRect[3]);
+                var widthPx = Math.abs(vRect[2] - vRect[0]);
+                var heightPx = Math.abs(vRect[3] - vRect[1]);
+
+                var leftPct = Math.max(0, (leftPx - 3) / p.viewport.width * 100);
+                var topPct = Math.max(0, (topPx - 2) / p.viewport.height * 100);
+                var widthPct = Math.min(100 - leftPct, (widthPx + 6) / p.viewport.width * 100);
+                var heightPct = Math.min(100 - topPct, (heightPx + 4) / p.viewport.height * 100);
+
+                var mark = document.createElement('div');
+                mark.className = 'pdf-highlight-mark';
+                mark.style.left = leftPct + '%';
+                mark.style.top = topPct + '%';
+                mark.style.width = widthPct + '%';
+                mark.style.height = heightPct + '%';
+                p.highlightLayer.appendChild(mark);
+
+                if (!firstMarkEl) firstMarkEl = mark;
+            });
+
+            pos = p.fullStr.indexOf(q, pos + 1);
+        }
+
+        if (pageHasMatch) matchedPages.push(p.pageNum);
+    });
+
+    if (matchedPages.length > 0) {
+        infoEl.innerText = t.foundPage + ' ' + matchedPages.join(',');
+        if (firstMarkEl) {
+            var vp = document.getElementById('preview-viewport');
+            var vpRect = vp.getBoundingClientRect();
+            var markRect = firstMarkEl.getBoundingClientRect();
+            var targetTop = vp.scrollTop + (markRect.top - vpRect.top) - (vpRect.height / 2) + (markRect.height / 2);
+            vp.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        }
+    } else {
+        infoEl.innerText = t.notFound;
+    }
+}
+
+function adjustZoom(delta) {
+    currentZoom = Math.min(3.5, Math.max(0.85, +(currentZoom + delta).toFixed(2)));
+    applyZoom();
+}
+function resetZoom() {
+    currentZoom = 1.0;
+    applyZoom();
+    var vp = document.getElementById('preview-viewport');
+    vp.scrollLeft = 0;
+    vp.scrollTop = 0;
+}
+function applyZoom() {
+    document.getElementById('zoom-level-label').innerText = Math.round(currentZoom * 100) + '%';
+    var wrapper = document.getElementById('preview-pages-wrapper');
+    wrapper.style.width = (currentZoom * 100) + '%';
+    wrapper.style.maxWidth = currentZoom > 1.01 ? 'none' : '760px';
+    wrapper.style.margin = currentZoom > 1.01 ? '0' : '0 auto';
+}
+
+function base64ToUint8Array(base64) {
+    var binary = atob(base64);
+    var len = binary.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+}
+
+function downloadCurrentFile() {
+    if (!activeFileData || !activeFileData.base64) return;
+
+    var mime = activeFileData.mimeType || 'application/pdf';
+    var cleanName = (activeFileData.cleanTitle || 'Departure_List.pdf')
+        .replace(/^\d+_[A-Z]+_/, '')
+        .replace(/\.(doc|docx)$/i, '.pdf');
+    if (mime === 'application/pdf' && !/\.pdf$/i.test(cleanName)) {
+        cleanName += '.pdf';
+    }
+
+    var bytes = base64ToUint8Array(activeFileData.base64);
+    var blob = new Blob([bytes], { type: mime });
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isIOS && typeof File === 'function' && navigator.canShare) {
+        try {
+            var fileObj = new File([blob], cleanName, { type: mime });
+            if (navigator.canShare({ files: [fileObj] })) {
+                navigator.share({ files: [fileObj], title: cleanName }).catch(function() {});
+                return;
+            }
+        } catch (e) {}
+    }
+
+    var blobUrl = URL.createObjectURL(blob);
+    if (isIOS) {
+        var win = window.open(blobUrl, '_blank');
+        if (!win) window.location.href = blobUrl;
+    } else {
+        var link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = cleanName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 60000);
+}
+
+function closePreview() {
+    document.getElementById('preview-modal').classList.remove('open');
+    document.getElementById('preview-pages-wrapper').innerHTML = '';
+    document.body.style.overflow = '';
+    currentFileIndex = -1;
+    activeFileData = null;
+}
+
+(function init() {
+    var hotelTitle = HOTELS[currentHotelKey].title;
+    var headingEl = document.getElementById('hotel-title-heading');
+    headingEl.innerText = hotelTitle;
+    if (hotelTitle.length > 18) {
+        headingEl.className = "font-['Cinzel'] font-bold text-[18px] tracking-[2px] text-[#1e293b]";
+    }
+    document.title = hotelTitle + ' - Departure List';
+
+    var paramLang = (urlParams.get('lang') || '').toLowerCase();
+    var browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+    var startLang = (paramLang && i18n[paramLang]) ? paramLang : (i18n[browserLang] ? browserLang : 'tr');
+
+    changeLang(startLang);
+    fetchFiles(false);
+})();
+</script>
+
+</body>
+</html>
