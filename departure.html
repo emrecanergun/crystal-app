@@ -6,8 +6,8 @@
     <title>Crystal Hotels - Departure List</title>
     <link rel="icon" type="image/png" href="crystallogo.png">
     <link rel="apple-touch-icon" href="crystallogo.png">
-    <meta name="apple-mobile-web-app-title" content="Crystal Hotels">
-    <meta name="application-name" content="Crystal Hotels">
+    <meta name="apple-mobile-web-app-title" content="Departure List">
+    <meta name="application-name" content="Departure List">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#ffffff">
@@ -25,7 +25,7 @@
         .voucher-highlight { background-color: #e0f5fb; color: #0369a1; padding: 1px 6px; border-radius: 5px; font-weight: 700; border: 1px solid rgba(73, 186, 213, 0.35); }
         .crystal-btn { background-color: #49bad5; border-radius: 8px; color: #ffffff; font-weight: 600; cursor: pointer; border: 1px solid #3ca5be; }
         .crystal-btn:active { transform: scale(0.97); }
-        .lang-btn { padding: 4px 8px; background-color: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 9px; font-weight: 700; color: #374151; cursor: pointer; transition: all 0.15s ease; }
+        .lang-btn { padding: 4px 7px; background-color: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 9px; font-weight: 700; color: #374151; cursor: pointer; transition: all 0.15s ease; }
         .lang-btn.active { background-color: #e0f2fe; border-color: #49bad5; color: #0369a1; }
 
         .search-box {
@@ -49,18 +49,22 @@
 
         #preview-modal { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.94); z-index: 5000; display: none; flex-direction: column; }
         #preview-modal.open { display: flex; }
-        #preview-viewport { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: block; touch-action: pan-x pan-y; }
+        #preview-viewport { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: flex; flex-direction: column; align-items: center; touch-action: pan-y pinch-zoom; }
 
         .pdf-page-container {
             position: relative; isolation: isolate; background: #ffffff; border-radius: 6px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.35); margin-bottom: 14px; overflow: hidden; width: 100%;
         }
-        .pdf-page-canvas { display: block; width: 100% !important; max-width: none !important; height: auto !important; }
+        .pdf-page-canvas { display: block; width: 100% !important; height: auto !important; }
         .pdf-highlight-layer { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
         .pdf-highlight-mark {
-            position: absolute; background-color: #fde047; border-bottom: 2px solid #ea580c;
-            border-radius: 3px; box-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
-            transform-origin: center; animation: pulseHighlight 1.3s ease-in-out infinite;
+            position: absolute;
+            background-color: #fde047;
+            border-bottom: 2px solid #ea580c;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
+            transform-origin: center;
+            animation: pulseHighlight 1.3s ease-in-out infinite;
         }
         @keyframes pulseHighlight {
             0%, 100% { background-color: #fde047; transform: scale(1); }
@@ -71,13 +75,12 @@
 <body>
 
 <div class="app-container">
-    <!-- Üst Bar: Ana Menüye Geri Dön, Yenile & Dil Seçimi -->
-    <div class="flex justify-between items-center px-5 pt-3.5 shrink-0 gap-2">
-        <div class="flex items-center space-x-1.5">
-            <button type="button" onclick="goBackToHub()" class="text-gray-600 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm active:scale-95">
-                <i class="fa-solid fa-arrow-left text-[10px] mr-1.5 text-gray-700"></i>
-                <span id="btn-back-text" class="text-[9px] font-bold tracking-wide uppercase">Menü</span>
-            </button>
+    <div class="flex justify-between items-center px-4 pt-3.5 gap-2 shrink-0">
+        <div class="flex items-center gap-1.5">
+            <a id="btn-hotel-menu" href="#" class="hidden text-slate-700 hover:text-sky-700 transition flex items-center bg-sky-50 px-2.5 py-1.5 rounded-lg border border-sky-200 shadow-sm active:scale-95">
+                <i class="fa-solid fa-bars text-[10px] mr-1.5 text-[#0284c7]"></i>
+                <span id="btn-menu-text" class="text-[9px] font-bold tracking-wide uppercase">Menü</span>
+            </a>
 
             <button type="button" onclick="fetchFiles(true)" class="text-gray-500 hover:text-sky-600 transition flex items-center bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 shadow-sm active:scale-95">
                 <i id="refresh-icon" class="fa-solid fa-rotate-right text-[10px] mr-1.5 text-[#49bad5]"></i>
@@ -93,13 +96,11 @@
         </div>
     </div>
 
-    <!-- Dinamik Otel Başlığı -->
     <div class="text-center px-5 mt-4 shrink-0">
-        <h1 id="hotel-title-heading" lang="en" class="font-['Cinzel'] font-bold text-2xl tracking-[3.5px] text-[#1e293b]">CRYSTAL SUNSET</h1>
+        <h1 id="hotel-title" lang="en" class="font-['Cinzel'] font-bold text-2xl tracking-[3px] text-[#1e293b]">CRYSTAL SUNSET</h1>
         <p lang="en" class="text-[11px] text-[#49bad5] mt-1 font-bold tracking-[0.28em]">DEPARTURE LIST</p>
     </div>
 
-    <!-- 4 Dilli Bilgilendirme Kartı -->
     <div class="px-5 mt-3.5 shrink-0">
         <div class="info-card">
             <div class="p-3.5 space-y-2.5">
@@ -126,7 +127,6 @@
         </div>
     </div>
 
-    <!-- Arama Çubuğu -->
     <div class="px-5 mt-3.5 shrink-0">
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass text-[#49bad5] text-xs mr-2.5"></i>
@@ -137,7 +137,6 @@
         </div>
     </div>
 
-    <!-- 2'li Önizleme Izgarası -->
     <div class="px-5 py-3.5 flex-grow">
         <div id="files-container">
             <div class="text-center py-10 text-gray-400 text-xs font-medium">
@@ -147,13 +146,11 @@
         </div>
     </div>
 
-    <!-- Alt Logo -->
     <div class="dashed-border-t py-3 mt-auto flex justify-center items-center bg-white shrink-0">
         <img src="mainlogo.png" alt="Crystal Hotels" onerror="this.style.display='none'" class="h-6 object-contain opacity-85">
     </div>
 </div>
 
-<!-- SAĞA-SOLA KAYDIRMALI ÖNİZLEME MODALI -->
 <div id="preview-modal">
     <div class="bg-white border-b border-gray-200 px-3 py-2.5 flex items-center justify-between shrink-0">
         <button type="button" onclick="closePreview()" class="flex items-center text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">
@@ -194,44 +191,30 @@
     </div>
 
     <div id="preview-viewport">
-        <div id="preview-loader" class="pt-32 text-center text-white">
+        <div id="preview-loader" class="my-auto text-center text-white">
             <div class="spinner" style="border-top-color:#ffffff;"></div>
             <p id="modal-loading-text" class="text-xs text-slate-300 font-medium">Belge açılıyor...</p>
         </div>
-        <div id="preview-pages-wrapper" style="width:100%; max-width:760px; margin:0 auto;"></div>
+        <div id="preview-pages-wrapper" class="w-full max-w-[760px] flex flex-col items-center"></div>
     </div>
 </div>
 
 <script>
-// ============================================================================
-// 13 OTEL DEPARTURE API KONFİGÜRASYONU
-// Yeni bir otelin mail/Drive sistemini kurduğunuzda ilgili satırdaki apiUrl
-// tırnaklarının içine Apps Script linkini yapıştırmanız yeterlidir.
-// ============================================================================
-var HOTELS = {
-    prestige:       { title: "CRYSTAL PRESTIGE",         apiUrl: "" },
-    flora:          { title: "CRYSTAL FLORA",            apiUrl: "" },
-    centro:         { title: "CRYSTAL CENTRO",           apiUrl: "" },
-    tatbeach:       { title: "CRYSTAL TAT BEACH",        apiUrl: "" },
-    sunset:         { title: "CRYSTAL SUNSET",           apiUrl: "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uwm8shu1tB3aMOYadBwLeRMAgkyAv9bFHjL-DH9r2BnU2KCL9_l/exec" },
-    aura:           { title: "CRYSTAL AURA",             apiUrl: "" },
-    waterworld:     { title: "CRYSTAL WATERWORLD",       apiUrl: "" },
-    paraiso:        { title: "CRYSTAL PARAISO",          apiUrl: "" },
-    admiral:        { title: "CRYSTAL ADMIRAL",          apiUrl: "" },
-    deluxe:         { title: "CRYSTAL DE LUXE",          apiUrl: "" },
-    family:         { title: "CRYSTAL FAMILY",           apiUrl: "" },
-    boutique:       { title: "CRYSTAL BOUTIQUE",         apiUrl: "" },
-    worldofcolours: { title: "CRYSTAL WORLD OF COLOURS", apiUrl: "" }
-};
+var SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uwm8shu1tB3aMOYadBwLeRMAgkyAv9bFHjL-DH9r2BnU2KCL9_l/exec";
 
 var urlParams = new URLSearchParams(window.location.search);
-var rawHotelParam = (urlParams.get('hotel') || 'sunset').toLowerCase().replace(/[^a-z0-9]/g, '');
-var currentHotelKey = HOTELS[rawHotelParam] ? rawHotelParam : 'sunset';
-var SCRIPT_API_URL = HOTELS[currentHotelKey].apiUrl;
+var CURRENT_HOTEL = (urlParams.get('hotel') || 'sunset').toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'sunset';
+var PARAM_MENU_URL = (urlParams.get('menu') || '').trim();
+
+var defaultHotelTitles = {
+    sunset: 'CRYSTAL SUNSET',
+    tatbeach: 'CRYSTAL TAT BEACH',
+    prestige: 'CRYSTAL PRESTIGE'
+};
 
 var i18n = {
     tr: {
-        backMenu: 'Menü',
+        menu: 'Menü',
         infoMain: 'Acenteler tarafından tarafımıza gönderilen çıkış bilgileri aşağıda listelenmiştir. Lütfen <span class="voucher-highlight">Transfer Voucher Numaranız</span> üzerinden kontrol sağlayınız.',
         infoNotice: 'Acente transferleri ve saatleri konusunda işletmemizin herhangi bir sorumluluğu bulunmamaktadır.',
         infoFarewell: '✦ Keyifli yolculuklar dileriz, tekrardan görüşmek dileğiyle ✦',
@@ -245,7 +228,7 @@ var i18n = {
         connectionError: 'Listeler alınamadı. Lütfen Yenile butonuna dokunun.'
     },
     en: {
-        backMenu: 'Menu',
+        menu: 'Menu',
         infoMain: 'The departure information sent by travel agencies is listed below. Please verify using your <span class="voucher-highlight">Transfer Voucher Number</span>.',
         infoNotice: 'Our establishment holds no responsibility regarding agency transfer operations or schedules.',
         infoFarewell: '✦ We wish you a pleasant journey and hope to welcome you again ✦',
@@ -259,7 +242,7 @@ var i18n = {
         connectionError: 'Could not load lists. Please tap Refresh.'
     },
     de: {
-        backMenu: 'Menü',
+        menu: 'Menü',
         infoMain: 'Die von den Reiseagenturen übermittelten Abreiseinformationen sind unten aufgeführt. Bitte prüfen Sie diese anhand Ihrer <span class="voucher-highlight">Transfer-Vouchernummer</span>.',
         infoNotice: 'Für Agenturtransfers und Abholzeiten übernimmt unser Haus keinerlei Haftung.',
         infoFarewell: '✦ Wir wünschen Ihnen eine angenehme Reise und freuen uns auf ein Wiedersehen ✦',
@@ -273,7 +256,7 @@ var i18n = {
         connectionError: 'Verbindungsfehler. Bitte tippen Sie auf Aktualisieren.'
     },
     ru: {
-        backMenu: 'Меню',
+        menu: 'Меню',
         infoMain: 'Ниже представлена информация о выезде от туристических агентств. Пожалуйста, проверьте данные по <span class="voucher-highlight">номеру трансферного ваучера</span>.',
         infoNotice: 'Администрация отеля не несет ответственности за организацию и время трансферов агентств.',
         infoFarewell: '✦ Желаем вам приятного путешествия и надеемся на новую встречу! ✦',
@@ -301,9 +284,20 @@ var activeFileData = null;
 var pdfPageData = [];
 var fileMemoryCache = {};
 
-// Aynı sekmede ilgili otelin Ana Menüsüne geri döner
-function goBackToHub() {
-    window.location.href = 'index.html?hotel=' + encodeURIComponent(currentHotelKey) + '&lang=' + encodeURIComponent(currentLang);
+function setHotelHeader(titleText) {
+    var finalTitle = titleText || defaultHotelTitles[CURRENT_HOTEL] || ('CRYSTAL ' + CURRENT_HOTEL.toUpperCase());
+    document.getElementById('hotel-title').innerText = finalTitle;
+    document.title = finalTitle + ' - Departure List';
+}
+
+function setMenuButton(url) {
+    var finalUrl = (url || PARAM_MENU_URL || '').trim();
+    var btn = document.getElementById('btn-hotel-menu');
+    if (!btn) return;
+    if (finalUrl && /^https?:\/\//i.test(finalUrl)) {
+        btn.href = finalUrl;
+        btn.classList.remove('hidden');
+    }
 }
 
 function normalizeText(str) {
@@ -332,7 +326,7 @@ function changeLang(lang) {
         if (btn) btn.classList.toggle('active', l === lang);
     });
 
-    document.getElementById('btn-back-text').innerText = t.backMenu;
+    document.getElementById('btn-menu-text').innerText = t.menu;
     document.getElementById('info-main').innerHTML = t.infoMain;
     document.getElementById('info-notice').innerText = t.infoNotice;
     document.getElementById('info-farewell').innerText = t.infoFarewell;
@@ -396,17 +390,6 @@ function fetchFiles(forceRefresh) {
     var refreshIcon = document.getElementById('refresh-icon');
     var t = i18n[currentLang];
 
-    // Henüz Drive bağlantısı kurulmamış bir otel açıldıysa temiz boş ekran göster
-    if (!SCRIPT_API_URL) {
-        isLoading = false;
-        hasError = false;
-        allFiles = [];
-        filteredFiles = [];
-        if (refreshIcon) refreshIcon.classList.remove('fa-spin');
-        renderFiles();
-        return;
-    }
-
     isLoading = true;
     hasError = false;
     if (refreshIcon) refreshIcon.classList.add('fa-spin');
@@ -423,7 +406,7 @@ function fetchFiles(forceRefresh) {
 
     var controller = new AbortController();
     var timeoutId = setTimeout(function() { controller.abort(); }, 15000);
-    var url = SCRIPT_API_URL + '?action=list' + (forceRefresh ? '&nocache=1' : '') + '&t=' + Date.now();
+    var url = SCRIPT_API_URL + '?action=list&hotel=' + encodeURIComponent(CURRENT_HOTEL) + (forceRefresh ? '&nocache=1' : '') + '&t=' + Date.now();
 
     fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal })
         .then(function(res) { return res.text(); })
@@ -433,6 +416,8 @@ function fetchFiles(forceRefresh) {
             if (refreshIcon) refreshIcon.classList.remove('fa-spin');
             var data = JSON.parse(raw);
             if (data.status === 'ok') {
+                if (data.hotelTitle) setHotelHeader(data.hotelTitle);
+                if (data.menuUrl) setMenuButton(data.menuUrl);
                 allFiles = data.files || [];
                 applyFilterAndRender();
             } else {
@@ -462,7 +447,7 @@ function renderFiles() {
     var cardsHtml = filteredFiles.map(function(file, idx) {
         var thumbUrl = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w400';
         return '<div onclick="openPreviewByIndex(' + idx + ')" class="thumb-card">' +
-            '<img src="' + thumbUrl + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="thumb-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
+            '<img src="' + thumbUrl + '" alt="" loading="lazy" class="thumb-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
             '<div style="display:none;" class="w-full h-full items-center justify-center bg-slate-50 text-sky-400"><i class="fa-regular fa-file-lines text-4xl"></i></div>' +
         '</div>';
     }).join('');
@@ -471,7 +456,7 @@ function renderFiles() {
 }
 
 function preloadFile(index) {
-    if (!SCRIPT_API_URL || index < 0 || index >= filteredFiles.length) return;
+    if (index < 0 || index >= filteredFiles.length) return;
     var f = filteredFiles[index];
     if (!f || fileMemoryCache[f.id]) return;
     fetch(SCRIPT_API_URL + '?action=file&id=' + encodeURIComponent(f.id), { method: 'GET', redirect: 'follow' })
@@ -506,7 +491,8 @@ function openPreviewByIndex(index) {
     loader.style.display = 'block';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
-    resetZoom();
+    currentZoom = 1.0;
+    document.getElementById('zoom-level-label').innerText = '100%';
     pdfPageData = [];
 
     var handlePayload = function(filePayload) {
@@ -518,6 +504,7 @@ function openPreviewByIndex(index) {
             searchBox.classList.add('hidden');
             var pageContainer = document.createElement('div');
             pageContainer.className = 'pdf-page-container';
+            pageContainer.style.width = (currentZoom * 100) + '%';
             var img = document.createElement('img');
             img.src = 'data:' + (filePayload.mimeType || 'image/jpeg') + ';base64,' + filePayload.base64;
             img.className = 'pdf-page-canvas';
@@ -557,53 +544,18 @@ function navigatePreview(step) {
     }
 }
 
-// Sağa-Sola Kaydırma + İki Parmakla Yakınlaştırma (Pinch-to-Zoom)
-(function initModalGestures() {
+(function initNavigationEvents() {
     var viewport = document.getElementById('preview-viewport');
-    var wrapper = document.getElementById('preview-pages-wrapper');
-    var startX = 0, startY = 0, pinching = false, startDist = 1, startZoom = 1;
+    var startX = 0, startY = 0;
 
     viewport.addEventListener('touchstart', function(e) {
-        if (e.touches.length === 2) {
-            if (e.cancelable) e.preventDefault();
-            pinching = true;
-            var dx = e.touches[0].clientX - e.touches[1].clientX;
-            var dy = e.touches[0].clientY - e.touches[1].clientY;
-            startDist = Math.sqrt(dx * dx + dy * dy) || 1;
-            startZoom = currentZoom;
-        } else if (e.touches.length === 1) {
-            pinching = false;
+        if (e.touches.length === 1) {
             startX = e.touches[0].clientX;
             startY = e.touches[0].clientY;
         }
-    }, { passive: false });
-
-    viewport.addEventListener('touchmove', function(e) {
-        if (pinching && e.touches.length === 2) {
-            if (e.cancelable) e.preventDefault();
-            var dx = e.touches[0].clientX - e.touches[1].clientX;
-            var dy = e.touches[0].clientY - e.touches[1].clientY;
-            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-            var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-            var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-            var before = wrapper.getBoundingClientRect();
-            var rx = before.width > 0 ? (midX - before.left) / before.width : 0.5;
-            var ry = before.height > 0 ? (midY - before.top) / before.height : 0.5;
-
-            currentZoom = Math.min(3.5, Math.max(0.85, +(startZoom * (dist / startDist)).toFixed(2)));
-            applyZoom();
-
-            var after = wrapper.getBoundingClientRect();
-            viewport.scrollLeft += (after.left + rx * after.width) - midX;
-            viewport.scrollTop += (after.top + ry * after.height) - midY;
-        }
-    }, { passive: false });
+    }, { passive: true });
 
     viewport.addEventListener('touchend', function(e) {
-        if (pinching) {
-            if (e.touches.length < 2) setTimeout(function() { pinching = false; }, 100);
-            return;
-        }
         if (currentZoom > 1.05 || e.changedTouches.length !== 1) return;
         var diffX = e.changedTouches[0].clientX - startX;
         var diffY = e.changedTouches[0].clientY - startY;
@@ -685,6 +637,7 @@ async function renderPdfFromBase64(base64, wrapper, expectedIndex) {
 
         var pageContainer = document.createElement('div');
         pageContainer.className = 'pdf-page-container';
+        pageContainer.style.width = (currentZoom * 100) + '%';
 
         var canvas = document.createElement('canvas');
         canvas.className = 'pdf-page-canvas';
@@ -831,22 +784,17 @@ function searchInPdf(query) {
 }
 
 function adjustZoom(delta) {
-    currentZoom = Math.min(3.5, Math.max(0.85, +(currentZoom + delta).toFixed(2)));
+    currentZoom = Math.min(3.0, Math.max(0.8, +(currentZoom + delta).toFixed(2)));
     applyZoom();
 }
-function resetZoom() {
-    currentZoom = 1.0;
-    applyZoom();
-    var vp = document.getElementById('preview-viewport');
-    vp.scrollLeft = 0;
-    vp.scrollTop = 0;
-}
+function resetZoom() { currentZoom = 1.0; applyZoom(); }
 function applyZoom() {
     document.getElementById('zoom-level-label').innerText = Math.round(currentZoom * 100) + '%';
-    var wrapper = document.getElementById('preview-pages-wrapper');
-    wrapper.style.width = (currentZoom * 100) + '%';
-    wrapper.style.maxWidth = currentZoom > 1.01 ? 'none' : '760px';
-    wrapper.style.margin = currentZoom > 1.01 ? '0' : '0 auto';
+    document.querySelectorAll('#preview-pages-wrapper .pdf-page-container').forEach(function(el) {
+        el.style.width = (currentZoom * 100) + '%';
+        el.style.maxWidth = 'none';
+    });
+    document.getElementById('preview-pages-wrapper').style.alignItems = currentZoom > 1.0 ? 'flex-start' : 'center';
 }
 
 function base64ToUint8Array(base64) {
@@ -909,15 +857,9 @@ function closePreview() {
 }
 
 (function init() {
-    var hotelTitle = HOTELS[currentHotelKey].title;
-    var headingEl = document.getElementById('hotel-title-heading');
-    headingEl.innerText = hotelTitle;
-    if (hotelTitle.length > 18) {
-        headingEl.className = "font-['Cinzel'] font-bold text-[18px] tracking-[2px] text-[#1e293b]";
-    }
-    document.title = hotelTitle + ' - Departure List';
-
-    var paramLang = (urlParams.get('lang') || '').toLowerCase();
+    setHotelHeader();
+    setMenuButton();
+    var paramLang = urlParams.get('lang');
     var browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
     var startLang = (paramLang && i18n[paramLang]) ? paramLang : (i18n[browserLang] ? browserLang : 'tr');
 
