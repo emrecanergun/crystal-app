@@ -77,8 +77,8 @@
 <div class="app-container">
     <div class="flex justify-between items-center px-4 pt-3.5 gap-2 shrink-0">
         <div class="flex items-center gap-1.5">
-            <a id="btn-hotel-menu" href="#" class="hidden text-slate-700 hover:text-sky-700 transition flex items-center bg-sky-50 px-2.5 py-1.5 rounded-lg border border-sky-200 shadow-sm active:scale-95">
-                <i class="fa-solid fa-bars text-[10px] mr-1.5 text-[#0284c7]"></i>
+            <a id="btn-hotel-menu" href="#" class="text-slate-700 hover:text-sky-700 transition flex items-center bg-sky-50 px-2.5 py-1.5 rounded-lg border border-sky-200 shadow-sm active:scale-95">
+                <i class="fa-solid fa-arrow-left text-[10px] mr-1.5 text-[#0284c7]"></i>
                 <span id="btn-menu-text" class="text-[9px] font-bold tracking-wide uppercase">Menü</span>
             </a>
 
@@ -205,6 +205,7 @@ var SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uw
 var urlParams = new URLSearchParams(window.location.search);
 var CURRENT_HOTEL = (urlParams.get('hotel') || 'sunset').toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'sunset';
 var PARAM_MENU_URL = (urlParams.get('menu') || '').trim();
+var serverMenuUrl = '';
 
 var defaultHotelTitles = {
     sunset: 'CRYSTAL SUNSET',
@@ -291,7 +292,9 @@ function setHotelHeader(titleText) {
 }
 
 function setMenuButton(url) {
-    var finalUrl = (url || PARAM_MENU_URL || '').trim();
+    if (url) serverMenuUrl = url;
+    var defaultMenuUrl = 'https://emrecanergun.github.io/crystal-app/?hotel=' + encodeURIComponent(CURRENT_HOTEL) + '&lang=' + encodeURIComponent(currentLang);
+    var finalUrl = (serverMenuUrl || PARAM_MENU_URL || defaultMenuUrl).trim();
     var btn = document.getElementById('btn-hotel-menu');
     if (!btn) return;
     if (finalUrl && /^https?:\/\//i.test(finalUrl)) {
@@ -336,6 +339,7 @@ function changeLang(lang) {
     document.getElementById('modal-download-text').innerText = t.download;
     document.getElementById('modal-loading-text').innerText = t.loadingDoc;
     document.getElementById('voucher-input').placeholder = t.searchPlaceholder;
+    setMenuButton();
 
     if (isLoading && allFiles.length === 0) {
         var el = document.getElementById('loading-list-text');
@@ -858,7 +862,6 @@ function closePreview() {
 
 (function init() {
     setHotelHeader();
-    setMenuButton();
     var paramLang = urlParams.get('lang');
     var browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
     var startLang = (paramLang && i18n[paramLang]) ? paramLang : (i18n[browserLang] ? browserLang : 'tr');
