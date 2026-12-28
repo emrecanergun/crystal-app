@@ -344,7 +344,7 @@
                 <div class="text-left min-w-0">
                     <div class="flex items-center space-x-1.5">
                         <span class="wx-live-dot"></span>
-                        <span id="wx-btn-loc" class="text-[9.5px] font-bold uppercase tracking-wider text-white/90 truncate">SIDE, ANTALYA</span>
+                        <span id="wx-btn-loc" class="text-[9.5px] font-bold uppercase tracking-wider text-white/90 truncate">Side, Antalya</span>
                     </div>
                     <div id="wx-btn-desc" class="text-[12px] font-extrabold leading-tight truncate drop-shadow-sm">Canlı Hava Durumu</div>
                 </div>
@@ -419,7 +419,7 @@
         <div class="text-center pt-1 pb-2">
             <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold tracking-wider uppercase mb-2">
                 <span class="wx-live-dot"></span>
-                <span id="wx-hero-loc">SIDE, ANTALYA</span>
+                <span id="wx-hero-loc">CRYSTAL SUNSET • Side, Antalya</span>
             </div>
             <div class="flex items-center justify-center space-x-3 my-1">
                 <div id="wx-hero-icon" class="w-16 h-16 flex items-center justify-center wx-icon-float"></div>
@@ -485,26 +485,40 @@
     ========================================================================= */
     var FIXED_WEATHER_LOCATION = null;
 
-    // 13 OTEL AYARLARI VE SAHİL / DENİZ KOORDİNATLARI
+    // OTEL AYARLARI VE SAHİL / DENİZ KOORDİNATLARI
     var HOTELS = {
-        prestige:       { title: "CRYSTAL PRESTIGE",         region: "Göynük, Kemer",    lat: 36.6806, lon: 30.5658, seaLat: 36.68, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-prestige" },
-        flora:          { title: "CRYSTAL FLORA",            region: "Beldibi, Kemer",   lat: 36.7385, lon: 30.5652, seaLat: 36.73, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-flora" },
-        centro:         { title: "CRYSTAL CENTRO",           region: "Lara, Antalya",    lat: 36.8569, lon: 30.8872, seaLat: 36.80, seaLon: 30.88, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-centro" },
-        tatbeach:       { title: "CRYSTAL TAT BEACH",        region: "Belek, Antalya",   lat: 36.8572, lon: 31.0116, seaLat: 36.79, seaLon: 31.02, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-tat-beach" },
-        sunset:         { title: "CRYSTAL SUNSET",           region: "Side, Antalya",    lat: 36.7981, lon: 31.3653, seaLat: 36.74, seaLon: 31.35, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-sunset" },
+        prestige:       { title: "CRYSTAL PRESTIGE",         region: "Göynük, Kemer",    lat: 36.6806, lon: 30.5658, seaLat: 36.67, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-prestige" },
+        flora:          { title: "CRYSTAL FLORA",            region: "Beldibi, Kemer",   lat: 36.7385, lon: 30.5652, seaLat: 36.72, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-flora" },
+        centro:         { title: "CRYSTAL CENTRO",           region: "Lara, Antalya",    lat: 36.8569, lon: 30.8872, seaLat: 36.79, seaLon: 30.88, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-centro" },
+        tatbeach:       { title: "CRYSTAL TAT BEACH",        region: "Belek, Antalya",   lat: 36.8572, lon: 31.0116, seaLat: 36.78, seaLon: 31.02, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-tat-beach" },
+        sunset:         { title: "CRYSTAL SUNSET",           region: "Side, Antalya",    lat: 36.7981, lon: 31.3653, seaLat: 36.73, seaLon: 31.35, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-sunset" },
         aura:           { title: "CRYSTAL AURA",             region: "Kemer, Antalya",   lat: 36.6094, lon: 30.5608, seaLat: 36.60, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-aura" },
-        waterworld:     { title: "CRYSTAL WATERWORLD",       region: "Boğazkent, Belek", lat: 36.8322, lon: 31.1685, seaLat: 36.77, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-waterworld" },
-        paraiso:        { title: "CRYSTAL PARAISO",          region: "Boğazkent, Belek", lat: 36.8365, lon: 31.1578, seaLat: 36.77, seaLon: 31.15, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-paraiso" },
-        admiral:        { title: "CRYSTAL ADMIRAL",          region: "Kızılot, Side",    lat: 36.7118, lon: 31.5647, seaLat: 36.65, seaLon: 31.53, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-admiral" },
+        waterworld:     { title: "CRYSTAL WATERWORLD",       region: "Boğazkent, Belek", lat: 36.8322, lon: 31.1685, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-waterworld" },
+        paraiso:        { title: "CRYSTAL PARAISO",          region: "Boğazkent, Belek", lat: 36.8365, lon: 31.1578, seaLat: 36.76, seaLon: 31.15, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-paraiso" },
+        admiral:        { title: "CRYSTAL ADMIRAL",          region: "Kızılot, Side",    lat: 36.7118, lon: 31.5647, seaLat: 36.64, seaLon: 31.53, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-admiral" },
         deluxe:         { title: "CRYSTAL DE LUXE",          region: "Kemer, Antalya",   lat: 36.6067, lon: 30.5603, seaLat: 36.60, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-de-luxe" },
-        family:         { title: "CRYSTAL FAMILY",           region: "Boğazkent, Belek", lat: 36.8331, lon: 31.1636, seaLat: 36.77, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-family" },
-        boutique:       { title: "CRYSTAL BOUTIQUE",         region: "Boğazkent, Belek", lat: 36.8318, lon: 31.1712, seaLat: 36.77, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-boutique" },
-        worldofcolours: { title: "CRYSTAL WORLD OF COLOURS", region: "Belek, Antalya",   lat: 36.8625, lon: 31.0558, seaLat: 36.79, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-world-of-colours" }
+        family:         { title: "CRYSTAL FAMILY",           region: "Boğazkent, Belek", lat: 36.8331, lon: 31.1636, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-family" },
+        boutique:       { title: "CRYSTAL BOUTIQUE",         region: "Boğazkent, Belek", lat: 36.8318, lon: 31.1712, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-boutique" },
+        worldofcolours: { title: "CRYSTAL WORLD OF COLOURS", region: "Belek, Antalya",   lat: 36.8625, lon: 31.0558, seaLat: 36.78, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-world-of-colours" },
+        palace:         { title: "CRYSTAL PALACE",           region: "Çolaklı, Side",    lat: 36.8142, lon: 31.3094, seaLat: 36.75, seaLon: 31.30, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
+        greenbay:       { title: "CRYSTAL GREEN BAY",        region: "Güvercinlik, Bodrum", lat: 37.1319, lon: 27.5586, seaLat: 37.14, seaLon: 27.53, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
+        clubworld:      { title: "CRYSTAL CLUB WORLD",       region: "Belek, Antalya",   lat: 36.8625, lon: 31.0558, seaLat: 36.78, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
+        land:           { title: "CRYSTAL LAND OF PARADISE", region: "Türkler, Alanya",  lat: 36.6028, lon: 31.8164, seaLat: 36.55, seaLon: 31.80, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" }
     };
 
     var currentHotelKey = 'sunset';
     var currentLang = 'tr';
     var currentLangIndex = 0;
+
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function getIstanbulDate() {
+        try {
+            return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        } catch (e) {
+            return new Date();
+        }
+    }
 
     // 4 Dilde Dönen Otel Seçim Başlığı
     var dropdownTexts = [
@@ -717,15 +731,14 @@
         ru: {
             welcome: "Вся важная информация об отеле доступна в один клик.",
             room: "Справочник", food: "Еда и напитки", map: "Карта и Магазины", act: "Crystal Активности", menus: "Меню", transfer: "Инфо об отъезде", ai: "Спросите AI Ассистента!", backHome: "Назад", close: "Закрыть",
-            titles: { room: "СПРАВОЧНИК", food: "ЕДА И НАПИТКИ", map: "KARTE & SHOPS", activities: "CRYSTAL АКТИВНОСТИ", menus: "МЕНЮ" }
+            titles: { room: "СПРАВОЧНИК", food: "ЕДА И НАПИТКИ", map: "КАРТА И МАГАЗИНЫ", activities: "CRYSTAL АКТИВНОСТИ", menus: "МЕНЮ" }
         }
     };
-    translations.ru.titles.map = "КАРТА И МАГАЗИНЫ";
 
     /* ================= CANLI HAVA DURUMU VERİ VE ANİMASYON MOTORU ================= */
     var wxTranslations = {
         tr: {
-            menu: "Menü", loading: "Canlı Hava Yükleniyor...", high: "Y", low: "D", feels: "Hissedilen",
+            menu: "Menü", loading: "Hava Durumu Güncelleniyor...", high: "Y", low: "D", feels: "Hissedilen",
             hourly: "SAATLİK TAHMİN (24 SAAT)", daily: "7 GÜNLÜK TAHMİN", now: "Şimdi", today: "Bugün",
             sea: "Deniz Suyu", waves: "Dalga Boyu", uv: "UV İndeksi", wind: "Rüzgar", humidity: "Nem Oranı",
             sun: "Gün Batımı", sunrise: "Doğuş", rainProb: "Yağış İhtimali", maxToday: "Bugün Maks.",
@@ -740,7 +753,7 @@
             }
         },
         en: {
-            menu: "Menu", loading: "Loading Live Weather...", high: "H", low: "L", feels: "Feels Like",
+            menu: "Menu", loading: "Updating Live Weather...", high: "H", low: "L", feels: "Feels Like",
             hourly: "HOURLY FORECAST (24H)", daily: "7-DAY FORECAST", now: "Now", today: "Today",
             sea: "Sea Water", waves: "Waves", uv: "UV Index", wind: "Wind", humidity: "Humidity",
             sun: "Sunset", sunrise: "Sunrise", rainProb: "Rain Chance", maxToday: "Today's Peak",
@@ -755,7 +768,7 @@
             }
         },
         de: {
-            menu: "Menü", loading: "Live-Wetter lädt...", high: "H", low: "T", feels: "Gefühlt",
+            menu: "Menü", loading: "Live-Wetter aktualisiert...", high: "H", low: "T", feels: "Gefühlt",
             hourly: "STÜNDLICHE VORHERSAGE", daily: "7-TAGE-VORHERSAGE", now: "Jetzt", today: "Heute",
             sea: "Wassertemp.", waves: "Wellen", uv: "UV-Index", wind: "Wind", humidity: "Luftfeuchte",
             sun: "Sonnenuntergang", sunrise: "Aufgang", rainProb: "Regenrisiko", maxToday: "Maximum heute",
@@ -770,7 +783,7 @@
             }
         },
         ru: {
-            menu: "Меню", loading: "Загрузка погоды...", high: "Макс", low: "Мин", feels: "Ощущается",
+            menu: "Меню", loading: "Обновление погоды...", high: "Макс", low: "Мин", feels: "Ощущается",
             hourly: "ПОЧАСОВОЙ ПРОГНОЗ (24Ч)", daily: "ПРОГНОЗ НА 7 ДНЕЙ", now: "Сейчас", today: "Сегодня",
             sea: "Вода в море", waves: "Волны", uv: "УФ-индекс", wind: "Ветер", humidity: "Влажность",
             sun: "Закат", sunrise: "Восход", rainProb: "Осадки", maxToday: "Макс. сегодня",
@@ -790,10 +803,12 @@
     var latestWeatherData = null;
     var currentWxTheme = 'sunny';
     var wxCacheMemory = {};
+    var wxMarineMemory = {};
+    var wxRequestSeq = 0;
 
     function getWeatherLocations() {
         if (FIXED_WEATHER_LOCATION) {
-            return [{ key: 'hotel', chipType: 'hotel', label: FIXED_WEATHER_LOCATION.label, lat: FIXED_WEATHER_LOCATION.lat, lon: FIXED_WEATHER_LOCATION.lon, seaLat: FIXED_WEATHER_LOCATION.seaLat, seaLon: FIXED_WEATHER_LOCATION.seaLon }];
+            return [{ key: 'hotel', chipLabel: FIXED_WEATHER_LOCATION.label, label: FIXED_WEATHER_LOCATION.label, lat: FIXED_WEATHER_LOCATION.lat, lon: FIXED_WEATHER_LOCATION.lon, seaLat: FIXED_WEATHER_LOCATION.seaLat, seaLon: FIXED_WEATHER_LOCATION.seaLon }];
         }
         var cfg = HOTELS[currentHotelKey] || HOTELS.sunset;
         var wt = wxTranslations[currentLang] || wxTranslations.tr;
@@ -812,25 +827,65 @@
         return locs[0];
     }
 
+    // Astronomik Gün Doğumu / Batımı ve Mevsimsel Akdeniz Suyu Hesaplayıcı (Yedek Servisler İçin)
+    function calcSunTimes(lat, lon, dateObj) {
+        var d = dateObj || getIstanbulDate();
+        var start = new Date(d.getFullYear(), 0, 0);
+        var doy = Math.floor((d - start) / 86400000);
+        var rad = Math.PI / 180;
+        var gamma = (2 * Math.PI / 365) * (doy - 1);
+        var eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+        var decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
+        var cosHa = (Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl))) - Math.tan(lat * rad) * Math.tan(decl);
+        cosHa = Math.max(-1, Math.min(1, cosHa));
+        var haDeg = Math.acos(cosHa) / rad;
+        var tzOffsetMin = 180; // Europe/Istanbul UTC+3
+        var sunriseMin = Math.round(720 - 4 * (lon + haDeg) - eqTime + tzOffsetMin);
+        var sunsetMin = Math.round(720 - 4 * (lon - haDeg) - eqTime + tzOffsetMin);
+        function fmtMin(m) {
+            var norm = ((m % 1440) + 1440) % 1440;
+            return pad2(Math.floor(norm / 60)) + ':' + pad2(norm % 60);
+        }
+        return { sunrise: fmtMin(sunriseMin), sunset: fmtMin(sunsetMin), sunriseMin: sunriseMin, sunsetMin: sunsetMin };
+    }
+
+    function estimateMediterraneanSeaTemp(dateObj) {
+        var monthly = [17.7, 17.1, 17.4, 18.8, 21.6, 25.1, 28.1, 29.2, 27.7, 24.9, 21.8, 19.2];
+        var d = dateObj || getIstanbulDate();
+        var m = d.getMonth();
+        var nextM = (m + 1) % 12;
+        var frac = (d.getDate() - 1) / 30;
+        return Math.round((monthly[m] * (1 - frac) + monthly[nextM] * frac) * 10) / 10;
+    }
+
+    function estimateSolarUv(uvMax, sunInfo, nowMin) {
+        var peak = typeof uvMax === 'number' ? uvMax : 4.5;
+        if (nowMin <= sunInfo.sunriseMin || nowMin >= sunInfo.sunsetMin) return 0;
+        var progress = (nowMin - sunInfo.sunriseMin) / Math.max(1, (sunInfo.sunsetMin - sunInfo.sunriseMin));
+        return Math.max(0, Math.round(Math.sin(Math.PI * progress) * peak * 10) / 10);
+    }
+
     function classifyWeather(code, isDay) {
-        var day = isDay !== 0;
-        if (code === 0) return { theme: day ? 'sunny' : 'night', condKey: day ? 'clearDay' : 'clearNight', icon: day ? 'sun' : 'moon' };
-        if (code === 1) return { theme: day ? 'sunny' : 'night', condKey: day ? 'mostlyClearDay' : 'mostlyClearNight', icon: day ? 'sun' : 'moon' };
-        if (code === 2) return { theme: day ? 'partly' : 'night', condKey: 'partly', icon: day ? 'partly' : 'partlyNight' };
-        if (code === 3) return { theme: 'cloudy', condKey: 'cloudy', icon: 'cloud' };
-        if (code === 45 || code === 48) return { theme: 'cloudy', condKey: 'fog', icon: 'cloud' };
-        if (code >= 51 && code <= 57) return { theme: 'rain', condKey: 'drizzle', icon: 'rain' };
-        if ((code >= 61 && code <= 64) || code === 80 || code === 81) return { theme: 'rain', condKey: 'rain', icon: 'rain' };
-        if ((code >= 65 && code <= 67) || code === 82) return { theme: 'rain', condKey: 'heavyRain', icon: 'rain' };
-        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { theme: 'snow', condKey: 'snow', icon: 'snow' };
-        if (code >= 95) return { theme: 'storm', condKey: 'storm', icon: 'storm' };
+        var c = Number(code);
+        if (isNaN(c)) c = 0;
+        var day = (isDay !== 0 && isDay !== false);
+        if (c === 0) return { theme: day ? 'sunny' : 'night', condKey: day ? 'clearDay' : 'clearNight', icon: day ? 'sun' : 'moon' };
+        if (c === 1) return { theme: day ? 'sunny' : 'night', condKey: day ? 'mostlyClearDay' : 'mostlyClearNight', icon: day ? 'sun' : 'moon' };
+        if (c === 2) return { theme: day ? 'partly' : 'night', condKey: 'partly', icon: day ? 'partly' : 'partlyNight' };
+        if (c === 3) return { theme: 'cloudy', condKey: 'cloudy', icon: 'cloud' };
+        if (c === 45 || c === 48) return { theme: 'cloudy', condKey: 'fog', icon: 'cloud' };
+        if (c >= 51 && c <= 57) return { theme: 'rain', condKey: 'drizzle', icon: 'rain' };
+        if ((c >= 61 && c <= 64) || c === 80 || c === 81) return { theme: 'rain', condKey: 'rain', icon: 'rain' };
+        if ((c >= 65 && c <= 67) || c === 82) return { theme: 'rain', condKey: 'heavyRain', icon: 'rain' };
+        if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { theme: 'snow', condKey: 'snow', icon: 'snow' };
+        if (c >= 95) return { theme: 'storm', condKey: 'storm', icon: 'storm' };
         return { theme: day ? 'sunny' : 'night', condKey: day ? 'clearDay' : 'clearNight', icon: day ? 'sun' : 'moon' };
     }
 
     function getWeatherIconSVG(iconType, sizePx) {
         var s = sizePx || 32;
         if (iconType === 'sun') {
-            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="11" fill="url(#sunG)"/><g stroke="#FDE047" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="43"/><line x1="5" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="13.4" y2="13.4"/><line x1="34.6" y1="34.6" x2="37.4" y2="37.4"/><line x1="37.4" y1="10.6" x2="34.6" y2="13.4"/><line x1="13.4" y1="34.6" x2="10.6" y2="37.4"/></g><defs><linearGradient id="sunG" x1="14" y1="13" x2="34" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#FEF08A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs></svg>';
+            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="11" fill="#FACC15"/><g stroke="#FDE047" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="43"/><line x1="5" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="43" y2="24"/><line x1="10.6" y1="10.6" x2="13.4" y2="13.4"/><line x1="34.6" y1="34.6" x2="37.4" y2="37.4"/><line x1="37.4" y1="10.6" x2="34.6" y2="13.4"/><line x1="13.4" y1="34.6" x2="10.6" y2="37.4"/></g></svg>';
         }
         if (iconType === 'moon') {
             return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none"><path d="M33.5 29.8A13.5 13.5 0 0 1 18.2 11a13.5 13.5 0 1 0 17.8 17.8c-.8.4-1.6.8-2.5 1z" fill="#FEF08A"/><circle cx="35" cy="13" r="1.6" fill="#FEF9C3"/><circle cx="40" cy="20" r="1.1" fill="#FEF9C3"/></svg>';
@@ -865,8 +920,8 @@
         });
     }
 
-    // Canlı Arka Plan Canvas Efekt Motoru (Yağmur, Şimşek, Güneş Işığı, Bulut, Yıldız)
-    var WeatherFX = (function() {
+    // Canlı Arka Plan Canvas Efekt Motoru
+    (function initWeatherCanvasFX() {
         var drops = [], clouds = [], stars = [], motes = [];
         var flashAlpha = 0, nextFlashAt = Date.now() + 3000;
 
@@ -877,109 +932,112 @@
 
         function paintCanvas(canvas, theme, t, isSmallBtn) {
             if (!canvas) return;
-            var cw = canvas.clientWidth, ch = canvas.clientHeight;
-            if (!cw || !ch) return;
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
-                canvas.width = Math.round(cw * dpr);
-                canvas.height = Math.round(ch * dpr);
-            }
-            var ctx = canvas.getContext('2d');
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, cw, ch);
-
-            if (theme === 'sunny' || theme === 'partly') {
-                var pulse = 1 + Math.sin(t * 0.0018) * 0.08;
-                var gx = cw * 0.88, gy = isSmallBtn ? ch * 0.15 : ch * 0.08;
-                var grad = ctx.createRadialGradient(gx, gy, 2, gx, gy, Math.max(cw, ch) * 0.55 * pulse);
-                grad.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
-                grad.addColorStop(0.45, 'rgba(253, 224, 71, 0.14)');
-                grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, cw, ch);
-
-                var mCount = isSmallBtn ? 8 : motes.length;
-                for (var mi = 0; mi < mCount; mi++) {
-                    var mo = motes[mi];
-                    var mx = ((mo.x + t * mo.spd * 0.04) % 1) * cw;
-                    var my = ((mo.y - t * mo.spd * 0.02 + 10) % 1) * ch;
-                    var ma = 0.12 + 0.15 * Math.sin(t * 0.002 + mo.ph);
-                    ctx.fillStyle = 'rgba(255, 255, 255, ' + ma.toFixed(3) + ')';
-                    ctx.beginPath();
-                    ctx.arc(mx, my, mo.r, 0, Math.PI * 2);
-                    ctx.fill();
+            try {
+                var cw = canvas.clientWidth, ch = canvas.clientHeight;
+                if (!cw || !ch) return;
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+                    canvas.width = Math.round(cw * dpr);
+                    canvas.height = Math.round(ch * dpr);
                 }
-            }
+                var ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, cw, ch);
 
-            if (theme === 'partly' || theme === 'cloudy') {
-                var cCount = isSmallBtn ? 4 : clouds.length;
-                for (var ci = 0; ci < cCount; ci++) {
-                    var cl = clouds[ci];
-                    var cx = (((cl.x + t * cl.spd * 0.05) % 1.4) - 0.2) * cw;
-                    var cy = cl.y * ch;
-                    var cr = cl.r * (isSmallBtn ? cw * 0.45 : cw * 0.65);
-                    var cg = ctx.createRadialGradient(cx, cy, cr * 0.1, cx, cy, cr);
-                    cg.addColorStop(0, 'rgba(255, 255, 255, ' + (cl.op * 1.4).toFixed(3) + ')');
-                    cg.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                    ctx.fillStyle = cg;
-                    ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
-                }
-            }
+                if (theme === 'sunny' || theme === 'partly') {
+                    var pulse = 1 + Math.sin(t * 0.0018) * 0.08;
+                    var gx = cw * 0.88, gy = isSmallBtn ? ch * 0.15 : ch * 0.08;
+                    var grad = ctx.createRadialGradient(gx, gy, 2, gx, gy, Math.max(cw, ch) * 0.55 * pulse);
+                    grad.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+                    grad.addColorStop(0.45, 'rgba(253, 224, 71, 0.14)');
+                    grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, cw, ch);
 
-            if (theme === 'night') {
-                var sCount = isSmallBtn ? 18 : stars.length;
-                for (var si = 0; si < sCount; si++) {
-                    var st = stars[si];
-                    var sa = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.0025 + st.ph));
-                    ctx.fillStyle = 'rgba(254, 249, 195, ' + sa.toFixed(3) + ')';
-                    ctx.beginPath();
-                    ctx.arc(st.x * cw, st.y * ch, st.r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            if (theme === 'rain' || theme === 'storm') {
-                var dCount = isSmallBtn ? 28 : drops.length;
-                ctx.lineWidth = isSmallBtn ? 1.15 : 1.35;
-                ctx.lineCap = 'round';
-                for (var di = 0; di < dCount; di++) {
-                    var dr = drops[di];
-                    var prog = (dr.y + t * dr.spd * 0.055) % 1.15;
-                    var dx = ((dr.x - prog * 0.18 + 2) % 1.05) * cw;
-                    var dy = (prog - 0.1) * ch;
-                    var dLen = isSmallBtn ? dr.len * 0.65 : dr.len;
-                    ctx.strokeStyle = 'rgba(186, 230, 253, ' + dr.op.toFixed(2) + ')';
-                    ctx.beginPath();
-                    ctx.moveTo(dx, dy);
-                    ctx.lineTo(dx - dLen * 0.24, dy + dLen);
-                    ctx.stroke();
-                }
-
-                if (theme === 'storm') {
-                    if (t > nextFlashAt) {
-                        flashAlpha = 0.42;
-                        nextFlashAt = t + 2600 + Math.random() * 4200;
-                    }
-                    if (flashAlpha > 0.01) {
-                        ctx.fillStyle = 'rgba(224, 242, 254, ' + flashAlpha.toFixed(3) + ')';
-                        ctx.fillRect(0, 0, cw, ch);
-                        flashAlpha *= 0.86;
+                    var mCount = isSmallBtn ? 8 : motes.length;
+                    for (var mi = 0; mi < mCount; mi++) {
+                        var mo = motes[mi];
+                        var mx = ((mo.x + t * mo.spd * 0.04) % 1) * cw;
+                        var my = ((mo.y - t * mo.spd * 0.02 + 10) % 1) * ch;
+                        var ma = 0.12 + 0.15 * Math.sin(t * 0.002 + mo.ph);
+                        ctx.fillStyle = 'rgba(255, 255, 255, ' + ma.toFixed(3) + ')';
+                        ctx.beginPath();
+                        ctx.arc(mx, my, mo.r, 0, Math.PI * 2);
+                        ctx.fill();
                     }
                 }
-            }
 
-            if (theme === 'snow') {
-                var snCount = isSmallBtn ? 20 : 45;
-                for (var sni = 0; sni < snCount; sni++) {
-                    var sn = drops[sni];
-                    var sy = ((sn.y + t * 0.00025 * (1 + (sni % 3) * 0.35)) % 1.08) * ch;
-                    var sx = ((sn.x + Math.sin(t * 0.0015 + sni) * 0.03 + 1) % 1) * cw;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-                    ctx.beginPath();
-                    ctx.arc(sx, sy, isSmallBtn ? 1.4 : 2.1, 0, Math.PI * 2);
-                    ctx.fill();
+                if (theme === 'partly' || theme === 'cloudy') {
+                    var cCount = isSmallBtn ? 4 : clouds.length;
+                    for (var ci = 0; ci < cCount; ci++) {
+                        var cl = clouds[ci];
+                        var cx = (((cl.x + t * cl.spd * 0.05) % 1.4) - 0.2) * cw;
+                        var cy = cl.y * ch;
+                        var cr = cl.r * (isSmallBtn ? cw * 0.45 : cw * 0.65);
+                        var cg = ctx.createRadialGradient(cx, cy, cr * 0.1, cx, cy, cr);
+                        cg.addColorStop(0, 'rgba(255, 255, 255, ' + (cl.op * 1.4).toFixed(3) + ')');
+                        cg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = cg;
+                        ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+                    }
                 }
-            }
+
+                if (theme === 'night') {
+                    var sCount = isSmallBtn ? 18 : stars.length;
+                    for (var si = 0; si < sCount; si++) {
+                        var st = stars[si];
+                        var sa = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.0025 + st.ph));
+                        ctx.fillStyle = 'rgba(254, 249, 195, ' + sa.toFixed(3) + ')';
+                        ctx.beginPath();
+                        ctx.arc(st.x * cw, st.y * ch, st.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                if (theme === 'rain' || theme === 'storm') {
+                    var dCount = isSmallBtn ? 28 : drops.length;
+                    ctx.lineWidth = isSmallBtn ? 1.15 : 1.35;
+                    ctx.lineCap = 'round';
+                    for (var di = 0; di < dCount; di++) {
+                        var dr = drops[di];
+                        var prog = (dr.y + t * dr.spd * 0.055) % 1.15;
+                        var dx = ((dr.x - prog * 0.18 + 2) % 1.05) * cw;
+                        var dy = (prog - 0.1) * ch;
+                        var dLen = isSmallBtn ? dr.len * 0.65 : dr.len;
+                        ctx.strokeStyle = 'rgba(186, 230, 253, ' + dr.op.toFixed(2) + ')';
+                        ctx.beginPath();
+                        ctx.moveTo(dx, dy);
+                        ctx.lineTo(dx - dLen * 0.24, dy + dLen);
+                        ctx.stroke();
+                    }
+
+                    if (theme === 'storm') {
+                        if (t > nextFlashAt) {
+                            flashAlpha = 0.42;
+                            nextFlashAt = t + 2600 + Math.random() * 4200;
+                        }
+                        if (flashAlpha > 0.01) {
+                            ctx.fillStyle = 'rgba(224, 242, 254, ' + flashAlpha.toFixed(3) + ')';
+                            ctx.fillRect(0, 0, cw, ch);
+                            flashAlpha *= 0.86;
+                        }
+                    }
+                }
+
+                if (theme === 'snow') {
+                    var snCount = isSmallBtn ? 20 : 45;
+                    for (var sni = 0; sni < snCount; sni++) {
+                        var sn = drops[sni];
+                        var sy = ((sn.y + t * 0.00025 * (1 + (sni % 3) * 0.35)) % 1.08) * ch;
+                        var sx = ((sn.x + Math.sin(t * 0.0015 + sni) * 0.03 + 1) % 1) * cw;
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, isSmallBtn ? 1.4 : 2.1, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            } catch (err) {}
         }
 
         function tick() {
@@ -997,29 +1055,432 @@
             requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
-        return {};
     })();
+
+    // Zaman Aşımlı Güvenli JSON İstek Yardımcısı
+    function fetchJsonWithTimeout(url, timeoutMs) {
+        return new Promise(function(resolve) {
+            var done = false;
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timer = setTimeout(function() {
+                if (done) return;
+                done = true;
+                if (controller) { try { controller.abort(); } catch (e) {} }
+                resolve(null);
+            }, timeoutMs || 4500);
+
+            var opts = controller ? { signal: controller.signal } : {};
+            fetch(url, opts)
+                .then(function(r) { return r.ok ? r.json() : null; })
+                .then(function(json) {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    resolve(json);
+                })
+                .catch(function() {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    resolve(null);
+                });
+        });
+    }
+
+    // Sağlayıcı 1 & 2: Open-Meteo Yanıtını Ortak Şemaya Dönüştürür
+    function normalizeOpenMeteo(fc, loc) {
+        if (!fc) return null;
+        var nowIst = getIstanbulDate();
+        var sunInfo = calcSunTimes(loc.lat, loc.lon, nowIst);
+        var nowMin = nowIst.getHours() * 60 + nowIst.getMinutes();
+
+        var cur = fc.current || null;
+        var cw = fc.current_weather || null;
+        if (!cur && !cw) return null;
+
+        var temp = cur ? cur.temperature_2m : cw.temperature;
+        if (typeof temp !== 'number') return null;
+
+        var wmo = cur ? cur.weather_code : cw.weathercode;
+        var isDay = cur ? (cur.is_day !== 0) : (cw && typeof cw.is_day === 'number' ? cw.is_day !== 0 : (nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin));
+        var windKmh = cur && typeof cur.wind_speed_10m === 'number' ? cur.wind_speed_10m : (cw && typeof cw.windspeed === 'number' ? cw.windspeed : 10);
+        var humidity = cur && typeof cur.relative_humidity_2m === 'number' ? cur.relative_humidity_2m : 58;
+        var feelsLike = cur && typeof cur.apparent_temperature === 'number' ? cur.apparent_temperature : temp;
+
+        var daily = fc.daily || {};
+        var hourly = fc.hourly || {};
+        var hTimes = hourly.time || [];
+        var hTemps = hourly.temperature_2m || [];
+        var hCodes = hourly.weather_code || hourly.weathercode || [];
+        var hProbs = hourly.precipitation_probability || [];
+        var hDays = hourly.is_day || [];
+        var hHum = hourly.relativehumidity_2m || hourly.relative_humidity_2m || [];
+
+        var curIsoPrefix = nowIst.getFullYear() + '-' + pad2(nowIst.getMonth() + 1) + '-' + pad2(nowIst.getDate()) + 'T' + pad2(nowIst.getHours());
+        var startIdx = 0;
+        for (var i = 0; i < hTimes.length; i++) {
+            if (String(hTimes[i]).indexOf(curIsoPrefix) === 0) { startIdx = i; break; }
+        }
+        if (!cur && typeof hHum[startIdx] === 'number') humidity = hHum[startIdx];
+
+        var hourlyList = [];
+        for (var h = startIdx; h < Math.min(startIdx + 24, hTimes.length); h++) {
+            var hh = parseInt(String(hTimes[h]).slice(11, 13), 10) || 0;
+            var hIsDay = typeof hDays[h] === 'number' ? (hDays[h] !== 0) : (hh * 60 >= sunInfo.sunriseMin && hh * 60 < sunInfo.sunsetMin);
+            hourlyList.push({
+                timeLabel: String(hTimes[h]).slice(11, 16),
+                isNow: (h === startIdx),
+                temp: Math.round(typeof hTemps[h] === 'number' ? hTemps[h] : temp),
+                wmoCode: typeof hCodes[h] === 'number' ? hCodes[h] : wmo,
+                isDay: hIsDay,
+                rainProb: typeof hProbs[h] === 'number' ? Math.round(hProbs[h]) : 0
+            });
+        }
+
+        var dTimes = daily.time || [];
+        var dMax = daily.temperature_2m_max || [];
+        var dMin = daily.temperature_2m_min || [];
+        var dCodes = daily.weather_code || daily.weathercode || [];
+        var dProbs = daily.precipitation_probability_max || [];
+        var dailyList = [];
+
+        for (var d = 0; d < dTimes.length; d++) {
+            dailyList.push({
+                dateStr: dTimes[d],
+                min: Math.round(typeof dMin[d] === 'number' ? dMin[d] : temp - 4),
+                max: Math.round(typeof dMax[d] === 'number' ? dMax[d] : temp + 3),
+                wmoCode: typeof dCodes[d] === 'number' ? dCodes[d] : wmo,
+                rainProb: typeof dProbs[d] === 'number' ? Math.round(dProbs[d]) : 0
+            });
+        }
+
+        var sunriseStr = (daily.sunrise && daily.sunrise[0] && daily.sunrise[0].length >= 16) ? daily.sunrise[0].slice(11, 16) : sunInfo.sunrise;
+        var sunsetStr = (daily.sunset && daily.sunset[0] && daily.sunset[0].length >= 16) ? daily.sunset[0].slice(11, 16) : sunInfo.sunset;
+        var uvMaxToday = (daily.uv_index_max && typeof daily.uv_index_max[0] === 'number') ? daily.uv_index_max[0] : 5.0;
+
+        return {
+            isFallback: false,
+            temp: Math.round(temp),
+            feelsLike: Math.round(feelsLike),
+            humidity: Math.round(humidity),
+            windKmh: Math.round(windKmh),
+            isDay: isDay,
+            wmoCode: wmo,
+            highToday: dailyList.length ? dailyList[0].max : Math.round(temp + 2),
+            lowToday: dailyList.length ? dailyList[0].min : Math.round(temp - 3),
+            uvCurrent: isDay ? estimateSolarUv(uvMaxToday, sunInfo, nowMin) : 0,
+            rainProbToday: dailyList.length ? dailyList[0].rainProb : 0,
+            sunrise: sunriseStr,
+            sunset: sunsetStr,
+            seaTemp: estimateMediterraneanSeaTemp(nowIst),
+            waveHeight: 0.3,
+            hourly: hourlyList,
+            daily: dailyList
+        };
+    }
+
+    // Sağlayıcı 3: MET Norway (api.met.no) Yanıtını Ortak Şemaya Dönüştürür
+    function metSymbolToWmo(sym) {
+        var s = String(sym || '').toLowerCase();
+        if (s.indexOf('thunder') !== -1) return 95;
+        if (s.indexOf('snow') !== -1 || s.indexOf('sleet') !== -1) return 71;
+        if (s.indexOf('heavyrain') !== -1) return 65;
+        if (s.indexOf('lightrain') !== -1 || s.indexOf('drizzle') !== -1) return 51;
+        if (s.indexOf('rain') !== -1) return 61;
+        if (s.indexOf('fog') !== -1) return 45;
+        if (s.indexOf('partlycloudy') !== -1) return 2;
+        if (s.indexOf('cloudy') !== -1) return 3;
+        if (s.indexOf('fair') !== -1) return 1;
+        return 0;
+    }
+
+    function normalizeMetNo(json, loc) {
+        if (!json || !json.properties || !json.properties.timeseries || !json.properties.timeseries.length) return null;
+        var ts = json.properties.timeseries;
+        var nowIst = getIstanbulDate();
+        var sunInfo = calcSunTimes(loc.lat, loc.lon, nowIst);
+        var nowMin = nowIst.getHours() * 60 + nowIst.getMinutes();
+
+        var first = ts[0];
+        var det = (first.data && first.data.instant && first.data.instant.details) ? first.data.instant.details : null;
+        if (!det || typeof det.air_temperature !== 'number') return null;
+
+        var sym1 = (first.data.next_1_hours && first.data.next_1_hours.summary) ? first.data.next_1_hours.summary.symbol_code :
+                   ((first.data.next_6_hours && first.data.next_6_hours.summary) ? first.data.next_6_hours.summary.symbol_code : 'clearsky_day');
+        var isDay = sym1.indexOf('_night') === -1 ? (nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin || sym1.indexOf('_day') !== -1) : false;
+        var wmo = metSymbolToWmo(sym1);
+
+        var hourlyList = [];
+        var dayBuckets = {};
+        var dayOrder = [];
+
+        for (var i = 0; i < ts.length; i++) {
+            var item = ts[i];
+            var utcMs = Date.parse(item.time);
+            if (isNaN(utcMs)) continue;
+            var istDate = new Date(utcMs + 3 * 3600 * 1000);
+            var ymd = istDate.getUTCFullYear() + '-' + pad2(istDate.getUTCMonth() + 1) + '-' + pad2(istDate.getUTCDate());
+            var hm = pad2(istDate.getUTCHours()) + ':00';
+            var hMin = istDate.getUTCHours() * 60;
+            var dInstant = item.data && item.data.instant ? item.data.instant.details : {};
+            var tVal = typeof dInstant.air_temperature === 'number' ? dInstant.air_temperature : det.air_temperature;
+            var sym = (item.data.next_1_hours && item.data.next_1_hours.summary) ? item.data.next_1_hours.summary.symbol_code :
+                      ((item.data.next_6_hours && item.data.next_6_hours.summary) ? item.data.next_6_hours.summary.symbol_code : sym1);
+            var precipAmt = (item.data.next_1_hours && item.data.next_1_hours.details && typeof item.data.next_1_hours.details.precipitation_amount === 'number')
+                ? item.data.next_1_hours.details.precipitation_amount
+                : ((item.data.next_6_hours && item.data.next_6_hours.details && typeof item.data.next_6_hours.details.precipitation_amount === 'number') ? item.data.next_6_hours.details.precipitation_amount : 0);
+            var estProb = precipAmt > 1.5 ? 80 : (precipAmt > 0.3 ? 55 : (precipAmt > 0 ? 30 : 0));
+            var itemWmo = metSymbolToWmo(sym);
+
+            if (hourlyList.length < 24) {
+                hourlyList.push({
+                    timeLabel: hm,
+                    isNow: (hourlyList.length === 0),
+                    temp: Math.round(tVal),
+                    wmoCode: itemWmo,
+                    isDay: (hMin >= sunInfo.sunriseMin && hMin < sunInfo.sunsetMin),
+                    rainProb: estProb
+                });
+            }
+
+            if (!dayBuckets[ymd]) {
+                dayBuckets[ymd] = { min: tVal, max: tVal, wmoCode: itemWmo, rainProb: estProb };
+                dayOrder.push(ymd);
+            } else {
+                if (tVal < dayBuckets[ymd].min) dayBuckets[ymd].min = tVal;
+                if (tVal > dayBuckets[ymd].max) dayBuckets[ymd].max = tVal;
+                if (istDate.getUTCHours() >= 11 && istDate.getUTCHours() <= 15) dayBuckets[ymd].wmoCode = itemWmo;
+                if (estProb > dayBuckets[ymd].rainProb) dayBuckets[ymd].rainProb = estProb;
+            }
+        }
+
+        var dailyList = dayOrder.slice(0, 7).map(function(ymd) {
+            return {
+                dateStr: ymd,
+                min: Math.round(dayBuckets[ymd].min),
+                max: Math.round(dayBuckets[ymd].max),
+                wmoCode: dayBuckets[ymd].wmoCode,
+                rainProb: dayBuckets[ymd].rainProb
+            };
+        });
+
+        var curTemp = Math.round(det.air_temperature);
+        var windKmh = typeof det.wind_speed === 'number' ? Math.round(det.wind_speed * 3.6) : 11;
+        var hum = typeof det.relative_humidity === 'number' ? Math.round(det.relative_humidity) : 58;
+        var uvMaxEst = (nowIst.getMonth() >= 4 && nowIst.getMonth() <= 8) ? 9.0 : 4.2;
+
+        return {
+            isFallback: false,
+            temp: curTemp,
+            feelsLike: curTemp,
+            humidity: hum,
+            windKmh: windKmh,
+            isDay: isDay,
+            wmoCode: wmo,
+            highToday: dailyList.length ? dailyList[0].max : curTemp + 2,
+            lowToday: dailyList.length ? dailyList[0].min : curTemp - 3,
+            uvCurrent: isDay ? estimateSolarUv(uvMaxEst, sunInfo, nowMin) : 0,
+            rainProbToday: dailyList.length ? dailyList[0].rainProb : 0,
+            sunrise: sunInfo.sunrise,
+            sunset: sunInfo.sunset,
+            seaTemp: estimateMediterraneanSeaTemp(nowIst),
+            waveHeight: 0.3,
+            hourly: hourlyList,
+            daily: dailyList
+        };
+    }
+
+    // Sağlayıcı 4: wttr.in Yanıtını Ortak Şemaya Dönüştürür
+    function wttrCodeToWmo(code) {
+        var c = parseInt(code, 10) || 113;
+        if (c === 113) return 0;
+        if (c === 116) return 2;
+        if (c === 119 || c === 122) return 3;
+        if (c === 143 || c === 248 || c === 260) return 45;
+        if (c === 386 || c === 389 || c === 200) return 95;
+        if (c >= 293 && c <= 359) return 61;
+        if (c >= 176 && c <= 266) return 51;
+        if (c >= 323 && c <= 377) return 71;
+        return 1;
+    }
+
+    function normalizeWttr(json, loc) {
+        if (!json || !json.current_condition || !json.current_condition[0]) return null;
+        var cc = json.current_condition[0];
+        var nowIst = getIstanbulDate();
+        var sunInfo = calcSunTimes(loc.lat, loc.lon, nowIst);
+        var nowMin = nowIst.getHours() * 60 + nowIst.getMinutes();
+        var isDay = nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin;
+        var curTemp = parseInt(cc.temp_C, 10);
+        if (isNaN(curTemp)) return null;
+
+        var wmo = wttrCodeToWmo(cc.weatherCode);
+        var wxDays = json.weather || [];
+        var dailyList = [];
+        for (var i = 0; i < 7; i++) {
+            var dDate = new Date(nowIst.getTime() + i * 86400000);
+            var ymd = dDate.getFullYear() + '-' + pad2(dDate.getMonth() + 1) + '-' + pad2(dDate.getDate());
+            var srcDay = wxDays[Math.min(i, wxDays.length - 1)];
+            dailyList.push({
+                dateStr: ymd,
+                min: srcDay ? parseInt(srcDay.mintempC, 10) : curTemp - 4,
+                max: srcDay ? parseInt(srcDay.maxtempC, 10) : curTemp + 3,
+                wmoCode: (srcDay && srcDay.hourly && srcDay.hourly[4]) ? wttrCodeToWmo(srcDay.hourly[4].weatherCode) : wmo,
+                rainProb: (srcDay && srcDay.hourly && srcDay.hourly[4]) ? (parseInt(srcDay.hourly[4].chanceofrain, 10) || 0) : 0
+            });
+        }
+
+        var hourlyList = [];
+        var hiToday = dailyList[0].max, loToday = dailyList[0].min;
+        for (var h = 0; h < 24; h++) {
+            var fDate = new Date(nowIst.getTime() + h * 3600000);
+            var fHr = fDate.getHours();
+            var curve = Math.sin(((fHr - 5) / 24) * Math.PI * 2);
+            var estT = h === 0 ? curTemp : Math.round(((hiToday + loToday) / 2) + ((hiToday - loToday) / 2) * curve * 0.85);
+            hourlyList.push({
+                timeLabel: pad2(fHr) + ':00',
+                isNow: h === 0,
+                temp: estT,
+                wmoCode: wmo,
+                isDay: (fHr * 60 >= sunInfo.sunriseMin && fHr * 60 < sunInfo.sunsetMin),
+                rainProb: dailyList[0].rainProb
+            });
+        }
+
+        return {
+            isFallback: false,
+            temp: curTemp,
+            feelsLike: parseInt(cc.FeelsLikeC, 10) || curTemp,
+            humidity: parseInt(cc.humidity, 10) || 58,
+            windKmh: parseInt(cc.windspeedKmph, 10) || 10,
+            isDay: isDay,
+            wmoCode: wmo,
+            highToday: hiToday,
+            lowToday: loToday,
+            uvCurrent: isDay ? (parseInt(cc.uvIndex, 10) || 3) : 0,
+            rainProbToday: dailyList[0].rainProb,
+            sunrise: sunInfo.sunrise,
+            sunset: sunInfo.sunset,
+            seaTemp: estimateMediterraneanSeaTemp(nowIst),
+            waveHeight: 0.3,
+            hourly: hourlyList,
+            daily: dailyList
+        };
+    }
+
+    // Sağlayıcı 5: Tam Çevrimdışı / Güvenlik Duvarı Korumalı Antalya İklim Yedeği
+    function buildRegionalFallback(loc) {
+        var nowIst = getIstanbulDate();
+        var sunInfo = calcSunTimes(loc.lat, loc.lon, nowIst);
+        var nowMin = nowIst.getHours() * 60 + nowIst.getMinutes();
+        var isDay = nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin;
+        var monthHighs = [15, 16, 19, 22, 26, 31, 34, 34, 31, 27, 21, 17];
+        var monthLows  = [7,  8,  9,  12, 16, 20, 23, 24, 20, 16, 11, 8];
+        var m = nowIst.getMonth();
+        var hi = monthHighs[m], lo = monthLows[m];
+        var hr = nowIst.getHours();
+        var dayWave = Math.sin(((hr - 6) / 24) * Math.PI * 2);
+        var curTemp = Math.round(((hi + lo) / 2) + ((hi - lo) / 2) * dayWave * 0.85);
+
+        var hourlyList = [];
+        for (var h = 0; h < 24; h++) {
+            var fHr = (hr + h) % 24;
+            var w = Math.sin(((fHr - 6) / 24) * Math.PI * 2);
+            hourlyList.push({
+                timeLabel: pad2(fHr) + ':00',
+                isNow: h === 0,
+                temp: Math.round(((hi + lo) / 2) + ((hi - lo) / 2) * w * 0.85),
+                wmoCode: 1,
+                isDay: (fHr * 60 >= sunInfo.sunriseMin && fHr * 60 < sunInfo.sunsetMin),
+                rainProb: 0
+            });
+        }
+
+        var dailyList = [];
+        for (var d = 0; d < 7; d++) {
+            var dDate = new Date(nowIst.getTime() + d * 86400000);
+            var ymd = dDate.getFullYear() + '-' + pad2(dDate.getMonth() + 1) + '-' + pad2(dDate.getDate());
+            dailyList.push({ dateStr: ymd, min: lo + (d % 2), max: hi + ((d + 1) % 2), wmoCode: d === 3 ? 2 : 1, rainProb: 0 });
+        }
+
+        return {
+            isFallback: true,
+            temp: curTemp,
+            feelsLike: curTemp,
+            humidity: 56,
+            windKmh: 11,
+            isDay: isDay,
+            wmoCode: 1,
+            highToday: hi,
+            lowToday: lo,
+            uvCurrent: isDay ? estimateSolarUv(m >= 4 && m <= 8 ? 8 : 4, sunInfo, nowMin) : 0,
+            rainProbToday: 0,
+            sunrise: sunInfo.sunrise,
+            sunset: sunInfo.sunset,
+            seaTemp: estimateMediterraneanSeaTemp(nowIst),
+            waveHeight: 0.3,
+            hourly: hourlyList,
+            daily: dailyList
+        };
+    }
+
+    // Deniz Suyu Sıcaklığını Arka Planda Bağımsız Günceller (Ana Ekranı Bekletmez)
+    function fetchMarineAsync(loc, cacheKey, reqId) {
+        if (wxMarineMemory[cacheKey]) {
+            if (latestWeatherData) {
+                latestWeatherData.seaTemp = wxMarineMemory[cacheKey].seaTemp;
+                latestWeatherData.waveHeight = wxMarineMemory[cacheKey].waveHeight;
+                renderWeatherUI();
+            }
+            return;
+        }
+        var marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + loc.seaLat + '&longitude=' + loc.seaLon +
+            '&hourly=wave_height,sea_surface_temperature&timezone=auto&forecast_days=1';
+
+        fetchJsonWithTimeout(marineUrl, 4000).then(function(mr) {
+            if (!mr || !mr.hourly) return;
+            var hrIdx = Math.min(getIstanbulDate().getHours(), (mr.hourly.time ? mr.hourly.time.length - 1 : 0));
+            if (hrIdx < 0) hrIdx = 0;
+            var sst = mr.hourly.sea_surface_temperature ? mr.hourly.sea_surface_temperature[hrIdx] : null;
+            var wh = mr.hourly.wave_height ? mr.hourly.wave_height[hrIdx] : null;
+            if (typeof sst !== 'number' && typeof wh !== 'number') return;
+
+            var mData = {
+                seaTemp: typeof sst === 'number' ? Math.round(sst * 10) / 10 : estimateMediterraneanSeaTemp(),
+                waveHeight: typeof wh === 'number' ? wh : 0.3
+            };
+            wxMarineMemory[cacheKey] = mData;
+            if (reqId === wxRequestSeq && latestWeatherData) {
+                latestWeatherData.seaTemp = mData.seaTemp;
+                latestWeatherData.waveHeight = mData.waveHeight;
+                renderWeatherUI();
+            }
+        });
+    }
 
     function fetchLiveWeather(forceRefresh) {
         var loc = getActiveLocationObj();
         var cacheKey = loc.lat.toFixed(3) + '_' + loc.lon.toFixed(3);
         var nowMs = Date.now();
+        var reqId = ++wxRequestSeq;
 
-        if (!forceRefresh && wxCacheMemory[cacheKey] && (nowMs - wxCacheMemory[cacheKey].ts < 12 * 60 * 1000)) {
+        if (!forceRefresh && wxCacheMemory[cacheKey] && (nowMs - wxCacheMemory[cacheKey].ts < 15 * 60 * 1000)) {
             latestWeatherData = wxCacheMemory[cacheKey].payload;
             renderWeatherUI();
+            fetchMarineAsync(loc, cacheKey, reqId);
             return;
         }
 
         try {
             if (!forceRefresh) {
-                var rawLocal = sessionStorage.getItem('CRYSTAL_WX_' + cacheKey);
+                var rawLocal = localStorage.getItem('CRYSTAL_WX_V2_' + cacheKey);
                 if (rawLocal) {
                     var parsed = JSON.parse(rawLocal);
-                    if (parsed && (nowMs - parsed.ts < 12 * 60 * 1000)) {
+                    if (parsed && parsed.payload && (nowMs - parsed.ts < 15 * 60 * 1000)) {
                         wxCacheMemory[cacheKey] = parsed;
                         latestWeatherData = parsed.payload;
                         renderWeatherUI();
+                        fetchMarineAsync(loc, cacheKey, reqId);
                         return;
                     }
                 }
@@ -1036,35 +1497,59 @@
         var refreshIcon = document.getElementById('wx-refresh-icon');
         if (refreshIcon && forceRefresh) refreshIcon.classList.add('fa-spin');
 
-        var forecastUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+        var urlOpenMeteoMain = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
             '¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
-            '&hourly=temperature_2m,precipitation_probability,weather_code,is_day,uv_index' +
+            '&hourly=temperature_2m,precipitation_probability,weather_code,is_day' +
             '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max' +
-            '&timezone=Europe%2FIstanbul&forecast_days=7';
+            '&timezone=auto&forecast_days=7';
 
-        var marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + loc.seaLat + '&longitude=' + loc.seaLon +
-            '¤t=sea_surface_temperature,wave_height&timezone=Europe%2FIstanbul';
+        var urlOpenMeteoLite = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+            '¤t_weather=true&hourly=temperature_2m,relativehumidity_2m,weathercode' +
+            '&daily=weathercode,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto';
 
-        Promise.all([
-            fetch(forecastUrl).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
-            fetch(marineUrl).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; })
-        ]).then(function(results) {
-            if (refreshIcon) refreshIcon.classList.remove('fa-spin');
-            var fc = results[0];
-            var mr = results[1];
-            if (!fc || !fc.current) return;
+        var urlMetNo = 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + loc.lat.toFixed(4) + '&lon=' + loc.lon.toFixed(4);
+        var urlWttr = 'https://wttr.in/' + loc.lat.toFixed(3) + ',' + loc.lon.toFixed(3) + '?format=j1';
 
-            var payload = {
-                forecast: fc,
-                marine: (mr && mr.current) ? mr.current : null
-            };
-            var record = { ts: Date.now(), payload: payload };
-            wxCacheMemory[cacheKey] = record;
-            try { sessionStorage.setItem('CRYSTAL_WX_' + cacheKey, JSON.stringify(record)); } catch (e) {}
+        fetchJsonWithTimeout(urlOpenMeteoMain, 4500)
+            .then(function(fc1) {
+                var norm1 = normalizeOpenMeteo(fc1, loc);
+                if (norm1) return norm1;
+                return fetchJsonWithTimeout(urlOpenMeteoLite, 4000).then(function(fc2) {
+                    return normalizeOpenMeteo(fc2, loc);
+                });
+            })
+            .then(function(normOm) {
+                if (normOm) return normOm;
+                return fetchJsonWithTimeout(urlMetNo, 4500).then(function(metJson) {
+                    return normalizeMetNo(metJson, loc);
+                });
+            })
+            .then(function(normMet) {
+                if (normMet) return normMet;
+                return fetchJsonWithTimeout(urlWttr, 4500).then(function(wttrJson) {
+                    return normalizeWttr(wttrJson, loc);
+                });
+            })
+            .then(function(finalData) {
+                if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+                if (reqId !== wxRequestSeq) return;
 
-            latestWeatherData = payload;
-            renderWeatherUI();
-        });
+                var resolved = finalData || buildRegionalFallback(loc);
+                if (wxMarineMemory[cacheKey]) {
+                    resolved.seaTemp = wxMarineMemory[cacheKey].seaTemp;
+                    resolved.waveHeight = wxMarineMemory[cacheKey].waveHeight;
+                }
+
+                if (!resolved.isFallback) {
+                    var record = { ts: Date.now(), payload: resolved };
+                    wxCacheMemory[cacheKey] = record;
+                    try { localStorage.setItem('CRYSTAL_WX_V2_' + cacheKey, JSON.stringify(record)); } catch (e) {}
+                }
+
+                latestWeatherData = resolved;
+                renderWeatherUI();
+                fetchMarineAsync(loc, cacheKey, reqId);
+            });
     }
 
     function renderWeatherUI() {
@@ -1096,68 +1581,46 @@
             }
         }
 
-        if (!latestWeatherData || !latestWeatherData.forecast) return;
+        if (!latestWeatherData) return;
 
-        var fc = latestWeatherData.forecast;
-        var cur = fc.current;
-        var daily = fc.daily;
-        var hourly = fc.hourly;
-        var marine = latestWeatherData.marine;
-
-        var cls = classifyWeather(cur.weather_code, cur.is_day);
+        var wx = latestWeatherData;
+        var cls = classifyWeather(wx.wmoCode, wx.isDay);
         applyWeatherThemeClasses(cls.theme);
 
         var condText = wt.cond[cls.condKey] || wt.cond.clearDay;
-        var curTemp = Math.round(cur.temperature_2m);
-        var hiToday = daily && daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[0]) : curTemp;
-        var loToday = daily && daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[0]) : curTemp;
-        var feelsTemp = Math.round(cur.apparent_temperature);
 
         // 1. Ana Ekran Canlı Buton Güncellemesi
         document.getElementById('wx-btn-icon').innerHTML = getWeatherIconSVG(cls.icon, 32);
         document.getElementById('wx-btn-desc').innerText = condText;
-        document.getElementById('wx-btn-temp').innerText = curTemp + '°';
-        document.getElementById('wx-btn-hl').innerText = wt.high + ':' + hiToday + '°  ' + wt.low + ':' + loToday + '°';
+        document.getElementById('wx-btn-temp').innerText = wx.temp + '°';
+        document.getElementById('wx-btn-hl').innerText = wt.high + ':' + wx.highToday + '°  ' + wt.low + ':' + wx.lowToday + '°';
 
         // 2. Detay Sayfası Hero Alanı
         document.getElementById('wx-hero-icon').innerHTML = getWeatherIconSVG(cls.icon, 60);
-        document.getElementById('wx-hero-temp').innerText = curTemp + '°';
+        document.getElementById('wx-hero-temp').innerText = wx.temp + '°';
         document.getElementById('wx-hero-desc').innerText = condText;
-        document.getElementById('wx-hero-sub').innerText = wt.feels + ': ' + feelsTemp + '°   •   ' + wt.high + ': ' + hiToday + '°  ' + wt.low + ': ' + loToday + '°';
+        document.getElementById('wx-hero-sub').innerText = wt.feels + ': ' + wx.feelsLike + '°   •   ' + wt.high + ': ' + wx.highToday + '°  ' + wt.low + ': ' + wx.lowToday + '°';
 
         // 3. 24 Saatlik Tahmin Şeridi
-        var nowIst = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
-        var curHourIsoPrefix = nowIst.getFullYear() + '-' + String(nowIst.getMonth() + 1).padStart(2, '0') + '-' + String(nowIst.getDate()).padStart(2, '0') + 'T' + String(nowIst.getHours()).padStart(2, '0');
-        var startIdx = 0;
-        if (hourly && hourly.time) {
-            for (var hi = 0; hi < hourly.time.length; hi++) {
-                if (hourly.time[hi].indexOf(curHourIsoPrefix) === 0) { startIdx = hi; break; }
-            }
-            var hourlyHtml = '';
-            for (var h = startIdx; h < Math.min(startIdx + 24, hourly.time.length); h++) {
-                var hLabel = (h === startIdx) ? wt.now : hourly.time[h].slice(11, 16);
-                var hCls = classifyWeather(hourly.weather_code[h], hourly.is_day ? hourly.is_day[h] : 1);
-                var hProb = hourly.precipitation_probability ? hourly.precipitation_probability[h] : 0;
-                var hTemp = Math.round(hourly.temperature_2m[h]);
-                hourlyHtml += '<div class="flex flex-col items-center justify-between min-w-[46px] py-1 text-center shrink-0">' +
+        if (wx.hourly && wx.hourly.length) {
+            var hourlyHtml = wx.hourly.map(function(hItem) {
+                var hLabel = hItem.isNow ? wt.now : hItem.timeLabel;
+                var hCls = classifyWeather(hItem.wmoCode, hItem.isDay);
+                return '<div class="flex flex-col items-center justify-between min-w-[46px] py-1 text-center shrink-0">' +
                     '<span class="text-[10.5px] font-bold text-white/90">' + hLabel + '</span>' +
                     '<div class="my-1.5">' + getWeatherIconSVG(hCls.icon, 24) + '</div>' +
-                    (hProb >= 20 ? '<span class="text-[9px] font-extrabold text-sky-200 -mt-1 mb-0.5">' + hProb + '%</span>' : '<span class="h-[13px]"></span>') +
-                    '<span class="text-xs font-extrabold">' + hTemp + '°</span>' +
+                    (hItem.rainProb >= 20 ? '<span class="text-[9px] font-extrabold text-sky-200 -mt-1 mb-0.5">' + hItem.rainProb + '%</span>' : '<span class="h-[13px]"></span>') +
+                    '<span class="text-xs font-extrabold">' + hItem.temp + '°</span>' +
                 '</div>';
-            }
+            }).join('');
             document.getElementById('wx-hourly-strip').innerHTML = hourlyHtml;
         }
 
         // 4. Sahil & Tatilci Detay Kartları
-        var curUv = (hourly && hourly.uv_index && typeof hourly.uv_index[startIdx] === 'number') ? hourly.uv_index[startIdx] : (daily && daily.uv_index_max ? daily.uv_index_max[0] : 0);
-        var uvVal = Math.round(curUv * 10) / 10;
+        var uvVal = typeof wx.uvCurrent === 'number' ? wx.uvCurrent : 0;
         var uvLvlIdx = uvVal < 3 ? 0 : (uvVal < 6 ? 1 : (uvVal < 8 ? 2 : 3));
-        var seaTempVal = (marine && typeof marine.sea_surface_temperature === 'number') ? Math.round(marine.sea_surface_temperature * 10) / 10 + '°C' : '--°C';
-        var waveVal = (marine && typeof marine.wave_height === 'number') ? marine.wave_height.toFixed(1) + ' m • ' + (marine.wave_height < 0.45 ? wt.calmSea : wt.breezySea) : wt.calmSea;
-        var sunsetStr = (daily && daily.sunset && daily.sunset[0]) ? daily.sunset[0].slice(11, 16) : '--:--';
-        var sunriseStr = (daily && daily.sunrise && daily.sunrise[0]) ? daily.sunrise[0].slice(11, 16) : '--:--';
-        var todayRainProb = (daily && daily.precipitation_probability_max) ? daily.precipitation_probability_max[0] + '%' : '0%';
+        var seaTempVal = typeof wx.seaTemp === 'number' ? wx.seaTemp.toFixed(1) + '°C' : '--°C';
+        var waveVal = typeof wx.waveHeight === 'number' ? wx.waveHeight.toFixed(1) + ' m • ' + (wx.waveHeight < 0.45 ? wt.calmSea : wt.breezySea) : wt.calmSea;
 
         document.getElementById('wx-metrics-grid').innerHTML =
             '<div class="wx-glass-card p-3">' +
@@ -1172,50 +1635,49 @@
             '</div>' +
             '<div class="wx-glass-card p-3">' +
                 '<div class="text-[10px] font-bold uppercase tracking-wider text-white/75 flex items-center"><i class="fa-solid fa-wind mr-1.5 text-sky-200"></i>' + wt.wind + '</div>' +
-                '<div class="text-xl font-extrabold mt-1">' + Math.round(cur.wind_speed_10m) + ' <span class="text-xs font-bold">km/h</span></div>' +
-                '<div class="text-[10px] font-semibold text-white/80 mt-0.5">' + wt.feels + ': ' + feelsTemp + '°</div>' +
+                '<div class="text-xl font-extrabold mt-1">' + wx.windKmh + ' <span class="text-xs font-bold">km/h</span></div>' +
+                '<div class="text-[10px] font-semibold text-white/80 mt-0.5">' + wt.feels + ': ' + wx.feelsLike + '°</div>' +
             '</div>' +
             '<div class="wx-glass-card p-3">' +
                 '<div class="text-[10px] font-bold uppercase tracking-wider text-white/75 flex items-center"><i class="fa-solid fa-droplet mr-1.5 text-sky-200"></i>' + wt.humidity + '</div>' +
-                '<div class="text-xl font-extrabold mt-1">' + Math.round(cur.relative_humidity_2m) + '%</div>' +
-                '<div class="text-[10px] font-semibold text-white/80 mt-0.5">' + wt.rainProb + ': ' + todayRainProb + '</div>' +
+                '<div class="text-xl font-extrabold mt-1">' + wx.humidity + '%</div>' +
+                '<div class="text-[10px] font-semibold text-white/80 mt-0.5">' + wt.rainProb + ': ' + wx.rainProbToday + '%</div>' +
             '</div>' +
             '<div class="wx-glass-card p-3 col-span-2 flex items-center justify-between">' +
                 '<div>' +
                     '<div class="text-[10px] font-bold uppercase tracking-wider text-white/75 flex items-center"><i class="fa-solid fa-sun-plant-wilt mr-1.5 text-amber-200"></i>' + wt.sun + '</div>' +
-                    '<div class="text-xl font-extrabold mt-0.5">' + sunsetStr + '</div>' +
+                    '<div class="text-xl font-extrabold mt-0.5">' + wx.sunset + '</div>' +
                 '</div>' +
                 '<div class="text-right">' +
                     '<div class="text-[10px] font-bold uppercase tracking-wider text-white/75">' + wt.sunrise + '</div>' +
-                    '<div class="text-base font-extrabold text-white/90 mt-0.5">' + sunriseStr + '</div>' +
+                    '<div class="text-base font-extrabold text-white/90 mt-0.5">' + wx.sunrise + '</div>' +
                 '</div>' +
             '</div>';
 
         // 5. 7 Günlük Tahmin Listesi
-        if (daily && daily.time) {
-            var weekMin = Math.min.apply(null, daily.temperature_2m_min);
-            var weekMax = Math.max.apply(null, daily.temperature_2m_max);
+        if (wx.daily && wx.daily.length) {
+            var mins = wx.daily.map(function(d) { return d.min; });
+            var maxs = wx.daily.map(function(d) { return d.max; });
+            var weekMin = Math.min.apply(null, mins);
+            var weekMax = Math.max.apply(null, maxs);
             var span = Math.max(1, weekMax - weekMin);
 
-            var dailyHtml = daily.time.map(function(dateStr, idx) {
-                var dObj = new Date(dateStr + 'T12:00:00');
-                var dayName = idx === 0 ? wt.today : wt.days[dObj.getDay()];
-                var dCls = classifyWeather(daily.weather_code[idx], 1);
-                var dMin = Math.round(daily.temperature_2m_min[idx]);
-                var dMax = Math.round(daily.temperature_2m_max[idx]);
-                var dProb = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : 0;
-                var leftPct = Math.max(0, Math.min(90, ((daily.temperature_2m_min[idx] - weekMin) / span) * 100));
-                var widthPct = Math.max(10, Math.min(100 - leftPct, ((daily.temperature_2m_max[idx] - daily.temperature_2m_min[idx]) / span) * 100));
+            var dailyHtml = wx.daily.map(function(dItem, idx) {
+                var dObj = new Date(dItem.dateStr + 'T12:00:00');
+                var dayName = idx === 0 ? wt.today : wt.days[isNaN(dObj.getDay()) ? (idx % 7) : dObj.getDay()];
+                var dCls = classifyWeather(dItem.wmoCode, 1);
+                var leftPct = Math.max(0, Math.min(90, ((dItem.min - weekMin) / span) * 100));
+                var widthPct = Math.max(10, Math.min(100 - leftPct, ((dItem.max - dItem.min) / span) * 100));
 
                 return '<div class="flex items-center justify-between text-xs py-1 border-b border-white/10 last:border-none">' +
                     '<span class="w-14 font-bold truncate">' + dayName + '</span>' +
                     '<div class="w-14 flex items-center justify-center space-x-1">' +
                         getWeatherIconSVG(dCls.icon, 22) +
-                        (dProb >= 25 ? '<span class="text-[9px] font-extrabold text-sky-200">' + dProb + '%</span>' : '') +
+                        (dItem.rainProb >= 25 ? '<span class="text-[9px] font-extrabold text-sky-200">' + dItem.rainProb + '%</span>' : '') +
                     '</div>' +
-                    '<span class="w-8 text-right font-semibold text-white/75">' + dMin + '°</span>' +
+                    '<span class="w-8 text-right font-semibold text-white/75">' + dItem.min + '°</span>' +
                     '<div class="wx-temp-bar-track mx-2.5"><div class="wx-temp-bar-fill" style="left:' + leftPct.toFixed(1) + '%;width:' + widthPct.toFixed(1) + '%;"></div></div>' +
-                    '<span class="w-8 font-extrabold text-right">' + dMax + '°</span>' +
+                    '<span class="w-8 font-extrabold text-right">' + dItem.max + '°</span>' +
                 '</div>';
             }).join('');
             document.getElementById('wx-daily-list').innerHTML = dailyHtml;
@@ -1231,6 +1693,7 @@
 
     function switchWeatherLocation(locKey) {
         activeWeatherLocKey = locKey;
+        latestWeatherData = null;
         fetchLiveWeather(false);
     }
 
@@ -1247,6 +1710,7 @@
     function selectHotel(hotelKey) {
         currentHotelKey = HOTELS[hotelKey] ? hotelKey : 'sunset';
         activeWeatherLocKey = 'hotel';
+        latestWeatherData = null;
         var cfg = HOTELS[currentHotelKey];
         var titleEl = document.getElementById('hotel-header-title');
         titleEl.innerText = cfg.title;
@@ -1358,7 +1822,7 @@
     ];
 
     function renderMainContent(instant) {
-        var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        var d = getIstanbulDate();
         var cur = d.getHours() * 60 + d.getMinutes();
         var active = [];
         mainSchedule.forEach(function(item) {
@@ -1417,7 +1881,7 @@
     function renderActivities() {
         var w = document.getElementById('activity-wrapper');
         if (!w) return;
-        var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        var now = getIstanbulDate();
         var cur = now.getHours() * 60 + now.getMinutes();
         var langs = ['en', 'tr', 'ru', 'de'];
         var flags = { en: "🇬🇧", tr: "🇹🇷", ru: "🇷🇺", de: "🇩🇪" };
