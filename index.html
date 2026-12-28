@@ -143,7 +143,7 @@
         .events-scroll { flex: 1 1 auto; max-height: 135px; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
         .event-item-main { font-size: 11.5px; font-weight: 600; color: #2c3e50; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f8f8f8; padding-bottom: 5px; }
         .event-item-main:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .event-time-main { font-size: 10px; font-weight: 700; color: #49bad5; border: 1px solid #49bad5; padding: 2px 8px; border-radius: 20px; white-space: nowrap; margin-left: 10px; }
+        .event-time-main { font-size: 10px; font-weight: 700; color: #49bad5; border: 1px solid #49bad5; padding: 2px 8px; border-radius: 20px; white-space: nowrap; margin-left: 10px; flex-shrink: 0; }
 
         /* Aktiviteler Kutusu */
         .activity-box { background: linear-gradient(145deg, #ffffff, #fdfdfd); border: 1px solid #eaeaea; border-radius: 12px; padding: 18px 15px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
@@ -487,23 +487,23 @@
 
     // OTEL AYARLARI VE SAHİL / DENİZ KOORDİNATLARI
     var HOTELS = {
-        prestige:       { title: "CRYSTAL PRESTIGE",         region: "Göynük, Kemer",    lat: 36.6806, lon: 30.5658, seaLat: 36.67, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-prestige" },
-        flora:          { title: "CRYSTAL FLORA",            region: "Beldibi, Kemer",   lat: 36.7385, lon: 30.5652, seaLat: 36.72, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-flora" },
-        centro:         { title: "CRYSTAL CENTRO",           region: "Lara, Antalya",    lat: 36.8569, lon: 30.8872, seaLat: 36.79, seaLon: 30.88, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-centro" },
-        tatbeach:       { title: "CRYSTAL TAT BEACH",        region: "Belek, Antalya",   lat: 36.8572, lon: 31.0116, seaLat: 36.78, seaLon: 31.02, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-tat-beach" },
-        sunset:         { title: "CRYSTAL SUNSET",           region: "Side, Antalya",    lat: 36.7981, lon: 31.3653, seaLat: 36.73, seaLon: 31.35, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-sunset" },
-        aura:           { title: "CRYSTAL AURA",             region: "Kemer, Antalya",   lat: 36.6094, lon: 30.5608, seaLat: 36.60, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-aura" },
-        waterworld:     { title: "CRYSTAL WATERWORLD",       region: "Boğazkent, Belek", lat: 36.8322, lon: 31.1685, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-waterworld" },
-        paraiso:        { title: "CRYSTAL PARAISO",          region: "Boğazkent, Belek", lat: 36.8365, lon: 31.1578, seaLat: 36.76, seaLon: 31.15, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-paraiso" },
-        admiral:        { title: "CRYSTAL ADMIRAL",          region: "Kızılot, Side",    lat: 36.7118, lon: 31.5647, seaLat: 36.64, seaLon: 31.53, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-admiral" },
-        deluxe:         { title: "CRYSTAL DE LUXE",          region: "Kemer, Antalya",   lat: 36.6067, lon: 30.5603, seaLat: 36.60, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-de-luxe" },
-        family:         { title: "CRYSTAL FAMILY",           region: "Boğazkent, Belek", lat: 36.8331, lon: 31.1636, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-family" },
-        boutique:       { title: "CRYSTAL BOUTIQUE",         region: "Boğazkent, Belek", lat: 36.8318, lon: 31.1712, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-boutique" },
-        worldofcolours: { title: "CRYSTAL WORLD OF COLOURS", region: "Belek, Antalya",   lat: 36.8625, lon: 31.0558, seaLat: 36.78, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-world-of-colours" },
-        palace:         { title: "CRYSTAL PALACE",           region: "Çolaklı, Side",    lat: 36.8142, lon: 31.3094, seaLat: 36.75, seaLon: 31.30, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
+        prestige:       { title: "CRYSTAL PRESTIGE",         region: "Göynük, Kemer",       lat: 36.6806, lon: 30.5658, seaLat: 36.67, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-prestige" },
+        flora:          { title: "CRYSTAL FLORA",            region: "Beldibi, Kemer",      lat: 36.7385, lon: 30.5652, seaLat: 36.72, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-flora" },
+        centro:         { title: "CRYSTAL CENTRO",           region: "Lara, Antalya",       lat: 36.8569, lon: 30.8872, seaLat: 36.79, seaLon: 30.88, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-centro" },
+        tatbeach:       { title: "CRYSTAL TAT BEACH",        region: "Belek, Antalya",      lat: 36.8572, lon: 31.0116, seaLat: 36.78, seaLon: 31.02, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-tat-beach" },
+        sunset:         { title: "CRYSTAL SUNSET",           region: "Side, Antalya",       lat: 36.7981, lon: 31.3653, seaLat: 36.73, seaLon: 31.35, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-sunset" },
+        aura:           { title: "CRYSTAL AURA",             region: "Kemer, Antalya",      lat: 36.6094, lon: 30.5608, seaLat: 36.60, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-aura" },
+        waterworld:     { title: "CRYSTAL WATERWORLD",       region: "Boğazkent, Belek",    lat: 36.8322, lon: 31.1685, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-waterworld" },
+        paraiso:        { title: "CRYSTAL PARAISO",          region: "Boğazkent, Belek",    lat: 36.8365, lon: 31.1578, seaLat: 36.76, seaLon: 31.15, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-paraiso" },
+        admiral:        { title: "CRYSTAL ADMIRAL",          region: "Kızılot, Side",       lat: 36.7118, lon: 31.5647, seaLat: 36.64, seaLon: 31.53, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-admiral" },
+        deluxe:         { title: "CRYSTAL DE LUXE",          region: "Kemer, Antalya",      lat: 36.6067, lon: 30.5603, seaLat: 36.60, seaLon: 30.63, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-de-luxe" },
+        family:         { title: "CRYSTAL FAMILY",           region: "Boğazkent, Belek",    lat: 36.8331, lon: 31.1636, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-family" },
+        boutique:       { title: "CRYSTAL BOUTIQUE",         region: "Boğazkent, Belek",    lat: 36.8318, lon: 31.1712, seaLat: 36.76, seaLon: 31.16, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-boutique" },
+        worldofcolours: { title: "CRYSTAL WORLD OF COLOURS", region: "Belek, Antalya",      lat: 36.8625, lon: 31.0558, seaLat: 36.78, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr/oteller/crystal-world-of-colours" },
+        palace:         { title: "CRYSTAL PALACE",           region: "Çolaklı, Side",       lat: 36.8142, lon: 31.3094, seaLat: 36.75, seaLon: 31.30, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
         greenbay:       { title: "CRYSTAL GREEN BAY",        region: "Güvercinlik, Bodrum", lat: 37.1319, lon: 27.5586, seaLat: 37.14, seaLon: 27.53, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
-        clubworld:      { title: "CRYSTAL CLUB WORLD",       region: "Belek, Antalya",   lat: 36.8625, lon: 31.0558, seaLat: 36.78, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
-        land:           { title: "CRYSTAL LAND OF PARADISE", region: "Türkler, Alanya",  lat: 36.6028, lon: 31.8164, seaLat: 36.55, seaLon: 31.80, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" }
+        clubworld:      { title: "CRYSTAL CLUB WORLD",       region: "Belek, Antalya",      lat: 36.8625, lon: 31.0558, seaLat: 36.78, seaLon: 31.05, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" },
+        land:           { title: "CRYSTAL LAND OF PARADISE", region: "Türkler, Alanya",     lat: 36.6028, lon: 31.8164, seaLat: 36.55, seaLon: 31.80, aiBase: "http://crystalsunset.otai.app/", webUrl: "https://crystalhotels.com.tr" }
     };
 
     var currentHotelKey = 'sunset';
@@ -827,7 +827,6 @@
         return locs[0];
     }
 
-    // Astronomik Gün Doğumu / Batımı ve Mevsimsel Akdeniz Suyu Hesaplayıcı (Yedek Servisler İçin)
     function calcSunTimes(lat, lon, dateObj) {
         var d = dateObj || getIstanbulDate();
         var start = new Date(d.getFullYear(), 0, 0);
@@ -839,7 +838,7 @@
         var cosHa = (Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl))) - Math.tan(lat * rad) * Math.tan(decl);
         cosHa = Math.max(-1, Math.min(1, cosHa));
         var haDeg = Math.acos(cosHa) / rad;
-        var tzOffsetMin = 180; // Europe/Istanbul UTC+3
+        var tzOffsetMin = 180;
         var sunriseMin = Math.round(720 - 4 * (lon + haDeg) - eqTime + tzOffsetMin);
         var sunsetMin = Math.round(720 - 4 * (lon - haDeg) - eqTime + tzOffsetMin);
         function fmtMin(m) {
@@ -1057,7 +1056,6 @@
         requestAnimationFrame(tick);
     })();
 
-    // Zaman Aşımlı Güvenli JSON İstek Yardımcısı
     function fetchJsonWithTimeout(url, timeoutMs) {
         return new Promise(function(resolve) {
             var done = false;
@@ -1087,7 +1085,6 @@
         });
     }
 
-    // Sağlayıcı 1 & 2: Open-Meteo Yanıtını Ortak Şemaya Dönüştürür
     function normalizeOpenMeteo(fc, loc) {
         if (!fc) return null;
         var nowIst = getIstanbulDate();
@@ -1179,7 +1176,6 @@
         };
     }
 
-    // Sağlayıcı 3: MET Norway (api.met.no) Yanıtını Ortak Şemaya Dönüştürür
     function metSymbolToWmo(sym) {
         var s = String(sym || '').toLowerCase();
         if (s.indexOf('thunder') !== -1) return 95;
@@ -1290,7 +1286,6 @@
         };
     }
 
-    // Sağlayıcı 4: wttr.in Yanıtını Ortak Şemaya Dönüştürür
     function wttrCodeToWmo(code) {
         var c = parseInt(code, 10) || 113;
         if (c === 113) return 0;
@@ -1368,7 +1363,6 @@
         };
     }
 
-    // Sağlayıcı 5: Tam Çevrimdışı / Güvenlik Duvarı Korumalı Antalya İklim Yedeği
     function buildRegionalFallback(loc) {
         var nowIst = getIstanbulDate();
         var sunInfo = calcSunTimes(loc.lat, loc.lon, nowIst);
@@ -1424,7 +1418,6 @@
         };
     }
 
-    // Deniz Suyu Sıcaklığını Arka Planda Bağımsız Günceller (Ana Ekranı Bekletmez)
     function fetchMarineAsync(loc, cacheKey, reqId) {
         if (wxMarineMemory[cacheKey]) {
             if (latestWeatherData) {
@@ -1567,7 +1560,6 @@
             b.classList.toggle('active', b.getAttribute('data-wx-lang') === currentLang);
         });
 
-        // Hızlı Lokasyon Çipleri
         var locs = getWeatherLocations();
         var chipsEl = document.getElementById('wx-location-chips');
         if (chipsEl) {
@@ -1589,19 +1581,16 @@
 
         var condText = wt.cond[cls.condKey] || wt.cond.clearDay;
 
-        // 1. Ana Ekran Canlı Buton Güncellemesi
         document.getElementById('wx-btn-icon').innerHTML = getWeatherIconSVG(cls.icon, 32);
         document.getElementById('wx-btn-desc').innerText = condText;
         document.getElementById('wx-btn-temp').innerText = wx.temp + '°';
         document.getElementById('wx-btn-hl').innerText = wt.high + ':' + wx.highToday + '°  ' + wt.low + ':' + wx.lowToday + '°';
 
-        // 2. Detay Sayfası Hero Alanı
         document.getElementById('wx-hero-icon').innerHTML = getWeatherIconSVG(cls.icon, 60);
         document.getElementById('wx-hero-temp').innerText = wx.temp + '°';
         document.getElementById('wx-hero-desc').innerText = condText;
         document.getElementById('wx-hero-sub').innerText = wt.feels + ': ' + wx.feelsLike + '°   •   ' + wt.high + ': ' + wx.highToday + '°  ' + wt.low + ': ' + wx.lowToday + '°';
 
-        // 3. 24 Saatlik Tahmin Şeridi
         if (wx.hourly && wx.hourly.length) {
             var hourlyHtml = wx.hourly.map(function(hItem) {
                 var hLabel = hItem.isNow ? wt.now : hItem.timeLabel;
@@ -1616,7 +1605,6 @@
             document.getElementById('wx-hourly-strip').innerHTML = hourlyHtml;
         }
 
-        // 4. Sahil & Tatilci Detay Kartları
         var uvVal = typeof wx.uvCurrent === 'number' ? wx.uvCurrent : 0;
         var uvLvlIdx = uvVal < 3 ? 0 : (uvVal < 6 ? 1 : (uvVal < 8 ? 2 : 3));
         var seaTempVal = typeof wx.seaTemp === 'number' ? wx.seaTemp.toFixed(1) + '°C' : '--°C';
@@ -1654,7 +1642,6 @@
                 '</div>' +
             '</div>';
 
-        // 5. 7 Günlük Tahmin Listesi
         if (wx.daily && wx.daily.length) {
             var mins = wx.daily.map(function(d) { return d.min; });
             var maxs = wx.daily.map(function(d) { return d.max; });
@@ -1735,7 +1722,6 @@
         try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
     }
 
-    // Aynı Sekmede departure.html Sayfasına Kesintisiz Geçiş
     function openTransferPage() {
         window.location.href = 'departure.html?hotel=' + encodeURIComponent(currentHotelKey) + '&lang=' + encodeURIComponent(currentLang);
     }
@@ -1805,27 +1791,55 @@
         renderWeatherUI();
     }
 
-    // Canlı Yeme-İçme ve Aktivite Widget'ları
+    // ================= ANA EKRAN "ŞU AN AÇIK" (OPEN RIGHT NOW) PROGRAMI =================
     var uiTextsMain = {
-        en: { title: "OPEN RIGHT NOW", until: "until", weather: "(Subject to weather conditions)", empty: "No active service right now." },
-        tr: { title: "ŞU AN AÇIK", until: "kapanış", weather: "(Hava şartlarına bağlı değişebilir)", empty: "Şu an aktif servis bulunmamaktadır." },
-        ru: { title: "ОТКРЫТО СЕЙЧАС", until: "до", weather: "(Зависит от погодных условий)", empty: "Сейчас нет активных сервисов." },
-        de: { title: "JETZT GEÖFFNET", until: "bis", weather: "(Wetterbedingt variabel)", empty: "Derzeit kein aktiver Service." }
+        en: { title: "OPEN RIGHT NOW", until: "until", weather: "(Activities are subject to change due to weather conditions.)", empty: "Check schedule." },
+        tr: { title: "ŞU AN AÇIK", until: "kapanış", weather: "(Aktivitelerimiz hava koşullarına bağlı değişiklikler gösterebilir.)", empty: "Programı kontrol ediniz." },
+        ru: { title: "ОТКРЫТО СЕЙЧАС", until: "до", weather: "(Программа может меняться в зависимости от погодных условий.)", empty: "Проверьте расписание." },
+        de: { title: "JETZT GEÖFFNET", until: "bis", weather: "(Aktivitäten können sich wetterbedingt ändern.)", empty: "Siehe Programm." }
     };
+
+    // 1. Sabit Yeme-İçme, Gece Mekanları ve Şovlar (Kat Bilgileriyle)
     var mainSchedule = [
-        { name: { en: "🍳 Breakfast", tr: "🍳 Kahvaltı", ru: "🍳 Завтрак", de: "🍳 Frühstück" }, start: "07:00", end: "11:00" },
-        { name: { en: "🍟 Food Court", tr: "🍟 Food Court", ru: "🍟 Food Court", de: "🍟 Food Court" }, start: "11:00", end: "12:00" },
-        { name: { en: "🍔 Snack Rest.", tr: "🍔 Snack Rest.", ru: "🍔 Снэк-рест.", de: "🍔 Snack Rest." }, start: "12:00", end: "16:00" },
-        { name: { en: "🏖️ Beach Snack", tr: "🏖️ Sahil Snack", ru: "🏖️ Пляжный Снэк", de: "🏖️ Strandsnack" }, start: "11:00", end: "18:00" },
-        { name: { en: "🥙 Flatbread", tr: "🥙 Gözleme", ru: "🥙 Гёзлеме", de: "🥙 Fladenbrot" }, start: "11:00", end: "18:00" },
-        { name: { en: "🍷 Dinner", tr: "🍷 Akşam Yemeği", ru: "🍷 Ужин", de: "🍷 Abendessen" }, start: "18:30", end: "21:30" }
+        { name: { en: "🍳 Main Rest. Breakfast (-1. Floor)", tr: "🍳 Ana Restoran Kahvaltı (-1. Kat)", ru: "🍳 Главный Ресторан Завтрак (-1. Этаж)", de: "🍳 Hauptrest. Frühstück (-1. Etage)" }, start: "07:00", end: "11:00" },
+        { name: { en: "🍟 Food Court Snack (-2. Floor)", tr: "🍟 Food Court Snack (-2. Kat)", ru: "🍟 Food Court Снэк (-2. Этаж)", de: "🍟 Food Court Snack (-2. Etage)" }, start: "11:00", end: "12:00" },
+        { name: { en: "🍔 Snack Restaurants (-2. Floor)", tr: "🍔 Snack Restoranlar (-2. Kat)", ru: "🍔 Снэк-рестораны (-2. Этаж)", de: "🍔 Snack-Restaurants (-2. Etage)" }, start: "12:00", end: "16:00" },
+        { name: { en: "🏖️ Beach Snack (-1. Floor)", tr: "🏖️ Sahil Snack (-1. Kat)", ru: "🏖️ Пляжный Снэк (-1. Этаж)", de: "🏖️ Strandsnack (-1. Etage)" }, start: "11:00", end: "18:00" },
+        { name: { en: "🥙 Flatbread (-1. Floor)", tr: "🥙 Gözleme (-1. Kat)", ru: "🥙 Гёзлеме (-1. Этаж)", de: "🥙 Fladenbrot (-1. Etage)" }, start: "11:00", end: "18:00" },
+        { name: { en: "🍝 Italian A'la Carte Snack (-1. Floor)", tr: "🍝 İtalyan A'la Carte Snack (-1. Kat)", ru: "🍝 Итальянский Снэк (-1. Этаж)", de: "🍝 Ital. Snack A'la Carte (-1. Etage)" }, start: "12:00", end: "18:00" },
+        { name: { en: "🌊 Waterworld Rest. (-1. Floor)", tr: "🌊 Waterworld Restoran (-1. Kat)", ru: "🌊 Ресторан Waterworld (-1. Этаж)", de: "🌊 Waterworld Restaurant (-1. Etage)" }, start: "16:00", end: "18:30" },
+        { name: { en: "🍷 Main Rest. Dinner (-1. Floor)", tr: "🍷 Ana Restoran Akşam (-1. Kat)", ru: "🍷 Главный Ресторан Ужин (-1. Этаж)", de: "🍷 Hauptrest. Abendessen (-1. Etage)" }, start: "18:30", end: "21:30" },
+        { name: { en: "🌊 Waterworld Night (-1. Floor)", tr: "🌊 Waterworld Gece (-1. Kat)", ru: "🌊 Waterworld Ночной (-1. Этаж)", de: "🌊 Waterworld Nacht (-1. Etage)" }, start: "21:30", end: "08:00" },
+        { name: { en: "🍻 Irish Pub (-1. Floor)", tr: "🍻 Irish Pub (-1. Kat)", ru: "🍻 Ирландский Паб (-1. Этаж)", de: "🍻 Irish Pub (-1. Etage)" }, start: "18:00", end: "08:00" },
+        { name: { en: "🎈 Kids Show", tr: "🎈 Çocuk Şovu (Kids Show)", ru: "🎈 Детское шоу", de: "🎈 Kinder Show" }, start: "20:30", end: "21:15" },
+        { name: { en: "🎪 Evening Show", tr: "🎪 Akşam Şovu (Evening Show)", ru: "🎪 Вечернее Шоу", de: "🎪 Abendshow" }, start: "21:15", end: "22:30" },
+        { name: { en: "🪩 Disco (-2. Floor)", tr: "🪩 Disko (-2. Kat)", ru: "🪩 Дискотека (-2. Этаж)", de: "🪩 Disco (-2. Etage)" }, start: "23:00", end: "01:30" }
     ];
+
+    // 2. Günlere Göre A'la Carte Konsolide Mesajları (18:30 - 23:00)
+    var dailyAlacarteMsg = {
+        0: { en: "🍽️ All A'la Carte Restaurants are open!", tr: "🍽️ Tüm A'la Carte Restoranlarımız açık!", ru: "🍽️ Все рестораны A'la Carte открыты!", de: "🍽️ Alle A-la-carte-Restaurants sind geöffnet!" },
+        1: { en: "🍽️ All A'la Carte Restaurants are open!", tr: "🍽️ Tüm A'la Carte Restoranlarımız açık!", ru: "🍽️ Все рестораны A'la Carte открыты!", de: "🍽️ Alle A-la-carte-Restaurants sind geöffnet!" },
+        2: { en: "🍽️ All open except Mediterranean Breeze!", tr: "🍽️ Mediterranean Breeze hariç tüm A'la Cartelar açık!", ru: "🍽️ Открыты все рестораны, кроме Mediterranean Breeze!", de: "🍽️ Alle geöffnet außer Mediterranean Breeze!" },
+        3: { en: "🍽️ All open except Latin America!", tr: "🍽️ Latin Amerika hariç tüm A'la Cartelar açık!", ru: "🍽️ Открыты все рестораны, кроме Latin America!", de: "🍽️ Alle geöffnet außer Latin America!" },
+        4: { en: "🍽️ All open except Fish Bone!", tr: "🍽️ Fish Bone hariç tüm A'la Cartelar açık!", ru: "🍽️ Открыты все рестораны, кроме Fish Bone!", de: "🍽️ Alle geöffnet außer Fish Bone!" },
+        5: { en: "🍽️ All open except Oriental Express!", tr: "🍽️ Oriental Express hariç tüm A'la Cartelar açık!", ru: "🍽️ Открыты все рестораны, кроме Oriental Express!", de: "🍽️ Alle geöffnet außer Oriental Express!" },
+        6: { en: "🍽️ All open except ÖZ Restoran!", tr: "🍽️ ÖZ Restoran hariç tüm A'la Cartelar açık!", ru: "🍽️ Открыты все рестораны, кроме ÖZ Restoran!", de: "🍽️ Alle geöffnet außer ÖZ Restoran!" }
+    };
 
     function renderMainContent(instant) {
         var d = getIstanbulDate();
         var cur = d.getHours() * 60 + d.getMinutes();
+        var currentDayIndex = d.getDay();
+
+        var todaySchedule = mainSchedule.slice();
+        var todayAlacarte = dailyAlacarteMsg[currentDayIndex];
+        if (todayAlacarte) {
+            todaySchedule.push({ name: todayAlacarte, start: "18:30", end: "23:00" });
+        }
+
         var active = [];
-        mainSchedule.forEach(function(item) {
+        todaySchedule.forEach(function(item) {
             var s = parseInt(item.start.split(':')[0], 10) * 60 + parseInt(item.start.split(':')[1], 10);
             var e = parseInt(item.end.split(':')[0], 10) * 60 + parseInt(item.end.split(':')[1], 10);
             var ok = (s > e) ? (cur >= s || cur < e) : (cur >= s && cur < e);
@@ -1841,7 +1855,7 @@
         var flags = { en: "🇬🇧", tr: "🇹🇷", ru: "🇷🇺", de: "🇩🇪" };
         var l = langs[currentLangIndex];
         var rows = active.map(function(ev) {
-            return '<div class="event-item-main"><span>' + ev.name[l] + '</span><span class="event-time-main">' + uiTextsMain[l].until + ' ' + ev.end + '</span></div>';
+            return '<div class="event-item-main"><span class="leading-snug pr-1">' + ev.name[l] + '</span><span class="event-time-main">' + uiTextsMain[l].until + ' ' + ev.end + '</span></div>';
         }).join('');
 
         var html = '<div class="now-title">' + flags[l] + ' ' + uiTextsMain[l].title + ' ' + flags[l] + '</div>' +
