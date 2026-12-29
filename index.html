@@ -2133,7 +2133,7 @@
         }, 400);
     })();
 </script>
-<!-- ================= KAPALI DEVRE AI ASİSTAN SOHBET MODÜLÜ (V2 - DAKTİLO & KLAVYE UYUMLU) ================= -->
+<!-- ================= KAPALI DEVRE AI ASİSTAN SOHBET MODÜLÜ (V2.1 - AKILLI VURGULAMA, DAKTİLO & KLAVYE UYUMLU) ================= -->
 <style>
     #crystal-ai-modal {
         position: fixed; left: 0; right: 0; top: 0; height: 100dvh;
@@ -2169,9 +2169,30 @@
     .ai-bubble-bot {
         align-self: flex-start; max-width: 88%; background: #ffffff; color: #1e293b;
         border: 1px solid #e2e8f0; border-radius: 14px 14px 14px 4px;
-        padding: 10px 13px; font-size: 12.5px; line-height: 1.52; font-weight: 500;
+        padding: 10px 13px; font-size: 12.5px; line-height: 1.62; font-weight: 500;
         box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04); word-break: break-word;
     }
+    .ai-bubble-bot b, .ai-bubble-bot strong {
+        font-weight: 700; color: #0f172a;
+    }
+
+    /* Otomatik Metin Vurgulama Rozetleri (Telefon/6666, Kat, Saat) */
+    .ai-hl-contact {
+        background: #e0f2fe; color: #0369a1; font-weight: 700;
+        padding: 1px 6px; border-radius: 5px; border: 1px solid #bae6fd;
+        white-space: nowrap;
+    }
+    .ai-hl-floor {
+        background: #eef2ff; color: #4338ca; font-weight: 700;
+        padding: 1px 6px; border-radius: 5px; border: 1px solid #c7d2fe;
+        white-space: nowrap;
+    }
+    .ai-hl-time {
+        background: #f1f5f9; color: #0f172a; font-weight: 700;
+        padding: 1px 5px; border-radius: 4px; border: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+
     .ai-bubble-user {
         align-self: flex-end; max-width: 82%;
         background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: #ffffff;
@@ -2260,14 +2281,13 @@
 
 <script>
 (function() {
-    // KENDİ CLOUDFLARE WORKER URL'NİZİ BURAYA YAZIN:
-    var AI_WORKER_URL = "https://crystal-ai-concierge.ergunemrecan.workers.dev/";
+    var AI_WORKER_URL = "https://crystal-ai-concierge.ergunemrecan.workers.dev";
 
     var aiUiTexts = {
         tr: {
             sub: "Resmi Otel Bilgi Sistemi", close: "Kapat", placeholder: "Otel hakkında sorunuzu yazın...",
             welcome: "Merhaba! Otelimizdeki restoran saatleri, A'la Carte programı, oda rehberi ve transfer listeleri hakkında size yardımcı olabilirim.",
-            busy: "Şu an yoğunluk nedeniyle yanıt veremiyorum. Detaylı bilgi için oda telefonunuzdan <b>6666</b> Misafir İlişkileri hattımıza ulaşabilirsiniz.",
+            busy: "Şu an yoğunluk nedeniyle yanıt veremiyorum. Detaylı bilgi için oda telefonunuzdan 6666 Misafir İlişkileri hattımıza ulaşabilirsiniz.",
             unconfigured: "Chatbot bağlantısı henüz tanımlanmadı. Lütfen kod içindeki <b>AI_WORKER_URL</b> alanına Cloudflare Worker adresinizi ekleyin.",
             chips: ["Şu an neresi açık?", "Check-out saati kaç?", "Bugün hangi A'la Carte açık?", "Havaalanı transfer saatim", "Oda servisi siparişi"],
             actions: { DEPARTURE: "✈️ Transfer Listelerini Aç", WEATHER: "☀️ Canlı Hava Durumu", MAP: "🗺️ Tesis Haritasını Aç", WHATSAPP: "💬 WhatsApp Oda Servisi" }
@@ -2275,7 +2295,7 @@
         en: {
             sub: "Official Hotel Knowledge Hub", close: "Close", placeholder: "Ask a question about the hotel...",
             welcome: "Welcome! I can help you with restaurant hours, à la carte schedules, room facilities, and airport transfer lists.",
-            busy: "I am currently unavailable due to high traffic. Please dial <b>6666</b> from your room phone to reach Guest Relations.",
+            busy: "I am currently unavailable due to high traffic. Please dial 6666 from your room phone to reach Guest Relations.",
             unconfigured: "Chatbot URL is not configured yet. Please set <b>AI_WORKER_URL</b> to your Cloudflare Worker endpoint.",
             chips: ["What is open right now?", "What time is check-out?", "Which A'la Carte is open today?", "My airport transfer time", "Room service order"],
             actions: { DEPARTURE: "✈️ Open Transfer Lists", WEATHER: "☀️ Live Weather", MAP: "🗺️ Open Hotel Map", WHATSAPP: "💬 WhatsApp Room Service" }
@@ -2283,7 +2303,7 @@
         de: {
             sub: "Offizielles Hotel-Infosystem", close: "Schließen", placeholder: "Frage zum Hotel eingeben...",
             welcome: "Willkommen! Ich helfe Ihnen gerne bei Restaurantzeiten, À-la-carte-Programmen, Zimmerinfos und Abreiselisten.",
-            busy: "Der Assistent ist derzeit ausgelastet. Bitte wählen Sie von Ihrem Zimmertelefon die <b>6666</b> für die Gästebetreuung.",
+            busy: "Der Assistent ist derzeit ausgelastet. Bitte wählen Sie von Ihrem Zimmertelefon die 6666 für die Gästebetreuung.",
             unconfigured: "Chatbot-URL ist noch nicht eingerichtet (AI_WORKER_URL).",
             chips: ["Was ist jetzt geöffnet?", "Wann ist Check-out?", "Welches A'la Carte ist heute offen?", "Meine Transferzeit", "Zimmerservice bestellen"],
             actions: { DEPARTURE: "✈️ Abreiselisten öffnen", WEATHER: "☀️ Live-Wetter", MAP: "🗺️ Hotelkarte öffnen", WHATSAPP: "💬 WhatsApp Zimmerservice" }
@@ -2291,7 +2311,7 @@
         ru: {
             sub: "Официальная инфо-система отеля", close: "Закрыть", placeholder: "Задайте вопрос об отеле...",
             welcome: "Здравствуйте! Я помогу вам с расписанием ресторанов, A'la Carte, информацией о номере и списками трансфера.",
-            busy: "Сервис временно перегружен. Пожалуйста, наберите <b>6666</b> с телефона в номере для связи с Guest Relations.",
+            busy: "Сервис временно перегружен. Пожалуйста, наберите 6666 с телефона в номере для связи с Guest Relations.",
             unconfigured: "URL чат-бота еще не настроен (AI_WORKER_URL).",
             chips: ["Что открыто сейчас?", "Во сколько выезд?", "Какие A'la Carte открыты сегодня?", "Время моего трансфера", "Заказ в номер"],
             actions: { DEPARTURE: "✈️ Списки трансфера", WEATHER: "☀️ Погода онлайн", MAP: "🗺️ Карта отеля", WHATSAPP: "💬 WhatsApp Обслуживание" }
@@ -2304,10 +2324,67 @@
     var activeTypingStop = null;
     var lastViewportH = 0;
 
+    // TR, EN, DE, RU harf ve rakam sınır kontrolü (eski iOS sürümleriyle %100 uyumlu)
+    var LETTER_OR_DIGIT_RE = /[a-zA-Z0-9\u00C0-\u024F\u0400-\u04FF]/;
+
+    // Tek geçişli akıllı vurgulama deseni: 1) Telefon No  2) 6666 / Dahili  3) Kat Bilgileri  4) Saatler
+    var SMART_HL_RE = new RegExp(
+        "(?:" +
+            "(" +
+                "(?:\\+\\d{1,3}[\\s.-]*\\(?\\d{2,4}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}|0[23458]\\d{2}[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}|444[\\s.-]*\\d[\\s.-]*\\d{3})" +
+            ")|(" +
+                "(?:(?:dahili|ext(?:ension|\\.)?|durchwahl|\u0432\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u0439(?:\\s+\u043d\u043e\u043c\u0435\u0440)?)\\s*:?\\s*\\d{3,5}|6666)" +
+            ")|(" +
+                "(?:" +
+                    "-?\\d+\\s*\\.\\s*kat(?:ta|tan|\u0131|i|a|\u0131nda|inda)?|" +
+                    "-\\d+\\s*kat(?:ta|tan|\u0131|i|a|\u0131nda|inda)?|" +
+                    "(?:zemin|lobi|giri\u015f)\\s+kat(?:\u0131|i|ta|\u0131nda|inda)?|" +
+                    "-?\\d+(?:\\.|st|nd|rd|th)\\s*floor|" +
+                    "-\\d+\\s*floor|" +
+                    "(?:ground|lobby)\\s+floor|" +
+                    "floor\\s+-?\\d+|" +
+                    "-?\\d+\\.\\s*(?:etage|stock(?:werk)?|ug|og)|" +
+                    "-\\d+\\s*(?:etage|stock(?:werk)?)|" +
+                    "(?:etage|stock)\\s+-?\\d+|" +
+                    "erdgeschoss|" +
+                    "-?\\d+(?:\\.|-[\u0439\u043c\u0433\u043e]+)?\\s*\u044d\u0442\u0430\u0436[\u0430\u0435\u0443\u043e\u043c]*|" +
+                    "\u044d\u0442\u0430\u0436[\u0430\u0435]?\\s*-?\\d+" +
+                ")" +
+            ")|(" +
+                "(?:(?:[01]?\\d|2[0-3]):[0-5]\\d(?:\\s*[-\u2013\u2014/]\\s*(?:[01]?\\d|2[0-3]):[0-5]\\d)?|7\\/24|24\\/7|24\\s*(?:saat|hours|stunden|\u0447\u0430\u0441(?:\u0430|\u043e\u0432)?))" +
+            ")" +
+        ")(?![a-zA-Z0-9\u00C0-\u024F\u0400-\u04FF])",
+        "gi"
+    );
+
     function escHtml(s) {
         return String(s || '')
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function highlightPlainSegment(seg) {
+        return seg.replace(SMART_HL_RE, function(match, gPhone, gExt, gFloor, gTime, offset, fullStr) {
+            if (offset > 0) {
+                var prevCh = fullStr.charAt(offset - 1);
+                if (LETTER_OR_DIGIT_RE.test(prevCh)) return match;
+                if ((gExt || gPhone) && (prevCh === '-' || prevCh === '+')) return match;
+            }
+            if (gPhone || gExt) return '<span class="ai-hl-contact">' + match + '</span>';
+            if (gFloor) return '<span class="ai-hl-floor">' + match + '</span>';
+            if (gTime) return '<span class="ai-hl-time">' + match + '</span>';
+            return match;
+        });
+    }
+
+    function applySmartHighlights(htmlStr) {
+        var parts = String(htmlStr || '').split(/(<[^>]+>)/g);
+        for (var i = 0; i < parts.length; i++) {
+            if (parts[i] && parts[i].charAt(0) !== '<') {
+                parts[i] = highlightPlainSegment(parts[i]);
+            }
+        }
+        return parts.join('');
     }
 
     function scrollChatToBottom() {
@@ -2336,7 +2413,6 @@
                 shell.classList.toggle('ai-kb-tight', kbOpen && h < 330);
             }
 
-            // Klavye açılırken son yapay zeka cevabını klavyenin hemen üstünde görünür tut
             if (lastViewportH === 0 || h < lastViewportH - 10) {
                 scrollChatToBottom();
             }
@@ -2372,9 +2448,12 @@
             return '';
         }).trim();
 
-        var safeHtml = escHtml(cleaned)
+        var baseHtml = escHtml(cleaned)
             .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+            .replace(/(^|\n)\*\s+/g, '$1• ')
             .replace(/\n/g, '<br>');
+
+        var safeHtml = applySmartHighlights(baseHtml);
 
         var t = aiUiTexts[currentLang] || aiUiTexts.tr;
         var actionHtml = '';
@@ -2384,7 +2463,14 @@
         return { safeHtml: safeHtml, actionHtml: actionHtml };
     }
 
-    // HTML etiketlerini ve emojileri bozmadan harf harf yazım adımlarına böler
+    function getClosingTags(tagStack) {
+        var out = '';
+        for (var i = tagStack.length - 1; i >= 0; i--) {
+            out += '</' + tagStack[i] + '>';
+        }
+        return out;
+    }
+
     function buildTypewriterSteps(safeHtml) {
         var rawTokens;
         try {
@@ -2393,32 +2479,50 @@
             rawTokens = safeHtml.match(/<[^>]+>|&[a-zA-Z0-9#]+;|[\s\S]/g) || [];
         }
 
-        var baseDelay = rawTokens.length > 220 ? 9 : 13;
+        var visibleCount = 0;
+        for (var c = 0; c < rawTokens.length; c++) {
+            if (rawTokens[c].charAt(0) !== '<') visibleCount++;
+        }
+
+        var baseDelay = visibleCount > 220 ? 9 : 13;
         var steps = [];
         var acc = '';
-        var openBold = 0;
+        var openTags = [];
 
         for (var i = 0; i < rawTokens.length; i++) {
             var tk = rawTokens[i];
             acc += tk;
 
-            if (tk === '<b>') {
-                openBold++;
-                continue;
-            }
-            if (tk === '</b>') {
-                openBold = Math.max(0, openBold - 1);
-                if (steps.length > 0) steps[steps.length - 1].html = acc;
-                continue;
-            }
-            if (tk === '<br>') {
-                steps.push({ html: acc + (openBold > 0 ? '</b>' : ''), pause: 70 });
+            if (tk.charAt(0) === '<') {
+                if (/^<br\s*\/?>$/i.test(tk)) {
+                    steps.push({ html: acc + getClosingTags(openTags), pause: 70 });
+                    continue;
+                }
+                var closeMatch = tk.match(/^<\/([a-zA-Z0-9]+)\s*>$/);
+                if (closeMatch) {
+                    var closedName = closeMatch[1].toLowerCase();
+                    for (var k = openTags.length - 1; k >= 0; k--) {
+                        if (openTags[k] === closedName) {
+                            openTags.splice(k, 1);
+                            break;
+                        }
+                    }
+                    if (steps.length > 0) {
+                        steps[steps.length - 1].html = acc + getClosingTags(openTags);
+                    }
+                    continue;
+                }
+                var openMatch = tk.match(/^<([a-zA-Z0-9]+)(?:\s[^>]*)?>$/);
+                if (openMatch && !/\/$/.test(tk)) {
+                    openTags.push(openMatch[1].toLowerCase());
+                    continue;
+                }
                 continue;
             }
 
             var isPunct = (tk === '.' || tk === '!' || tk === '?' || tk === ':');
             steps.push({
-                html: acc + (openBold > 0 ? '</b>' : ''),
+                html: acc + getClosingTags(openTags),
                 pause: isPunct ? 55 : baseDelay
             });
         }
@@ -2435,7 +2539,6 @@
         return div;
     }
 
-    // Soldan sağa canlı klavye yazımı efekti
     function typewriteBotBubble(rawText) {
         if (activeTypingStop) activeTypingStop();
 
@@ -2462,7 +2565,6 @@
 
         activeTypingStop = completeNow;
 
-        // Balona dokunulursa yazımı beklemeden tamamla
         bubbleEl.addEventListener('click', function(ev) {
             if (!finished && (!ev.target || ev.target.tagName !== 'BUTTON')) {
                 completeNow();
@@ -2600,12 +2702,12 @@
                 if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
                 typewriteBotBubble(data.reply);
             } else {
-                appendBubble('bot', (data && data.reply) ? escHtml(data.reply) : t.busy);
+                appendBubble('bot', applySmartHighlights((data && data.reply) ? escHtml(data.reply) : t.busy));
             }
         })
         .catch(function() {
             typingEl.remove();
-            appendBubble('bot', t.busy);
+            appendBubble('bot', applySmartHighlights(t.busy));
         })
         .finally(function() {
             isWaitingAi = false;
