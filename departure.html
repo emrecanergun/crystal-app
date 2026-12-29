@@ -43,6 +43,17 @@
         }
         .thumb-card:active { transform: scale(0.97); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
         .thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #f8fafc; }
+        .thumb-time-overlay {
+            position: absolute; inset-x: 0; bottom: 0; padding: 18px 7px 6px 7px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.18) 60%, rgba(15, 23, 42, 0) 100%);
+            display: flex; justify-content: flex-end; align-items: center; pointer-events: none;
+        }
+        .thumb-time-pill {
+            background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            color: #ffffff; font-size: 9.5px; font-weight: 700; letter-spacing: 0.2px;
+            padding: 3px 7.5px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
+            display: inline-flex; align-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
 
         .spinner { width: 28px; height: 28px; border: 3px solid rgba(73, 186, 213, 0.25); border-radius: 50%; border-top-color: #49bad5; animation: spin 0.9s linear infinite; margin: 0 auto 10px auto; }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -202,29 +213,34 @@
 <script>
 var SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyXu3oYpx-PFrkZ2uwm8shu1tB3aMOYadBwLeRMAgkyAv9bFHjL-DH9r2BnU2KCL9_l/exec";
 
-var urlParams = new URLSearchParams(window.location.search);
-var CURRENT_HOTEL = (urlParams.get('hotel') || 'sunset').toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'sunset';
-var PARAM_MENU_URL = (urlParams.get('menu') || '').trim();
-var serverMenuUrl = '';
-
+// Tüm projede standartlaştırılmış 13 otel başlığı
 var defaultHotelTitles = {
-    sunset: 'CRYSTAL SUNSET',
-    tatbeach: 'CRYSTAL TAT BEACH',
     prestige: 'CRYSTAL PRESTIGE',
     flora: 'CRYSTAL FLORA',
-    admiral: 'CRYSTAL ADMIRAL',
-    paraiso: 'CRYSTAL PARAISO',
-    aura: 'CRYSTAL AURA',
-    deluxe: 'CRYSTAL DELUXE',
-    family: 'CRYSTAL FAMILY',
-    waterworld: 'CRYSTAL WATERWORLD',
-    palace: 'CRYSTAL PALACE',
     centro: 'CRYSTAL CENTRO',
+    tatbeach: 'CRYSTAL TAT BEACH',
+    sunset: 'CRYSTAL SUNSET',
+    aura: 'CRYSTAL AURA',
+    waterworld: 'CRYSTAL WATERWORLD',
+    paraiso: 'CRYSTAL PARAISO',
+    admiral: 'CRYSTAL ADMIRAL',
+    deluxe: 'CRYSTAL DE LUXE',
+    family: 'CRYSTAL FAMILY',
     boutique: 'CRYSTAL BOUTIQUE',
-    greenbay: 'CRYSTAL GREEN BAY',
-    clubworld: 'CRYSTAL CLUB WORLD',
-    land: 'CRYSTAL LAND OF PARADISE'
+    worldofcolours: 'CRYSTAL WORLD OF COLOURS'
 };
+
+function normalizeHotelCode(raw) {
+    var k = String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (k === 'clubworld' || k === 'woc') k = 'worldofcolours';
+    if (k === 'delux') k = 'deluxe';
+    return defaultHotelTitles[k] ? k : 'sunset';
+}
+
+var urlParams = new URLSearchParams(window.location.search);
+var CURRENT_HOTEL = normalizeHotelCode(urlParams.get('hotel'));
+var PARAM_MENU_URL = (urlParams.get('menu') || '').trim();
+var serverMenuUrl = '';
 
 var i18n = {
     tr: {
@@ -239,7 +255,8 @@ var i18n = {
         noSearchResult: 'Aramanızla eşleşen bir çıkış listesi bulunamadı.',
         close: 'Kapat', download: 'İndir', loadingDoc: 'Belge açılıyor...',
         searchPlaceholder: 'Voucher No / İsim ara...', foundPage: 'Sayfa', notFound: 'Yok',
-        connectionError: 'Listeler alınamadı. Lütfen Yenile butonuna dokunun.'
+        connectionError: 'Listeler alınamadı. Lütfen Yenile butonuna dokunun.',
+        today: 'Bugün', yesterday: 'Dün'
     },
     en: {
         menu: 'Menu',
@@ -253,7 +270,8 @@ var i18n = {
         noSearchResult: 'No departure list matched your search.',
         close: 'Close', download: 'Download', loadingDoc: 'Opening document...',
         searchPlaceholder: 'Search Voucher No...', foundPage: 'Page', notFound: '0',
-        connectionError: 'Could not load lists. Please tap Refresh.'
+        connectionError: 'Could not load lists. Please tap Refresh.',
+        today: 'Today', yesterday: 'Yesterday'
     },
     de: {
         menu: 'Menü',
@@ -267,7 +285,8 @@ var i18n = {
         noSearchResult: 'Keine passende Abreiseliste gefunden.',
         close: 'Schließen', download: 'Laden', loadingDoc: 'Dokument wird geöffnet...',
         searchPlaceholder: 'Vouchernr. suchen...', foundPage: 'Seite', notFound: '0',
-        connectionError: 'Verbindungsfehler. Bitte tippen Sie auf Aktualisieren.'
+        connectionError: 'Verbindungsfehler. Bitte tippen Sie auf Aktualisieren.',
+        today: 'Heute', yesterday: 'Gestern'
     },
     ru: {
         menu: 'Меню',
@@ -281,9 +300,25 @@ var i18n = {
         noSearchResult: 'По вашему запросу списков не найдено.',
         close: 'Закрыть', download: 'Скачать', loadingDoc: 'Открытие документа...',
         searchPlaceholder: 'Поиск по ваучеру...', foundPage: 'Стр.', notFound: 'Нет',
-        connectionError: 'Ошибка подключения. Пожалуйста, нажмите Обновить.'
+        connectionError: 'Ошибка подключения. Пожалуйста, нажмите Обновить.',
+        today: 'Сегодня', yesterday: 'Вчера'
     }
 };
+
+// Tüm projede standart tarayıcı dili algılama fonksiyonu
+function detectInitialLang(paramLang) {
+    var supported = { tr: true, en: true, de: true, ru: true };
+    if (paramLang) {
+        var p = String(paramLang).toLowerCase().slice(0, 2);
+        if (supported[p]) return p;
+    }
+    var navList = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || 'tr'];
+    for (var i = 0; i < navList.length; i++) {
+        var code = String(navList[i] || '').toLowerCase().slice(0, 2);
+        if (supported[code]) return code;
+    }
+    return 'tr';
+}
 
 var currentLang = 'tr';
 var allFiles = [];
@@ -298,9 +333,41 @@ var activeFileData = null;
 var pdfPageData = [];
 var fileMemoryCache = {};
 
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+function toIstanbulDate(tsMs) {
+    try {
+        var d = tsMs ? new Date(tsMs) : new Date();
+        return new Date(d.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+    } catch (e) {
+        return tsMs ? new Date(tsMs) : new Date();
+    }
+}
+
+function formatCardTimestamp(tsMs) {
+    if (!tsMs) return '';
+    var fileDate = toIstanbulDate(tsMs);
+    if (isNaN(fileDate.getTime())) return '';
+
+    var nowIst = toIstanbulDate();
+    var todayKey = nowIst.getFullYear() + '-' + pad2(nowIst.getMonth() + 1) + '-' + pad2(nowIst.getDate());
+    var yestDate = new Date(nowIst.getTime() - 86400000);
+    var yestKey = yestDate.getFullYear() + '-' + pad2(yestDate.getMonth() + 1) + '-' + pad2(yestDate.getDate());
+    var fileKey = fileDate.getFullYear() + '-' + pad2(fileDate.getMonth() + 1) + '-' + pad2(fileDate.getDate());
+
+    var t = i18n[currentLang] || i18n.tr;
+    var dayPart = (fileKey === todayKey) ? t.today : ((fileKey === yestKey) ? t.yesterday : (pad2(fileDate.getDate()) + '.' + pad2(fileDate.getMonth() + 1)));
+    var timePart = pad2(fileDate.getHours()) + ':' + pad2(fileDate.getMinutes());
+    return dayPart + ' • ' + timePart;
+}
+
 function setHotelHeader(titleText) {
-    var finalTitle = titleText || defaultHotelTitles[CURRENT_HOTEL] || ('CRYSTAL ' + CURRENT_HOTEL.toUpperCase());
-    document.getElementById('hotel-title').innerText = finalTitle;
+    var finalTitle = titleText || defaultHotelTitles[CURRENT_HOTEL] || 'CRYSTAL SUNSET';
+    var titleEl = document.getElementById('hotel-title');
+    titleEl.innerText = finalTitle;
+    titleEl.className = finalTitle.length > 18
+        ? "font-['Cinzel'] font-bold text-[19px] tracking-[2px] text-[#1e293b]"
+        : "font-['Cinzel'] font-bold text-2xl tracking-[3px] text-[#1e293b]";
     document.title = finalTitle + ' - Departure List';
 }
 
@@ -363,9 +430,7 @@ function changeLang(lang) {
         document.getElementById('files-container').innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs font-semibold text-center">' + t.connectionError + '</div>';
         return;
     }
-    if (filteredFiles.length === 0) {
-        renderFiles();
-    }
+    renderFiles();
 }
 
 function onMainSearch(val) {
@@ -463,9 +528,15 @@ function renderFiles() {
 
     var cardsHtml = filteredFiles.map(function(file, idx) {
         var thumbUrl = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(file.id) + '&sz=w400';
+        var timeLabel = formatCardTimestamp(file.timestamp);
+        var timeBadgeHtml = timeLabel
+            ? '<div class="thumb-time-overlay"><span class="thumb-time-pill"><i class="fa-regular fa-clock mr-1 text-[#38bdf8] text-[9px]"></i>' + timeLabel + '</span></div>'
+            : '';
+
         return '<div onclick="openPreviewByIndex(' + idx + ')" class="thumb-card">' +
             '<img src="' + thumbUrl + '" alt="" loading="lazy" class="thumb-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
             '<div style="display:none;" class="w-full h-full items-center justify-center bg-slate-50 text-sky-400"><i class="fa-regular fa-file-lines text-4xl"></i></div>' +
+            timeBadgeHtml +
         '</div>';
     }).join('');
 
@@ -875,10 +946,7 @@ function closePreview() {
 
 (function init() {
     setHotelHeader();
-    var paramLang = urlParams.get('lang');
-    var browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-    var startLang = (paramLang && i18n[paramLang]) ? paramLang : (i18n[browserLang] ? browserLang : 'tr');
-
+    var startLang = detectInitialLang(urlParams.get('lang'));
     changeLang(startLang);
     fetchFiles(false);
 })();
