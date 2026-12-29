@@ -453,8 +453,9 @@
             <div id="wx-daily-list" class="space-y-2.5"></div>
         </div>
 
-        <div class="text-center pt-2">
-            <p id="wx-updated-note" class="text-[10px] text-white/70 font-medium"></p>
+        <!-- Bağımsız Kaynak Bilgi Notu -->
+        <div class="text-center pt-2 pb-1 px-3">
+            <p id="wx-updated-note" class="text-[10px] text-white/75 font-medium leading-relaxed"></p>
         </div>
     </div>
 </div>
@@ -756,7 +757,7 @@
         }
     };
 
-    /* ================= CANLI HAVA DURUMU VERİ VE ANİMASYON MOTORU ================= */
+    /* ================= CANLI HAVA DURUMU ÇOKLU KAYNAK & ANİMASYON MOTORU ================= */
     var wxTranslations = {
         tr: {
             menu: "Menü", loading: "Hava Durumu Güncelleniyor...", high: "Y", low: "D", feels: "Hissedilen",
@@ -765,7 +766,8 @@
             sun: "Gün Batımı", sunrise: "Doğuş", rainProb: "Yağış İhtimali", maxToday: "Bugün Maks.",
             hotelChip: "Otel Sahili", airportChip: "Antalya Havalimanı", centerChip: "Antalya Merkez",
             uvLevels: ["Düşük", "Orta", "Yüksek", "Çok Yüksek"],
-            calmSea: "Sakin Deniz", breezySea: "Hafif Dalgalı", updated: "Canlı meteoroloji ve deniz verisi",
+            calmSea: "Sakin Deniz", breezySea: "Hafif Dalgalı",
+            updated: "Canlı meteoroloji ve deniz verisi • Veriler bağımsız meteoroloji kaynaklarından derlenmektedir.",
             days: ["Paz", "Pts", "Sal", "Çar", "Per", "Cum", "Cts"],
             cond: {
                 clearDay: "Açık & Güneşli", clearNight: "Açık Gece", mostlyClearDay: "Çoğunlukla Güneşli", mostlyClearNight: "Çoğunlukla Açık",
@@ -780,7 +782,8 @@
             sun: "Sunset", sunrise: "Sunrise", rainProb: "Rain Chance", maxToday: "Today's Peak",
             hotelChip: "Hotel Beach", airportChip: "Antalya Airport", centerChip: "Antalya Old Town",
             uvLevels: ["Low", "Moderate", "High", "Very High"],
-            calmSea: "Calm Sea", breezySea: "Moderate Waves", updated: "Live meteorological & marine data",
+            calmSea: "Calm Sea", breezySea: "Moderate Waves",
+            updated: "Live weather & marine data • Compiled from independent meteorological sources.",
             days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
             cond: {
                 clearDay: "Sunny & Clear", clearNight: "Clear Night", mostlyClearDay: "Mostly Sunny", mostlyClearNight: "Mostly Clear",
@@ -795,7 +798,8 @@
             sun: "Sonnenuntergang", sunrise: "Aufgang", rainProb: "Regenrisiko", maxToday: "Maximum heute",
             hotelChip: "Hotelstrand", airportChip: "Flughafen AYT", centerChip: "Antalya Zentrum",
             uvLevels: ["Niedrig", "Mäßig", "Hoch", "Sehr hoch"],
-            calmSea: "Ruhige See", breezySea: "Leichte Wellen", updated: "Live-Wetter- & Meeresdaten",
+            calmSea: "Ruhige See", breezySea: "Leichte Wellen",
+            updated: "Live-Wetter- & Meeresdaten • Zusammengestellt aus unabhängigen Wetterquellen.",
             days: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
             cond: {
                 clearDay: "Sonnig & Klar", clearNight: "Klare Nacht", mostlyClearDay: "Überwiegend sonnig", mostlyClearNight: "Überwiegend klar",
@@ -810,7 +814,8 @@
             sun: "Закат", sunrise: "Восход", rainProb: "Осадки", maxToday: "Макс. сегодня",
             hotelChip: "Пляж отеля", airportChip: "Аэропорт AYT", centerChip: "Центр Антальи",
             uvLevels: ["Низкий", "Средний", "Высокий", "Очень высокий"],
-            calmSea: "Спокойное море", breezySea: "Легкие волны", updated: "Метеоданные в реальном времени",
+            calmSea: "Спокойное море", breezySea: "Легкие волны",
+            updated: "Метеоданные и море • Данные собраны из независимых метеорологических источников.",
             days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
             cond: {
                 clearDay: "Ясно и солнечно", clearNight: "Ясная ночь", mostlyClearDay: "Малооблачно", mostlyClearNight: "Преим. ясно",
@@ -1086,7 +1091,7 @@
                 done = true;
                 if (controller) { try { controller.abort(); } catch (e) {} }
                 resolve(null);
-            }, timeoutMs || 4500);
+            }, timeoutMs || 4200);
 
             var opts = controller ? { signal: controller.signal } : {};
             fetch(url, opts)
@@ -1119,8 +1124,8 @@
         var temp = cur ? cur.temperature_2m : cw.temperature;
         if (typeof temp !== 'number') return null;
 
-        var wmo = cur ? cur.weather_code : cw.weathercode;
-        var isDay = cur ? (cur.is_day !== 0) : (cw && typeof cw.is_day === 'number' ? cw.is_day !== 0 : (nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin));
+        var wmo = cur && typeof cur.weather_code === 'number' ? cur.weather_code : (cw ? cw.weathercode : 0);
+        var isDay = (cur && typeof cur.is_day === 'number') ? (cur.is_day !== 0) : (cw && typeof cw.is_day === 'number' ? cw.is_day !== 0 : (nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin));
         var windKmh = cur && typeof cur.wind_speed_10m === 'number' ? cur.wind_speed_10m : (cw && typeof cw.windspeed === 'number' ? cw.windspeed : 10);
         var humidity = cur && typeof cur.relative_humidity_2m === 'number' ? cur.relative_humidity_2m : 58;
         var feelsLike = cur && typeof cur.apparent_temperature === 'number' ? cur.apparent_temperature : temp;
@@ -1139,16 +1144,19 @@
         for (var i = 0; i < hTimes.length; i++) {
             if (String(hTimes[i]).indexOf(curIsoPrefix) === 0) { startIdx = i; break; }
         }
-        if (!cur && typeof hHum[startIdx] === 'number') humidity = hHum[startIdx];
+        if ((!cur || typeof cur.relative_humidity_2m !== 'number') && typeof hHum[startIdx] === 'number') humidity = hHum[startIdx];
 
         var hourlyList = [];
         for (var h = startIdx; h < Math.min(startIdx + 24, hTimes.length); h++) {
             var hh = parseInt(String(hTimes[h]).slice(11, 13), 10) || 0;
             var hIsDay = typeof hDays[h] === 'number' ? (hDays[h] !== 0) : (hh * 60 >= sunInfo.sunriseMin && hh * 60 < sunInfo.sunsetMin);
+            var rawHt = typeof hTemps[h] === 'number' ? hTemps[h] : temp;
             hourlyList.push({
+                hourKey: String(hTimes[h]).slice(0, 13),
                 timeLabel: String(hTimes[h]).slice(11, 16),
                 isNow: (h === startIdx),
-                temp: Math.round(typeof hTemps[h] === 'number' ? hTemps[h] : temp),
+                rawTemp: rawHt,
+                temp: Math.round(rawHt),
                 wmoCode: typeof hCodes[h] === 'number' ? hCodes[h] : wmo,
                 isDay: hIsDay,
                 rainProb: typeof hProbs[h] === 'number' ? Math.round(hProbs[h]) : 0
@@ -1163,10 +1171,14 @@
         var dailyList = [];
 
         for (var d = 0; d < dTimes.length; d++) {
+            var rMin = typeof dMin[d] === 'number' ? dMin[d] : temp - 4;
+            var rMax = typeof dMax[d] === 'number' ? dMax[d] : temp + 3;
             dailyList.push({
                 dateStr: dTimes[d],
-                min: Math.round(typeof dMin[d] === 'number' ? dMin[d] : temp - 4),
-                max: Math.round(typeof dMax[d] === 'number' ? dMax[d] : temp + 3),
+                rawMin: rMin,
+                rawMax: rMax,
+                min: Math.round(rMin),
+                max: Math.round(rMax),
                 wmoCode: typeof dCodes[d] === 'number' ? dCodes[d] : wmo,
                 rainProb: typeof dProbs[d] === 'number' ? Math.round(dProbs[d]) : 0
             });
@@ -1178,6 +1190,8 @@
 
         return {
             isFallback: false,
+            rawTemp: temp,
+            rawFeels: feelsLike,
             temp: Math.round(temp),
             feelsLike: Math.round(feelsLike),
             humidity: Math.round(humidity),
@@ -1214,33 +1228,55 @@
     function normalizeMetNo(json, loc) {
         if (!json || !json.properties || !json.properties.timeseries || !json.properties.timeseries.length) return null;
         var ts = json.properties.timeseries;
+        var nowUtcMs = Date.now();
         var nowIst = getIstanbulDate();
         var sunInfo = calcSunTimes(loc.lat, loc.lon, nowIst);
         var nowMin = nowIst.getHours() * 60 + nowIst.getMinutes();
 
-        var first = ts[0];
-        var det = (first.data && first.data.instant && first.data.instant.details) ? first.data.instant.details : null;
+        // Şu anki UTC saat dilimine karşılık gelen kaydı ve bir sonraki saati bul (ara dakika interpolasyonu için)
+        var floorIdx = 0;
+        for (var f = 0; f < ts.length; f++) {
+            var fMs = Date.parse(ts[f].time);
+            if (!isNaN(fMs) && fMs <= nowUtcMs) floorIdx = f;
+            else if (!isNaN(fMs) && fMs > nowUtcMs) break;
+        }
+        var curEntry = ts[floorIdx];
+        var nextEntry = ts[Math.min(floorIdx + 1, ts.length - 1)];
+        var det = (curEntry.data && curEntry.data.instant && curEntry.data.instant.details) ? curEntry.data.instant.details : null;
         if (!det || typeof det.air_temperature !== 'number') return null;
 
-        var sym1 = (first.data.next_1_hours && first.data.next_1_hours.summary) ? first.data.next_1_hours.summary.symbol_code :
-                   ((first.data.next_6_hours && first.data.next_6_hours.summary) ? first.data.next_6_hours.summary.symbol_code : 'clearsky_day');
+        var interpRawTemp = det.air_temperature;
+        var t0 = Date.parse(curEntry.time);
+        var t1 = Date.parse(nextEntry.time);
+        var nextDet = (nextEntry.data && nextEntry.data.instant && nextEntry.data.instant.details) ? nextEntry.data.instant.details : null;
+        if (nextDet && typeof nextDet.air_temperature === 'number' && t1 > t0 && nowUtcMs >= t0 && nowUtcMs <= t1) {
+            var ratio = (nowUtcMs - t0) / (t1 - t0);
+            interpRawTemp = det.air_temperature + (nextDet.air_temperature - det.air_temperature) * ratio;
+        }
+
+        var sym1 = (curEntry.data.next_1_hours && curEntry.data.next_1_hours.summary) ? curEntry.data.next_1_hours.summary.symbol_code :
+                   ((curEntry.data.next_6_hours && curEntry.data.next_6_hours.summary) ? curEntry.data.next_6_hours.summary.symbol_code : 'clearsky_day');
         var isDay = sym1.indexOf('_night') === -1 ? (nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin || sym1.indexOf('_day') !== -1) : false;
         var wmo = metSymbolToWmo(sym1);
 
         var hourlyList = [];
+        var hourlyMap = {};
         var dayBuckets = {};
         var dayOrder = [];
 
-        for (var i = 0; i < ts.length; i++) {
+        for (var i = floorIdx; i < ts.length; i++) {
             var item = ts[i];
             var utcMs = Date.parse(item.time);
             if (isNaN(utcMs)) continue;
             var istDate = new Date(utcMs + 3 * 3600 * 1000);
             var ymd = istDate.getUTCFullYear() + '-' + pad2(istDate.getUTCMonth() + 1) + '-' + pad2(istDate.getUTCDate());
+            var hourKey = ymd + 'T' + pad2(istDate.getUTCHours());
             var hm = pad2(istDate.getUTCHours()) + ':00';
             var hMin = istDate.getUTCHours() * 60;
             var dInstant = item.data && item.data.instant ? item.data.instant.details : {};
-            var tVal = typeof dInstant.air_temperature === 'number' ? dInstant.air_temperature : det.air_temperature;
+            var tVal = typeof dInstant.air_temperature === 'number' ? dInstant.air_temperature : interpRawTemp;
+            hourlyMap[hourKey] = tVal;
+
             var sym = (item.data.next_1_hours && item.data.next_1_hours.summary) ? item.data.next_1_hours.summary.symbol_code :
                       ((item.data.next_6_hours && item.data.next_6_hours.summary) ? item.data.next_6_hours.summary.symbol_code : sym1);
             var precipAmt = (item.data.next_1_hours && item.data.next_1_hours.details && typeof item.data.next_1_hours.details.precipitation_amount === 'number')
@@ -1250,10 +1286,13 @@
             var itemWmo = metSymbolToWmo(sym);
 
             if (hourlyList.length < 24) {
+                var dispT = (hourlyList.length === 0) ? interpRawTemp : tVal;
                 hourlyList.push({
+                    hourKey: hourKey,
                     timeLabel: hm,
                     isNow: (hourlyList.length === 0),
-                    temp: Math.round(tVal),
+                    rawTemp: dispT,
+                    temp: Math.round(dispT),
                     wmoCode: itemWmo,
                     isDay: (hMin >= sunInfo.sunriseMin && hMin < sunInfo.sunsetMin),
                     rainProb: estProb
@@ -1274,6 +1313,8 @@
         var dailyList = dayOrder.slice(0, 7).map(function(ymd) {
             return {
                 dateStr: ymd,
+                rawMin: dayBuckets[ymd].min,
+                rawMax: dayBuckets[ymd].max,
                 min: Math.round(dayBuckets[ymd].min),
                 max: Math.round(dayBuckets[ymd].max),
                 wmoCode: dayBuckets[ymd].wmoCode,
@@ -1281,21 +1322,25 @@
             };
         });
 
-        var curTemp = Math.round(det.air_temperature);
+        var curTemp = Math.round(interpRawTemp);
         var windKmh = typeof det.wind_speed === 'number' ? Math.round(det.wind_speed * 3.6) : 11;
         var hum = typeof det.relative_humidity === 'number' ? Math.round(det.relative_humidity) : 58;
         var uvMaxEst = (nowIst.getMonth() >= 4 && nowIst.getMonth() <= 8) ? 9.0 : 4.2;
 
         return {
             isFallback: false,
+            rawTemp: interpRawTemp,
+            rawFeels: interpRawTemp,
+            hourlyMap: hourlyMap,
+            dayBuckets: dayBuckets,
             temp: curTemp,
             feelsLike: curTemp,
             humidity: hum,
             windKmh: windKmh,
             isDay: isDay,
             wmoCode: wmo,
-            highToday: dailyList.length ? dailyList[0].max : curTemp + 2,
-            lowToday: dailyList.length ? dailyList[0].min : curTemp - 3,
+            highToday: dailyList.length ? Math.max(curTemp, dailyList[0].max) : curTemp + 2,
+            lowToday: dailyList.length ? Math.min(curTemp, dailyList[0].min) : curTemp - 3,
             uvCurrent: isDay ? estimateSolarUv(uvMaxEst, sunInfo, nowMin) : 0,
             rainProbToday: dailyList.length ? dailyList[0].rainProb : 0,
             sunrise: sunInfo.sunrise,
@@ -1305,6 +1350,102 @@
             hourly: hourlyList,
             daily: dailyList
         };
+    }
+
+    // Kıyı Mikroiklim ve Çoklu Kaynak Konsensüs Harmanlayıcı (Kara + Kıyı Hücresi + MET Norway ECMWF)
+    function buildCoastalConsensus(omLandJson, omNearJson, metNoJson, loc) {
+        var landData = normalizeOpenMeteo(omLandJson, loc);
+        var nearData = normalizeOpenMeteo(omNearJson, loc);
+        var metData  = normalizeMetNo(metNoJson, loc);
+
+        if (!landData && !metData && !nearData) return null;
+        if (!landData) return metData || nearData;
+
+        // 1. Anlık Sıcaklık Konsensüsü: İç kara hücresi ile kıyı/deniz sınırı hücresini sahil bandında dengele, varsa MET Norway ile birleştir
+        var shoreTemp = landData.rawTemp;
+        var shoreFeels = landData.rawFeels;
+        if (nearData && typeof nearData.rawTemp === 'number') {
+            shoreTemp = landData.rawTemp * 0.55 + nearData.rawTemp * 0.45;
+            shoreFeels = landData.rawFeels * 0.55 + nearData.rawFeels * 0.45;
+        }
+
+        var consensusRawTemp = shoreTemp;
+        var consensusRawFeels = shoreFeels;
+        if (metData && typeof metData.rawTemp === 'number') {
+            var tempDelta = (shoreTemp * 0.55 + metData.rawTemp * 0.45) - shoreTemp;
+            consensusRawTemp = shoreTemp + tempDelta;
+            consensusRawFeels = shoreFeels + tempDelta;
+        }
+
+        var finalCurTemp = Math.round(consensusRawTemp);
+        var finalFeels = Math.round(consensusRawFeels);
+
+        // 2. Yakın Kıyı Saatlik Haritası
+        var nearHourMap = {};
+        if (nearData && nearData.hourly) {
+            for (var nh = 0; nh < nearData.hourly.length; nh++) {
+                nearHourMap[nearData.hourly[nh].hourKey] = nearData.hourly[nh].rawTemp;
+            }
+        }
+
+        // 3. 24 Saatlik Şeridi Aynı Konsensüs Formülüyle Dengele
+        for (var h = 0; h < landData.hourly.length; h++) {
+            var hItem = landData.hourly[h];
+            if (hItem.isNow) {
+                hItem.temp = finalCurTemp;
+                continue;
+            }
+            var hShore = hItem.rawTemp;
+            if (typeof nearHourMap[hItem.hourKey] === 'number') {
+                hShore = hItem.rawTemp * 0.55 + nearHourMap[hItem.hourKey] * 0.45;
+            }
+            if (metData && metData.hourlyMap && typeof metData.hourlyMap[hItem.hourKey] === 'number') {
+                hShore = hShore * 0.55 + metData.hourlyMap[hItem.hourKey] * 0.45;
+            }
+            hItem.temp = Math.round(hShore);
+        }
+
+        // 4. 7 Günlük Min / Maks Sıcaklıkları Dengele ve Bugünün Anlık Derecesiyle Tutarlılığını Koru
+        var nearDayMap = {};
+        if (nearData && nearData.daily) {
+            for (var nd = 0; nd < nearData.daily.length; nd++) {
+                nearDayMap[nearData.daily[nd].dateStr] = nearData.daily[nd];
+            }
+        }
+
+        for (var d = 0; d < landData.daily.length; d++) {
+            var dItem = landData.daily[d];
+            var dMin = dItem.rawMin;
+            var dMax = dItem.rawMax;
+            var nDay = nearDayMap[dItem.dateStr];
+            if (nDay) {
+                dMin = dMin * 0.60 + nDay.rawMin * 0.40;
+                dMax = dMax * 0.60 + nDay.rawMax * 0.40;
+            }
+            if (d > 0 && metData && metData.dayBuckets && metData.dayBuckets[dItem.dateStr]) {
+                var mb = metData.dayBuckets[dItem.dateStr];
+                dMin = dMin * 0.65 + mb.min * 0.35;
+                dMax = dMax * 0.65 + mb.max * 0.35;
+            }
+            dItem.min = Math.round(dMin);
+            dItem.max = Math.round(dMax);
+            if (dItem.max < dItem.min) {
+                var tmp = dItem.max;
+                dItem.max = dItem.min;
+                dItem.min = tmp;
+            }
+        }
+
+        if (landData.daily.length > 0) {
+            if (finalCurTemp < landData.daily[0].min) landData.daily[0].min = finalCurTemp;
+            if (finalCurTemp > landData.daily[0].max) landData.daily[0].max = finalCurTemp;
+            landData.lowToday = landData.daily[0].min;
+            landData.highToday = landData.daily[0].max;
+        }
+
+        landData.temp = finalCurTemp;
+        landData.feelsLike = finalFeels;
+        return landData;
     }
 
     function wttrCodeToWmo(code) {
@@ -1347,7 +1488,10 @@
         }
 
         var hourlyList = [];
-        var hiToday = dailyList[0].max, loToday = dailyList[0].min;
+        var hiToday = Math.max(curTemp, dailyList[0].max), loToday = Math.min(curTemp, dailyList[0].min);
+        dailyList[0].max = hiToday;
+        dailyList[0].min = loToday;
+
         for (var h = 0; h < 24; h++) {
             var fDate = new Date(nowIst.getTime() + h * 3600000);
             var fHr = fDate.getHours();
@@ -1390,7 +1534,7 @@
         var nowMin = nowIst.getHours() * 60 + nowIst.getMinutes();
         var isDay = nowMin >= sunInfo.sunriseMin && nowMin < sunInfo.sunsetMin;
         var monthHighs = [15, 16, 19, 22, 26, 31, 34, 34, 31, 27, 21, 17];
-        var monthLows  = [7,  8,  9,  12, 16, 20, 23, 24, 20, 16, 11, 8];
+        var monthLows  = [8,  8,  10, 13, 17, 21, 24, 24, 21, 17, 12, 9];
         var m = nowIst.getMonth();
         var hi = monthHighs[m], lo = monthLows[m];
         var hr = nowIst.getHours();
@@ -1449,7 +1593,7 @@
             return;
         }
         var marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + loc.seaLat + '&longitude=' + loc.seaLon +
-            '&hourly=wave_height,sea_surface_temperature&timezone=auto&forecast_days=1';
+            '&hourly=wave_height,sea_surface_temperature&timezone=Europe%2FIstanbul&forecast_days=1';
 
         fetchJsonWithTimeout(marineUrl, 4000).then(function(mr) {
             if (!mr || !mr.hourly) return;
@@ -1477,8 +1621,12 @@
         var cacheKey = loc.lat.toFixed(3) + '_' + loc.lon.toFixed(3);
         var nowMs = Date.now();
         var reqId = ++wxRequestSeq;
+        var cacheTtlMs = 10 * 60 * 1000; // 10 dakika önbellek
 
-        if (!forceRefresh && wxCacheMemory[cacheKey] && (nowMs - wxCacheMemory[cacheKey].ts < 15 * 60 * 1000)) {
+        // Eski sürüm önbelleklerini temizle
+        try { localStorage.removeItem('CRYSTAL_WX_V2_' + cacheKey); } catch (e) {}
+
+        if (!forceRefresh && wxCacheMemory[cacheKey] && (nowMs - wxCacheMemory[cacheKey].ts < cacheTtlMs)) {
             latestWeatherData = wxCacheMemory[cacheKey].payload;
             renderWeatherUI();
             fetchMarineAsync(loc, cacheKey, reqId);
@@ -1487,10 +1635,10 @@
 
         try {
             if (!forceRefresh) {
-                var rawLocal = localStorage.getItem('CRYSTAL_WX_V2_' + cacheKey);
+                var rawLocal = localStorage.getItem('CRYSTAL_WX_V3_' + cacheKey);
                 if (rawLocal) {
                     var parsed = JSON.parse(rawLocal);
-                    if (parsed && parsed.payload && (nowMs - parsed.ts < 15 * 60 * 1000)) {
+                    if (parsed && parsed.payload && (nowMs - parsed.ts < cacheTtlMs)) {
                         wxCacheMemory[cacheKey] = parsed;
                         latestWeatherData = parsed.payload;
                         renderWeatherUI();
@@ -1511,59 +1659,64 @@
         var refreshIcon = document.getElementById('wx-refresh-icon');
         if (refreshIcon && forceRefresh) refreshIcon.classList.add('fa-spin');
 
-        var urlOpenMeteoMain = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
-    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
-    '&hourly=temperature_2m,precipitation_probability,weather_code,is_day' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max' +
-    '&cell_selection=nearest&timezone=auto&forecast_days=7';
+        // 3 Bağımsız Kıyı & Atmosfer Kaynağını Paralel Sorgula
+        var urlOmLand = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+            '¤t=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
+            '&hourly=temperature_2m,precipitation_probability,weather_code,is_day' +
+            '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max' +
+            '&cell_selection=land&timezone=Europe%2FIstanbul&forecast_days=7';
 
-        var urlOpenMeteoLite = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
-    '&current_weather=true&hourly=temperature_2m,relativehumidity_2m,weathercode' +
-    '&daily=weathercode,temperature_2m_max,temperature_2m_min,sunrise,sunset&cell_selection=nearest&timezone=auto';
+        var urlOmNearest = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+            '¤t=temperature_2m,apparent_temperature&hourly=temperature_2m' +
+            '&daily=temperature_2m_max,temperature_2m_min' +
+            '&cell_selection=nearest&timezone=Europe%2FIstanbul&forecast_days=7';
 
         var urlMetNo = 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + loc.lat.toFixed(4) + '&lon=' + loc.lon.toFixed(4);
+
+        var urlOpenMeteoLite = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+            '¤t_weather=true&hourly=temperature_2m,relativehumidity_2m,weathercode' +
+            '&daily=weathercode,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Europe%2FIstanbul';
+
         var urlWttr = 'https://wttr.in/' + loc.lat.toFixed(3) + ',' + loc.lon.toFixed(3) + '?format=j1';
 
-        fetchJsonWithTimeout(urlOpenMeteoMain, 4500)
-            .then(function(fc1) {
-                var norm1 = normalizeOpenMeteo(fc1, loc);
-                if (norm1) return norm1;
-                return fetchJsonWithTimeout(urlOpenMeteoLite, 4000).then(function(fc2) {
-                    return normalizeOpenMeteo(fc2, loc);
-                });
-            })
-            .then(function(normOm) {
-                if (normOm) return normOm;
-                return fetchJsonWithTimeout(urlMetNo, 4500).then(function(metJson) {
-                    return normalizeMetNo(metJson, loc);
-                });
-            })
-            .then(function(normMet) {
-                if (normMet) return normMet;
-                return fetchJsonWithTimeout(urlWttr, 4500).then(function(wttrJson) {
-                    return normalizeWttr(wttrJson, loc);
-                });
-            })
-            .then(function(finalData) {
-                if (refreshIcon) refreshIcon.classList.remove('fa-spin');
-                if (reqId !== wxRequestSeq) return;
-
-                var resolved = finalData || buildRegionalFallback(loc);
-                if (wxMarineMemory[cacheKey]) {
-                    resolved.seaTemp = wxMarineMemory[cacheKey].seaTemp;
-                    resolved.waveHeight = wxMarineMemory[cacheKey].waveHeight;
-                }
-
-                if (!resolved.isFallback) {
-                    var record = { ts: Date.now(), payload: resolved };
-                    wxCacheMemory[cacheKey] = record;
-                    try { localStorage.setItem('CRYSTAL_WX_V2_' + cacheKey, JSON.stringify(record)); } catch (e) {}
-                }
-
-                latestWeatherData = resolved;
-                renderWeatherUI();
-                fetchMarineAsync(loc, cacheKey, reqId);
+        Promise.all([
+            fetchJsonWithTimeout(urlOmLand, 4200),
+            fetchJsonWithTimeout(urlOmNearest, 3800),
+            fetchJsonWithTimeout(urlMetNo, 4000)
+        ])
+        .then(function(arr) {
+            var consensus = buildCoastalConsensus(arr[0], arr[1], arr[2], loc);
+            if (consensus) return consensus;
+            return fetchJsonWithTimeout(urlOpenMeteoLite, 3800).then(function(fcLite) {
+                return normalizeOpenMeteo(fcLite, loc);
             });
+        })
+        .then(function(dataOrNull) {
+            if (dataOrNull) return dataOrNull;
+            return fetchJsonWithTimeout(urlWttr, 4200).then(function(wttrJson) {
+                return normalizeWttr(wttrJson, loc);
+            });
+        })
+        .then(function(finalData) {
+            if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+            if (reqId !== wxRequestSeq) return;
+
+            var resolved = finalData || buildRegionalFallback(loc);
+            if (wxMarineMemory[cacheKey]) {
+                resolved.seaTemp = wxMarineMemory[cacheKey].seaTemp;
+                resolved.waveHeight = wxMarineMemory[cacheKey].waveHeight;
+            }
+
+            if (!resolved.isFallback) {
+                var record = { ts: Date.now(), payload: resolved };
+                wxCacheMemory[cacheKey] = record;
+                try { localStorage.setItem('CRYSTAL_WX_V3_' + cacheKey, JSON.stringify(record)); } catch (e) {}
+            }
+
+            latestWeatherData = resolved;
+            renderWeatherUI();
+            fetchMarineAsync(loc, cacheKey, reqId);
+        });
     }
 
     function renderWeatherUI() {
