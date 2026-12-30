@@ -2132,8 +2132,7 @@
             });
         }, 400);
     })();
-</script>
-<!-- ================= KAPALI DEVRE AI ASİSTAN SOHBET MODÜLÜ (V2.1 - AKILLI VURGULAMA, DAKTİLO & KLAVYE UYUMLU) ================= -->
+<!-- ================= KAPALI DEVRE AI ASİSTAN SOHBET MODÜLÜ (V2.2 - ÇOKLU DİL, AKILLI VURGULAMA, DAKTİLO & KLAVYE UYUMLU) ================= -->
 <style>
     #crystal-ai-modal {
         position: fixed; left: 0; right: 0; top: 0; height: 100dvh;
@@ -2231,7 +2230,7 @@
         padding: 6px 11px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
-    /* iOS Safari otomatik zoom ve kaymayı önlemek için 16px zorunludur */
+    /* iOS Safari otomatik zoom ve kaymayı önlemek için 16px sabit boyut */
     #ai-chat-input { font-size: 16px !important; line-height: 1.3; }
 
     .ai-typing-dots { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; }
@@ -2320,11 +2319,13 @@
 
     var chatHistory = [];
     var chatInitializedLang = null;
+    var chatInitializedHotel = null;
     var isWaitingAi = false;
     var activeTypingStop = null;
     var lastViewportH = 0;
+    var reqSeq = 0;
 
-    // TR, EN, DE, RU harf ve rakam sınır kontrolü (eski iOS sürümleriyle %100 uyumlu)
+    // TR, EN, DE, RU harf ve rakam sınır kontrolü
     var LETTER_OR_DIGIT_RE = /[a-zA-Z0-9\u00C0-\u024F\u0400-\u04FF]/;
 
     // Tek geçişli akıllı vurgulama deseni: 1) Telefon No  2) 6666 / Dahili  3) Kat Bilgileri  4) Saatler
@@ -2339,19 +2340,17 @@
                     "-?\\d+\\s*\\.\\s*kat(?:ta|tan|\u0131|i|a|\u0131nda|inda)?|" +
                     "-\\d+\\s*kat(?:ta|tan|\u0131|i|a|\u0131nda|inda)?|" +
                     "(?:zemin|lobi|giri\u015f)\\s+kat(?:\u0131|i|ta|\u0131nda|inda)?|" +
-                    "-?\\d+(?:\\.|st|nd|rd|th)\\s*floor|" +
-                    "-\\d+\\s*floor|" +
+                    "-?\\d+(?:\\.|st|nd|rd|th)?\\s*floor|" +
                     "(?:ground|lobby)\\s+floor|" +
-                    "floor\\s+-?\\d+|" +
-                    "-?\\d+\\.\\s*(?:etage|stock(?:werk)?|ug|og)|" +
-                    "-\\d+\\s*(?:etage|stock(?:werk)?)|" +
+                    "(?:floor|level)\\s+-?\\d+|" +
+                    "-?\\d+\\.?\\s*(?:etage|stock(?:werk)?|ug|og)|" +
                     "(?:etage|stock)\\s+-?\\d+|" +
                     "erdgeschoss|" +
-                    "-?\\d+(?:\\.|-[\u0439\u043c\u0433\u043e]+)?\\s*\u044d\u0442\u0430\u0436[\u0430\u0435\u0443\u043e\u043c]*|" +
+                    "-?\\d+(?:\\.|-[\u0439\u043c\u0433\u043e\u0435]+)?\\s*\u044d\u0442\u0430\u0436[\u0430\u0435\u0443\u043e\u043c]*|" +
                     "\u044d\u0442\u0430\u0436[\u0430\u0435]?\\s*-?\\d+" +
                 ")" +
             ")|(" +
-                "(?:(?:[01]?\\d|2[0-3]):[0-5]\\d(?:\\s*[-\u2013\u2014/]\\s*(?:[01]?\\d|2[0-3]):[0-5]\\d)?|7\\/24|24\\/7|24\\s*(?:saat|hours|stunden|\u0447\u0430\u0441(?:\u0430|\u043e\u0432)?))" +
+                "(?:(?:[01]?\\d|2[0-3]):[0-5]\\d(?:\\s*(?:[-\u2013\u2014/]|bis|to)\\s*(?:[01]?\\d|2[0-3]):[0-5]\\d)?(?:\\s*uhr)?|7\\/24|24\\/7|24\\s*(?:saat|hours|stunden|\u0447\u0430\u0441(?:\u0430|\u043e\u0432)?))" +
             ")" +
         ")(?![a-zA-Z0-9\u00C0-\u024F\u0400-\u04FF])",
         "gi"
@@ -2359,8 +2358,8 @@
 
     function escHtml(s) {
         return String(s || '')
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            .replace(/&/g, '&').replace(/</g, '<')
+            .replace(/>/g, '>').replace(/"/g, '"');
     }
 
     function highlightPlainSegment(seg) {
@@ -2609,7 +2608,9 @@
 
     function syncAiModalLocale() {
         var t = aiUiTexts[currentLang] || aiUiTexts.tr;
-        var cfg = (typeof HOTELS !== 'undefined' && HOTELS[currentHotelKey]) ? HOTELS[currentHotelKey] : { title: 'CRYSTAL HOTELS' };
+        var activeHotel = (typeof currentHotelKey !== 'undefined' && currentHotelKey) ? currentHotelKey : 'sunset';
+        var cfg = (typeof HOTELS !== 'undefined' && HOTELS[activeHotel]) ? HOTELS[activeHotel] : { title: 'CRYSTAL HOTELS' };
+
         document.getElementById('ai-modal-title').innerText = cfg.title + ' • AI';
         document.getElementById('ai-modal-sub').innerText = t.sub;
         document.getElementById('ai-modal-close').innerText = t.close;
@@ -2623,14 +2624,19 @@
             btn.onclick = function() { sendQuestionToAi(btn.getAttribute('data-q')); };
         });
 
-        if // Eski hali: if (chatInitializedLang !== currentLang && chatHistory.length === 0)
-        // Yeni hali: Dil değiştiğinde geçmişi temizle ve yeni dilde karşılama mesajı başlat
-        if (chatInitializedLang !== currentLang) {
+        // Dil veya seçili otel değiştiğinde eski sohbet geçmişini temizle ve seçili dilde başlat
+        if (chatInitializedLang !== currentLang || chatInitializedHotel !== activeHotel) {
+            if (activeTypingStop) activeTypingStop();
+            reqSeq++;
+            isWaitingAi = false;
+            var sendBtn = document.getElementById('ai-send-btn');
+            if (sendBtn) sendBtn.disabled = false;
+
             chatHistory = [];
             document.getElementById('ai-msg-list').innerHTML = '';
-            typewriteBotBubble(t.welcome);
             chatInitializedLang = currentLang;
-        }
+            chatInitializedHotel = activeHotel;
+            typewriteBotBubble(t.welcome);
         }
     }
 
@@ -2680,17 +2686,19 @@
             return;
         }
 
+        var mySeq = ++reqSeq;
         isWaitingAi = true;
         document.getElementById('ai-send-btn').disabled = true;
         var typingEl = appendBubble('bot', '<div class="ai-typing-dots"><span></span><span></span><span></span></div>');
 
-        var cfg = (typeof HOTELS !== 'undefined' && HOTELS[currentHotelKey]) ? HOTELS[currentHotelKey] : { title: 'CRYSTAL SUNSET' };
+        var activeHotel = (typeof currentHotelKey !== 'undefined' && currentHotelKey) ? currentHotelKey : 'sunset';
+        var cfg = (typeof HOTELS !== 'undefined' && HOTELS[activeHotel]) ? HOTELS[activeHotel] : { title: 'CRYSTAL SUNSET' };
 
         fetch(AI_WORKER_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                hotel: currentHotelKey || 'sunset',
+                hotel: activeHotel,
                 hotelTitle: cfg.title,
                 lang: currentLang || 'tr',
                 message: questionText,
@@ -2699,6 +2707,7 @@
         })
         .then(function(r) { return r.json(); })
         .then(function(data) {
+            if (mySeq !== reqSeq) return;
             typingEl.remove();
             if (data && data.status === 'ok' && data.reply) {
                 chatHistory.push({ role: 'user', content: questionText });
@@ -2710,10 +2719,12 @@
             }
         })
         .catch(function() {
+            if (mySeq !== reqSeq) return;
             typingEl.remove();
             appendBubble('bot', applySmartHighlights(t.busy));
         })
         .finally(function() {
+            if (mySeq !== reqSeq) return;
             isWaitingAi = false;
             document.getElementById('ai-send-btn').disabled = false;
         });
