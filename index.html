@@ -2623,10 +2623,14 @@
             btn.onclick = function() { sendQuestionToAi(btn.getAttribute('data-q')); };
         });
 
-        if (chatInitializedLang !== currentLang && chatHistory.length === 0) {
+        if // Eski hali: if (chatInitializedLang !== currentLang && chatHistory.length === 0)
+        // Yeni hali: Dil değiştiğinde geçmişi temizle ve yeni dilde karşılama mesajı başlat
+        if (chatInitializedLang !== currentLang) {
+            chatHistory = [];
             document.getElementById('ai-msg-list').innerHTML = '';
             typewriteBotBubble(t.welcome);
             chatInitializedLang = currentLang;
+        }
         }
     }
 
